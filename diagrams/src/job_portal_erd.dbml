@@ -1,0 +1,999 @@
+// Job Portal & Recruitment System — dbdiagram.io (DBML)
+// 82 tables, 15 recursive relationships. Paste into https://dbdiagram.io/d
+// Legend: [pk] primary key · '-' one-to-one · '>' many-to-one
+
+// ======================================================================
+// A. Users & Access
+// ======================================================================
+Table User [headercolor: #3498DB] {
+  user_id int [pk, increment]
+  email varchar(255)
+  password_hash varchar(255)
+  phone varchar(255)
+  status varchar(255)
+  created_at timestamp
+  role_id int
+}
+
+Table Role [headercolor: #3498DB] {
+  role_id int [pk, increment]
+  name varchar(255)
+  description text
+  parent_role_id int [note: 'Recursive relationship']
+}
+
+Table Permission [headercolor: #3498DB] {
+  permission_id int [pk, increment]
+  name varchar(255)
+  description text
+}
+
+Table Role_Permission [headercolor: #3498DB] {
+  role_id int
+  permission_id int
+  granted_at timestamp
+
+  indexes {
+    (role_id, permission_id) [pk]
+  }
+}
+
+Table Login_History [headercolor: #3498DB] {
+  log_id int [pk, increment]
+  user_id int
+  ip_address varchar(255)
+  device varchar(255)
+  login_time timestamp
+}
+
+Table Notification [headercolor: #3498DB] {
+  notification_id int [pk, increment]
+  user_id int
+  type varchar(255)
+  message text
+  is_read boolean
+  created_at timestamp
+}
+
+Table Admin [headercolor: #3498DB] {
+  admin_id int [pk]
+  department varchar(255)
+  access_level varchar(255)
+}
+
+Table Audit_Log [headercolor: #3498DB] {
+  audit_id int [pk, increment]
+  user_id int
+  action varchar(255)
+  table_name varchar(255)
+  record_id int
+  timestamp timestamp
+}
+
+// ======================================================================
+// B. Lookup & Location
+// ======================================================================
+Table Country [headercolor: #27AE60] {
+  country_id int [pk, increment]
+  name varchar(255)
+  iso_code varchar(255)
+  phone_code varchar(255)
+}
+
+Table City [headercolor: #27AE60] {
+  city_id int [pk, increment]
+  country_id int
+  name varchar(255)
+}
+
+Table Address [headercolor: #27AE60] {
+  address_id int [pk, increment]
+  city_id int
+  street varchar(255)
+  postal_code varchar(255)
+}
+
+Table Currency [headercolor: #27AE60] {
+  currency_id int [pk, increment]
+  code varchar(255)
+  symbol varchar(255)
+  name varchar(255)
+}
+
+Table Language [headercolor: #27AE60] {
+  language_id int [pk, increment]
+  name varchar(255)
+  iso_code varchar(255)
+}
+
+Table Industry [headercolor: #27AE60] {
+  industry_id int [pk, increment]
+  name varchar(255)
+  parent_industry_id int [note: 'Recursive relationship']
+}
+
+Table Employment_Type [headercolor: #27AE60] {
+  type_id int [pk, increment]
+  name varchar(255) [note: 'Examples: full-time, part-time, contract, internship']
+}
+
+Table Experience_Level [headercolor: #27AE60] {
+  level_id int [pk, increment]
+  name varchar(255)
+  min_years int
+  max_years int
+}
+
+// ======================================================================
+// C. Candidate Profile
+// ======================================================================
+Table Candidate [headercolor: #F1C40F] {
+  candidate_id int [pk]
+  first_name varchar(255)
+  last_name varchar(255)
+  birth_date date
+  gender varchar(255)
+  headline varchar(255)
+  summary text
+  expected_salary decimal(12,2)
+  availability_date date
+  address_id int
+  nationality_id int
+}
+
+Table Education [headercolor: #F1C40F] {
+  education_id int [pk, increment]
+  candidate_id int
+  institution_id int
+  degree_level_id int
+  field_of_study varchar(255)
+  start_date date
+  end_date date
+  gpa decimal(12,2)
+}
+
+Table Institution [headercolor: #F1C40F] {
+  institution_id int [pk, increment]
+  name varchar(255)
+  city_id int
+  type varchar(255)
+}
+
+Table Degree_Level [headercolor: #F1C40F] {
+  degree_level_id int [pk, increment]
+  name varchar(255) [note: 'Examples: BSc, MSc, PhD…']
+}
+
+Table Work_Experience [headercolor: #F1C40F] {
+  experience_id int [pk, increment]
+  candidate_id int
+  company_name varchar(255)
+  job_title varchar(255)
+  start_date date
+  end_date date
+  description text
+  is_current boolean
+}
+
+Table Skill_Category [headercolor: #F1C40F] {
+  category_id int [pk, increment]
+  name varchar(255)
+  parent_category_id int [note: 'Recursive relationship']
+}
+
+Table Skill [headercolor: #F1C40F] {
+  skill_id int [pk, increment]
+  name varchar(255)
+  category_id int [note: 'Recursive relationship']
+}
+
+Table Candidate_Skill [headercolor: #F1C40F] {
+  candidate_id int
+  skill_id int
+  proficiency varchar(255)
+  years_of_experience int
+
+  indexes {
+    (candidate_id, skill_id) [pk]
+  }
+}
+
+Table Certification [headercolor: #F1C40F] {
+  certification_id int [pk, increment]
+  name varchar(255)
+  issuing_organization varchar(255)
+}
+
+Table Candidate_Certification [headercolor: #F1C40F] {
+  candidate_id int
+  certification_id int
+  issue_date date
+  expiry_date date
+  credential_url varchar(255)
+
+  indexes {
+    (candidate_id, certification_id) [pk]
+  }
+}
+
+Table Candidate_Language [headercolor: #F1C40F] {
+  candidate_id int
+  language_id int
+  proficiency_level varchar(255)
+
+  indexes {
+    (candidate_id, language_id) [pk]
+  }
+}
+
+Table Resume [headercolor: #F1C40F] {
+  resume_id int [pk, increment]
+  candidate_id int
+  file_path varchar(255)
+  title varchar(255)
+  is_primary boolean
+  uploaded_at timestamp
+}
+
+Table Project [headercolor: #F1C40F] {
+  project_id int [pk, increment]
+  candidate_id int
+  title varchar(255)
+  description text
+  url varchar(255)
+  start_date date
+  end_date date
+}
+
+Table Reference [headercolor: #F1C40F] {
+  reference_id int [pk, increment]
+  candidate_id int
+  name varchar(255)
+  relationship varchar(255)
+  email varchar(255)
+  phone varchar(255)
+}
+
+Table Candidate_Connection [headercolor: #F1C40F] {
+  candidate_id int
+  connected_candidate_id int [note: 'Recursive relationship']
+  status varchar(255)
+  connected_at timestamp
+
+  indexes {
+    (candidate_id, connected_candidate_id) [pk]
+  }
+}
+
+Table Saved_Job [headercolor: #F1C40F] {
+  candidate_id int
+  job_id int
+  saved_at timestamp
+
+  indexes {
+    (candidate_id, job_id) [pk]
+  }
+}
+
+Table Job_Alert [headercolor: #F1C40F] {
+  alert_id int [pk, increment]
+  candidate_id int
+  keywords varchar(255)
+  category_id int [note: 'Recursive relationship']
+  city_id int
+  frequency varchar(255)
+}
+
+Table Follow_Company [headercolor: #F1C40F] {
+  candidate_id int
+  company_id int
+  followed_at timestamp
+
+  indexes {
+    (candidate_id, company_id) [pk]
+  }
+}
+
+// ======================================================================
+// D. Company / Employer
+// ======================================================================
+Table Company [headercolor: #E67E22] {
+  company_id int [pk, increment]
+  name varchar(255)
+  industry_id int
+  size varchar(255)
+  website varchar(255)
+  logo varchar(255)
+  description text
+  founded_year int
+  parent_company_id int [note: 'Recursive relationship']
+}
+
+Table Branch [headercolor: #E67E22] {
+  branch_id int [pk, increment]
+  company_id int
+  address_id int
+  name varchar(255)
+  is_headquarters boolean
+}
+
+Table Department [headercolor: #E67E22] {
+  department_id int [pk, increment]
+  company_id int
+  name varchar(255)
+  parent_department_id int [note: 'Recursive relationship']
+}
+
+Table Recruiter [headercolor: #E67E22] {
+  recruiter_id int [pk]
+  company_id int
+  department_id int
+  job_title varchar(255)
+  mentor_id int [note: 'Recursive relationship']
+  supervisor_id int [note: 'Recursive relationship']
+}
+
+Table Benefit [headercolor: #E67E22] {
+  benefit_id int [pk, increment]
+  name varchar(255)
+  description text
+}
+
+Table Company_Benefit [headercolor: #E67E22] {
+  company_id int
+  benefit_id int
+
+  indexes {
+    (company_id, benefit_id) [pk]
+  }
+}
+
+Table Company_Review [headercolor: #E67E22] {
+  review_id int [pk, increment]
+  company_id int
+  candidate_id int
+  rating int
+  title varchar(255)
+  comment text
+  created_at timestamp
+}
+
+Table Company_Verification [headercolor: #E67E22] {
+  verification_id int [pk, increment]
+  company_id int
+  document_path varchar(255)
+  status varchar(255)
+  verified_by int
+  verified_at timestamp
+}
+
+Table Talent_Pool [headercolor: #E67E22] {
+  pool_id int [pk, increment]
+  company_id int
+  name varchar(255)
+  description text
+  created_by int
+}
+
+Table Talent_Pool_Candidate [headercolor: #E67E22] {
+  pool_id int
+  candidate_id int
+  added_by int
+  added_at timestamp
+
+  indexes {
+    (pool_id, candidate_id, added_by) [pk]
+  }
+}
+
+// ======================================================================
+// E. Jobs
+// ======================================================================
+Table Job_Category [headercolor: #7F8C8D] {
+  category_id int [pk, increment]
+  name varchar(255)
+  parent_category_id int [note: 'Recursive relationship']
+}
+
+Table Job_Posting [headercolor: #7F8C8D] {
+  job_id int [pk, increment]
+  company_id int
+  recruiter_id int
+  branch_id int
+  category_id int [note: 'Recursive relationship']
+  type_id int
+  level_id int
+  currency_id int
+  title varchar(255)
+  description text
+  salary_min decimal(12,2)
+  salary_max decimal(12,2)
+  vacancies int
+  posted_date date
+  deadline date
+  status varchar(255)
+  reposted_from_job_id int [note: 'Recursive relationship']
+}
+
+Table Job_Skill [headercolor: #7F8C8D] {
+  job_id int
+  skill_id int
+  is_required boolean
+  min_proficiency int
+
+  indexes {
+    (job_id, skill_id) [pk]
+  }
+}
+
+Table Job_Benefit [headercolor: #7F8C8D] {
+  job_id int
+  benefit_id int
+
+  indexes {
+    (job_id, benefit_id) [pk]
+  }
+}
+
+Table Job_Question [headercolor: #7F8C8D] {
+  question_id int [pk, increment]
+  job_id int
+  question_text text
+  question_type varchar(255)
+  is_required boolean
+}
+
+Table Tag [headercolor: #7F8C8D] {
+  tag_id int [pk, increment]
+  name varchar(255)
+}
+
+Table Job_Tag [headercolor: #7F8C8D] {
+  job_id int
+  tag_id int
+
+  indexes {
+    (job_id, tag_id) [pk]
+  }
+}
+
+Table Job_View [headercolor: #7F8C8D] {
+  view_id int [pk, increment]
+  job_id int
+  candidate_id int
+  viewed_at timestamp
+}
+
+Table Job_Report [headercolor: #7F8C8D] {
+  report_id int [pk, increment]
+  job_id int
+  reporter_id int
+  reason text
+  status varchar(255)
+  reviewed_by int
+}
+
+// ======================================================================
+// F. Application & Hiring Pipeline
+// ======================================================================
+Table Application [headercolor: #2C3E50] {
+  application_id int [pk, increment]
+  job_id int
+  candidate_id int
+  resume_id int
+  status_id int
+  source_id int
+  cover_letter text
+  applied_at timestamp
+  previous_application_id int [note: 'Recursive relationship']
+}
+
+Table Application_Status [headercolor: #2C3E50] {
+  status_id int [pk, increment]
+  name varchar(255)
+  sort_order int [note: 'Examples: Applied, Screening, Interview, Offer, Rejected…']
+}
+
+Table Application_Status_History [headercolor: #2C3E50] {
+  history_id int [pk, increment]
+  application_id int
+  status_id int
+  changed_by int
+  changed_at timestamp
+  note text
+}
+
+Table Application_Source [headercolor: #2C3E50] {
+  source_id int [pk, increment]
+  name varchar(255) [note: 'Examples: Website, Referral, LinkedIn…']
+}
+
+Table Application_Answer [headercolor: #2C3E50] {
+  answer_id int [pk, increment]
+  application_id int
+  question_id int [note: 'Recursive relationship']
+  answer_text text
+}
+
+Table Rejection_Reason [headercolor: #2C3E50] {
+  reason_id int [pk, increment]
+  application_id int
+  reason_text text
+  rejected_by int
+}
+
+Table Recruiter_Note [headercolor: #2C3E50] {
+  note_id int [pk, increment]
+  application_id int
+  recruiter_id int
+  note_text text
+  created_at timestamp
+}
+
+Table Background_Check [headercolor: #2C3E50] {
+  check_id int [pk, increment]
+  application_id int
+  provider varchar(255)
+  status varchar(255)
+  result text
+  checked_at timestamp
+}
+
+Table Referral [headercolor: #2C3E50] {
+  referral_id int [pk, increment]
+  referrer_id int [note: 'Recursive relationship']
+  referred_id int [note: 'Recursive relationship']
+  job_id int
+  status varchar(255)
+  created_at timestamp
+}
+
+Table Assessment [headercolor: #2C3E50] {
+  assessment_id int [pk, increment]
+  job_id int
+  title varchar(255)
+  type varchar(255)
+  duration_minutes int
+  passing_score int
+}
+
+Table Assessment_Question [headercolor: #2C3E50] {
+  question_id int [pk, increment]
+  assessment_id int
+  question_text text
+  correct_answer text
+  points int
+}
+
+Table Assessment_Attempt [headercolor: #2C3E50] {
+  attempt_id int [pk, increment]
+  assessment_id int
+  application_id int
+  score int
+  started_at timestamp
+  submitted_at timestamp
+}
+
+Table Interview_Round [headercolor: #2C3E50] {
+  round_id int [pk, increment]
+  name varchar(255)
+  round_order int [note: 'Examples: HR, Technical, Final…']
+}
+
+Table Interview [headercolor: #2C3E50] {
+  interview_id int [pk, increment]
+  application_id int
+  round_id int
+  scheduled_at timestamp
+  mode varchar(255)
+  meeting_link varchar(255)
+  branch_id int
+  status varchar(255)
+  previous_interview_id int [note: 'Recursive relationship']
+}
+
+Table Interview_Panel [headercolor: #2C3E50] {
+  interview_id int
+  recruiter_id int
+  panel_role varchar(255)
+
+  indexes {
+    (interview_id, recruiter_id) [pk]
+  }
+}
+
+Table Interview_Feedback [headercolor: #2C3E50] {
+  feedback_id int [pk, increment]
+  interview_id int
+  recruiter_id int
+  rating int
+  comments text
+  recommendation varchar(255)
+}
+
+Table Offer [headercolor: #2C3E50] {
+  offer_id int [pk, increment]
+  application_id int
+  currency_id int
+  offered_salary decimal(12,2)
+  start_date date
+  expiry_date date
+  status varchar(255)
+  issued_by int
+}
+
+Table Employment_Contract [headercolor: #2C3E50] {
+  contract_id int [pk, increment]
+  offer_id int
+  contract_type varchar(255)
+  start_date date
+  end_date date
+  signed_at timestamp
+}
+
+// ======================================================================
+// G. Communication, Content & Support
+// ======================================================================
+Table Message [headercolor: #E74C3C] {
+  message_id int [pk, increment]
+  sender_id int
+  receiver_id int
+  application_id int
+  body text
+  sent_at timestamp
+  is_read boolean
+  parent_message_id int [note: 'Recursive relationship']
+}
+
+Table Message_Attachment [headercolor: #E74C3C] {
+  attachment_id int [pk, increment]
+  message_id int
+  file_path varchar(255)
+  file_type varchar(255)
+}
+
+Table Email_Template [headercolor: #E74C3C] {
+  template_id int [pk, increment]
+  company_id int
+  name varchar(255)
+  subject varchar(255)
+  body text
+}
+
+Table Support_Ticket [headercolor: #E74C3C] {
+  ticket_id int [pk, increment]
+  user_id int
+  assigned_admin_id int
+  subject varchar(255)
+  status varchar(255)
+  priority varchar(255)
+  created_at timestamp
+}
+
+Table Ticket_Reply [headercolor: #E74C3C] {
+  reply_id int [pk, increment]
+  ticket_id int
+  user_id int
+  body text
+  sent_at timestamp
+}
+
+Table Career_Article [headercolor: #E74C3C] {
+  article_id int [pk, increment]
+  author_id int
+  title varchar(255)
+  body text
+  category varchar(255)
+  published_at timestamp
+}
+
+Table Article_Comment [headercolor: #E74C3C] {
+  comment_id int [pk, increment]
+  article_id int
+  user_id int
+  body text
+  created_at timestamp
+  parent_comment_id int [note: 'Recursive relationship']
+}
+
+// ======================================================================
+// H. Billing
+// ======================================================================
+Table Subscription_Plan [headercolor: #16A085] {
+  plan_id int [pk, increment]
+  name varchar(255)
+  price decimal(12,2)
+  currency_id int
+  duration_days int
+  max_job_posts int
+}
+
+Table Company_Subscription [headercolor: #16A085] {
+  subscription_id int [pk, increment]
+  company_id int
+  plan_id int
+  start_date date
+  end_date date
+  status varchar(255)
+}
+
+Table Payment [headercolor: #16A085] {
+  payment_id int [pk, increment]
+  subscription_id int
+  amount decimal(12,2)
+  method varchar(255)
+  paid_at timestamp
+  transaction_ref varchar(255)
+}
+
+Table Invoice [headercolor: #16A085] {
+  invoice_id int [pk, increment]
+  payment_id int
+  invoice_number varchar(255)
+  issued_at timestamp
+  tax_amount decimal(12,2)
+}
+
+// ======================================================================
+// TABLE GROUPS (one per module)
+// ======================================================================
+TableGroup users_access [color: #3498DB] {
+  User
+  Role
+  Permission
+  Role_Permission
+  Login_History
+  Notification
+  Admin
+  Audit_Log
+}
+
+TableGroup lookup_location [color: #27AE60] {
+  Country
+  City
+  Address
+  Currency
+  Language
+  Industry
+  Employment_Type
+  Experience_Level
+}
+
+TableGroup candidate_profile [color: #F1C40F] {
+  Candidate
+  Education
+  Institution
+  Degree_Level
+  Work_Experience
+  Skill_Category
+  Skill
+  Candidate_Skill
+  Certification
+  Candidate_Certification
+  Candidate_Language
+  Resume
+  Project
+  Reference
+  Candidate_Connection
+  Saved_Job
+  Job_Alert
+  Follow_Company
+}
+
+TableGroup company_employer [color: #E67E22] {
+  Company
+  Branch
+  Department
+  Recruiter
+  Benefit
+  Company_Benefit
+  Company_Review
+  Company_Verification
+  Talent_Pool
+  Talent_Pool_Candidate
+}
+
+TableGroup jobs [color: #7F8C8D] {
+  Job_Category
+  Job_Posting
+  Job_Skill
+  Job_Benefit
+  Job_Question
+  Tag
+  Job_Tag
+  Job_View
+  Job_Report
+}
+
+TableGroup application_pipeline [color: #2C3E50] {
+  Application
+  Application_Status
+  Application_Status_History
+  Application_Source
+  Application_Answer
+  Rejection_Reason
+  Recruiter_Note
+  Background_Check
+  Referral
+  Assessment
+  Assessment_Question
+  Assessment_Attempt
+  Interview_Round
+  Interview
+  Interview_Panel
+  Interview_Feedback
+  Offer
+  Employment_Contract
+}
+
+TableGroup communication_support [color: #E74C3C] {
+  Message
+  Message_Attachment
+  Email_Template
+  Support_Ticket
+  Ticket_Reply
+  Career_Article
+  Article_Comment
+}
+
+TableGroup billing [color: #16A085] {
+  Subscription_Plan
+  Company_Subscription
+  Payment
+  Invoice
+}
+
+// ======================================================================
+// RELATIONSHIPS (foreign keys; self-references are the recursive ones)
+// ======================================================================
+// --- A. Users & Access
+Ref: User.role_id > Role.role_id
+Ref: Role.parent_role_id > Role.role_id  // recursive
+Ref: Role_Permission.role_id > Role.role_id
+Ref: Role_Permission.permission_id > Permission.permission_id
+Ref: Login_History.user_id > User.user_id
+Ref: Notification.user_id > User.user_id
+Ref: Admin.admin_id - User.user_id  // ISA / one-to-one
+Ref: Audit_Log.user_id > User.user_id
+
+// --- B. Lookup & Location
+Ref: City.country_id > Country.country_id
+Ref: Address.city_id > City.city_id
+Ref: Industry.parent_industry_id > Industry.industry_id  // recursive
+
+// --- C. Candidate Profile
+Ref: Candidate.candidate_id - User.user_id  // ISA / one-to-one
+Ref: Candidate.address_id > Address.address_id
+Ref: Candidate.nationality_id > Country.country_id
+Ref: Education.candidate_id > Candidate.candidate_id
+Ref: Education.institution_id > Institution.institution_id
+Ref: Education.degree_level_id > Degree_Level.degree_level_id
+Ref: Institution.city_id > City.city_id
+Ref: Work_Experience.candidate_id > Candidate.candidate_id
+Ref: Skill_Category.parent_category_id > Skill_Category.category_id  // recursive
+Ref: Skill.category_id > Skill_Category.category_id
+Ref: Candidate_Skill.candidate_id > Candidate.candidate_id
+Ref: Candidate_Skill.skill_id > Skill.skill_id
+Ref: Candidate_Certification.candidate_id > Candidate.candidate_id
+Ref: Candidate_Certification.certification_id > Certification.certification_id
+Ref: Candidate_Language.candidate_id > Candidate.candidate_id
+Ref: Candidate_Language.language_id > Language.language_id
+Ref: Resume.candidate_id > Candidate.candidate_id
+Ref: Project.candidate_id > Candidate.candidate_id
+Ref: Reference.candidate_id > Candidate.candidate_id
+Ref: Candidate_Connection.candidate_id > Candidate.candidate_id
+Ref: Candidate_Connection.connected_candidate_id > Candidate.candidate_id
+Ref: Saved_Job.candidate_id > Candidate.candidate_id
+Ref: Saved_Job.job_id > Job_Posting.job_id
+Ref: Job_Alert.candidate_id > Candidate.candidate_id
+Ref: Job_Alert.category_id > Job_Category.category_id
+Ref: Job_Alert.city_id > City.city_id
+Ref: Follow_Company.candidate_id > Candidate.candidate_id
+Ref: Follow_Company.company_id > Company.company_id
+
+// --- D. Company / Employer
+Ref: Company.industry_id > Industry.industry_id
+Ref: Company.parent_company_id > Company.company_id  // recursive
+Ref: Branch.company_id > Company.company_id
+Ref: Branch.address_id > Address.address_id
+Ref: Department.company_id > Company.company_id
+Ref: Department.parent_department_id > Department.department_id  // recursive
+Ref: Recruiter.recruiter_id - User.user_id  // ISA / one-to-one
+Ref: Recruiter.company_id > Company.company_id
+Ref: Recruiter.department_id > Department.department_id
+Ref: Recruiter.mentor_id > Recruiter.recruiter_id  // recursive
+Ref: Recruiter.supervisor_id > Recruiter.recruiter_id  // recursive
+Ref: Company_Benefit.company_id > Company.company_id
+Ref: Company_Benefit.benefit_id > Benefit.benefit_id
+Ref: Company_Review.company_id > Company.company_id
+Ref: Company_Review.candidate_id > Candidate.candidate_id
+Ref: Company_Verification.company_id > Company.company_id
+Ref: Company_Verification.verified_by > Admin.admin_id
+Ref: Talent_Pool.company_id > Company.company_id
+Ref: Talent_Pool.created_by > Recruiter.recruiter_id
+Ref: Talent_Pool_Candidate.pool_id > Talent_Pool.pool_id
+Ref: Talent_Pool_Candidate.candidate_id > Candidate.candidate_id
+Ref: Talent_Pool_Candidate.added_by > Recruiter.recruiter_id
+
+// --- E. Jobs
+Ref: Job_Category.parent_category_id > Job_Category.category_id  // recursive
+Ref: Job_Posting.company_id > Company.company_id
+Ref: Job_Posting.recruiter_id > Recruiter.recruiter_id
+Ref: Job_Posting.branch_id > Branch.branch_id
+Ref: Job_Posting.category_id > Job_Category.category_id
+Ref: Job_Posting.type_id > Employment_Type.type_id
+Ref: Job_Posting.level_id > Experience_Level.level_id
+Ref: Job_Posting.currency_id > Currency.currency_id
+Ref: Job_Posting.reposted_from_job_id > Job_Posting.job_id  // recursive
+Ref: Job_Skill.job_id > Job_Posting.job_id
+Ref: Job_Skill.skill_id > Skill.skill_id
+Ref: Job_Benefit.job_id > Job_Posting.job_id
+Ref: Job_Benefit.benefit_id > Benefit.benefit_id
+Ref: Job_Question.job_id > Job_Posting.job_id
+Ref: Job_Tag.job_id > Job_Posting.job_id
+Ref: Job_Tag.tag_id > Tag.tag_id
+Ref: Job_View.job_id > Job_Posting.job_id
+Ref: Job_View.candidate_id > Candidate.candidate_id
+Ref: Job_Report.job_id > Job_Posting.job_id
+Ref: Job_Report.reporter_id > User.user_id
+Ref: Job_Report.reviewed_by > Admin.admin_id
+
+// --- F. Application & Hiring Pipeline
+Ref: Application.job_id > Job_Posting.job_id
+Ref: Application.candidate_id > Candidate.candidate_id
+Ref: Application.resume_id > Resume.resume_id
+Ref: Application.status_id > Application_Status.status_id
+Ref: Application.source_id > Application_Source.source_id
+Ref: Application.previous_application_id > Application.application_id  // recursive
+Ref: Application_Status_History.application_id > Application.application_id
+Ref: Application_Status_History.status_id > Application_Status.status_id
+Ref: Application_Status_History.changed_by > User.user_id
+Ref: Application_Answer.application_id > Application.application_id
+Ref: Application_Answer.question_id > Job_Question.question_id
+Ref: Rejection_Reason.application_id > Application.application_id
+Ref: Rejection_Reason.rejected_by > Recruiter.recruiter_id
+Ref: Recruiter_Note.application_id > Application.application_id
+Ref: Recruiter_Note.recruiter_id > Recruiter.recruiter_id
+Ref: Background_Check.application_id > Application.application_id
+Ref: Referral.referrer_id > Candidate.candidate_id
+Ref: Referral.referred_id > Candidate.candidate_id
+Ref: Referral.job_id > Job_Posting.job_id
+Ref: Assessment.job_id > Job_Posting.job_id
+Ref: Assessment_Question.assessment_id > Assessment.assessment_id
+Ref: Assessment_Attempt.assessment_id > Assessment.assessment_id
+Ref: Assessment_Attempt.application_id > Application.application_id
+Ref: Interview.application_id > Application.application_id
+Ref: Interview.round_id > Interview_Round.round_id
+Ref: Interview.branch_id > Branch.branch_id
+Ref: Interview.previous_interview_id > Interview.interview_id  // recursive
+Ref: Interview_Panel.interview_id > Interview.interview_id
+Ref: Interview_Panel.recruiter_id > Recruiter.recruiter_id
+Ref: Interview_Feedback.interview_id > Interview.interview_id
+Ref: Interview_Feedback.recruiter_id > Recruiter.recruiter_id
+Ref: Offer.application_id > Application.application_id
+Ref: Offer.currency_id > Currency.currency_id
+Ref: Offer.issued_by > Recruiter.recruiter_id
+Ref: Employment_Contract.offer_id > Offer.offer_id
+
+// --- G. Communication, Content & Support
+Ref: Message.sender_id > User.user_id
+Ref: Message.receiver_id > User.user_id
+Ref: Message.application_id > Application.application_id
+Ref: Message.parent_message_id > Message.message_id  // recursive
+Ref: Message_Attachment.message_id > Message.message_id
+Ref: Email_Template.company_id > Company.company_id
+Ref: Support_Ticket.user_id > User.user_id
+Ref: Support_Ticket.assigned_admin_id > Admin.admin_id
+Ref: Ticket_Reply.ticket_id > Support_Ticket.ticket_id
+Ref: Ticket_Reply.user_id > User.user_id
+Ref: Career_Article.author_id > Admin.admin_id
+Ref: Article_Comment.article_id > Career_Article.article_id
+Ref: Article_Comment.user_id > User.user_id
+Ref: Article_Comment.parent_comment_id > Article_Comment.comment_id  // recursive
+
+// --- H. Billing
+Ref: Subscription_Plan.currency_id > Currency.currency_id
+Ref: Company_Subscription.company_id > Company.company_id
+Ref: Company_Subscription.plan_id > Subscription_Plan.plan_id
+Ref: Payment.subscription_id > Company_Subscription.subscription_id
+Ref: Invoice.payment_id > Payment.payment_id
