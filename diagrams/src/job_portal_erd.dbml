@@ -548,30 +548,66 @@ Table Referral [headercolor: #2C3E50] {
   created_at timestamp
 }
 
-Table Assessment [headercolor: #2C3E50] {
+Table Assessment_Template [headercolor: #2C3E50] {
   assessment_id int [pk, increment]
-  job_id int
-  title varchar(255)
-  type varchar(255)
+  company_id int
+  created_by int
+  assessment_title varchar(255)
+  description text
   duration_minutes int
+  total_marks int
   passing_score int
+  created_at timestamp
+  is_active boolean
 }
 
 Table Assessment_Question [headercolor: #2C3E50] {
   question_id int [pk, increment]
   assessment_id int
   question_text text
+  question_type varchar(255)
+  difficulty_level varchar(255)
+  marks int
   correct_answer text
-  points int
+  created_at timestamp
 }
 
-Table Assessment_Attempt [headercolor: #2C3E50] {
+Table Candidate_Assessment_Attempt [headercolor: #2C3E50] {
   attempt_id int [pk, increment]
   assessment_id int
   application_id int
-  score int
   started_at timestamp
   submitted_at timestamp
+  attempt_status varchar(255)
+  attempt_number int
+
+  indexes {
+    (application_id, assessment_id, attempt_number) [unique]
+  }
+}
+
+Table Assessment_Answer [headercolor: #2C3E50] {
+  answer_id int [pk, increment]
+  attempt_id int
+  question_id int
+  answer_text text
+  marks_awarded decimal(6,2)
+  is_correct boolean
+  submitted_at timestamp
+
+  indexes {
+    (attempt_id, question_id) [unique]
+  }
+}
+
+Table Assessment_Result [headercolor: #2C3E50] {
+  result_id int [pk, increment]
+  attempt_id int [unique, note: 'At most one result per attempt']
+  total_score decimal(6,2)
+  percentage decimal(5,2)
+  passed boolean
+  evaluated_at timestamp
+  evaluation_status varchar(255)
 }
 
 Table Interview_Round [headercolor: #2C3E50] {
@@ -815,9 +851,11 @@ TableGroup application_pipeline [color: #2C3E50] {
   Recruiter_Note
   Background_Check
   Referral
-  Assessment
+  Assessment_Template
   Assessment_Question
-  Assessment_Attempt
+  Candidate_Assessment_Attempt
+  Assessment_Answer
+  Assessment_Result
   Interview_Round
   Interview
   Interview_Panel
@@ -958,10 +996,14 @@ Ref: Background_Check.application_id > Application.application_id
 Ref: Referral.referrer_id > Candidate.candidate_id
 Ref: Referral.referred_id > Candidate.candidate_id
 Ref: Referral.job_id > Job_Posting.job_id
-Ref: Assessment.job_id > Job_Posting.job_id
-Ref: Assessment_Question.assessment_id > Assessment.assessment_id
-Ref: Assessment_Attempt.assessment_id > Assessment.assessment_id
-Ref: Assessment_Attempt.application_id > Application.application_id
+Ref: Assessment_Template.company_id > Company.company_id
+Ref: Assessment_Template.created_by > User.user_id
+Ref: Assessment_Question.assessment_id > Assessment_Template.assessment_id
+Ref: Candidate_Assessment_Attempt.assessment_id > Assessment_Template.assessment_id
+Ref: Candidate_Assessment_Attempt.application_id > Application.application_id
+Ref: Assessment_Answer.attempt_id > Candidate_Assessment_Attempt.attempt_id
+Ref: Assessment_Answer.question_id > Assessment_Question.question_id
+Ref: Assessment_Result.attempt_id - Candidate_Assessment_Attempt.attempt_id
 Ref: Interview.application_id > Application.application_id
 Ref: Interview.round_id > Interview_Round.round_id
 Ref: Interview.branch_id > Branch.branch_id

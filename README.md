@@ -2,6 +2,24 @@
 
 Each diagram shows the module's entities with all attributes and every relationship whose foreign key lives in that module. Entities from other modules appear as empty boxes where a foreign key points to them.
 
+## Summary
+
+84 tables in total: 71 core entities plus 13 associative (junction) tables, grouped into 8 modules.
+
+| Module | Tables |
+| :-- | --: |
+| A. Users & Access | 8 |
+| B. Lookup & Location | 8 |
+| C. Candidate Profile | 18 |
+| D. Company / Employer | 10 |
+| E. Jobs | 9 |
+| F. Application & Hiring Pipeline | 20 |
+| G. Communication, Content & Support | 7 |
+| H. Billing | 4 |
+| **Total** | **84** |
+
+Module F includes the candidate assessment sub-module (5 tables): `Assessment_Template`, `Assessment_Question`, `Candidate_Assessment_Attempt`, `Assessment_Answer`, `Assessment_Result`. `Assessment_Result.attempt_id` is UNIQUE, so each attempt has at most one result.
+
 ## A. Users & Access
 
 ```mermaid
@@ -536,28 +554,54 @@ erDiagram
     string status
     datetime created_at
   }
-  Assessment {
+  Assessment_Template {
     int assessment_id PK
-    int job_id FK
-    string title
-    string type
+    int company_id FK
+    int created_by FK
+    string assessment_title
+    text description
     int duration_minutes
+    int total_marks
     int passing_score
+    datetime created_at
+    boolean is_active
   }
   Assessment_Question {
     int question_id PK
     int assessment_id FK
     text question_text
+    string question_type
+    string difficulty_level
+    int marks
     text correct_answer
-    int points
+    datetime created_at
   }
-  Assessment_Attempt {
+  Candidate_Assessment_Attempt {
     int attempt_id PK
     int assessment_id FK
     int application_id FK
-    int score
     datetime started_at
     datetime submitted_at
+    string attempt_status
+    int attempt_number
+  }
+  Assessment_Answer {
+    int answer_id PK
+    int attempt_id FK
+    int question_id FK
+    text answer_text
+    decimal marks_awarded
+    boolean is_correct
+    datetime submitted_at
+  }
+  Assessment_Result {
+    int result_id PK
+    int attempt_id FK "unique"
+    decimal total_score
+    decimal percentage
+    boolean passed
+    datetime evaluated_at
+    string evaluation_status
   }
   Interview_Round {
     int round_id PK
@@ -625,10 +669,14 @@ erDiagram
   Candidate ||--o{ Referral : "referrer_id"
   Candidate ||--o{ Referral : "referred_id"
   Job_Posting ||--o{ Referral : "job_id"
-  Job_Posting ||--o{ Assessment : "job_id"
-  Assessment ||--o{ Assessment_Question : "assessment_id"
-  Assessment ||--o{ Assessment_Attempt : "assessment_id"
-  Application ||--o{ Assessment_Attempt : "application_id"
+  Company ||--o{ Assessment_Template : "company_id"
+  User ||--o{ Assessment_Template : "created_by"
+  Assessment_Template ||--o{ Assessment_Question : "assessment_id"
+  Assessment_Template ||--o{ Candidate_Assessment_Attempt : "assessment_id"
+  Application ||--o{ Candidate_Assessment_Attempt : "application_id"
+  Candidate_Assessment_Attempt ||--o{ Assessment_Answer : "attempt_id"
+  Assessment_Question ||--o{ Assessment_Answer : "question_id"
+  Candidate_Assessment_Attempt ||--o| Assessment_Result : "attempt_id"
   Application ||--o{ Interview : "application_id"
   Interview_Round ||--o{ Interview : "round_id"
   Branch ||--o{ Interview : "branch_id"
