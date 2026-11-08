@@ -194,7 +194,7 @@ erDiagram
   Skill {
     int skill_id PK
     string name
-    int category_id FK "recursive"
+    int category_id FK "→ Skill_Category"
   }
   Candidate_Skill {
     int candidate_id PK, FK
@@ -259,7 +259,7 @@ erDiagram
     int alert_id PK
     int candidate_id FK
     string keywords
-    int category_id FK "recursive"
+    int category_id FK "→ Job_Category"
     int city_id FK
     string frequency
   }
@@ -411,7 +411,7 @@ erDiagram
     int company_id FK
     int recruiter_id FK
     int branch_id FK
-    int category_id FK "recursive"
+    int category_id FK "→ Job_Category"
     int type_id FK
     int level_id FK
     int currency_id FK

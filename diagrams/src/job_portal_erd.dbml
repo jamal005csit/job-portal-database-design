@@ -1,5 +1,5 @@
 // Job Portal & Recruitment System — dbdiagram.io (DBML)
-// 82 tables, 15 recursive relationships. Paste into https://dbdiagram.io/d
+// 84 tables, 15 recursive relationships. Paste into https://dbdiagram.io/d
 // Legend: [pk] primary key · '-' one-to-one · '>' many-to-one
 
 // ======================================================================
@@ -184,7 +184,7 @@ Table Skill_Category [headercolor: #F1C40F] {
 Table Skill [headercolor: #F1C40F] {
   skill_id int [pk, increment]
   name varchar(255)
-  category_id int [note: 'Recursive relationship']
+  category_id int [note: 'FK → Skill_Category.category_id']
 }
 
 Table Candidate_Skill [headercolor: #F1C40F] {
@@ -279,7 +279,7 @@ Table Job_Alert [headercolor: #F1C40F] {
   alert_id int [pk, increment]
   candidate_id int
   keywords varchar(255)
-  category_id int [note: 'Recursive relationship']
+  category_id int [note: 'FK → Job_Category.category_id']
   city_id int
   frequency varchar(255)
 }
@@ -400,7 +400,7 @@ Table Job_Posting [headercolor: #7F8C8D] {
   company_id int
   recruiter_id int
   branch_id int
-  category_id int [note: 'Recursive relationship']
+  category_id int [note: 'FK → Job_Category.category_id']
   type_id int
   level_id int
   currency_id int
