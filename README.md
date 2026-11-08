@@ -1,4 +1,4 @@
-# Job Portal & Recruitment System — ERD per module (Mermaid)
+# Job Portal & Recruitment System - ERD per module (Mermaid)
 
 Each diagram shows the module's entities with all attributes and every relationship whose foreign key lives in that module. Entities from other modules appear as empty boxes where a foreign key points to them.
 
