@@ -30,6 +30,32 @@ app.get('/api/queries/:id/run', async (req, res) => {
   }
 });
 
+// ── LLM helpers ────────────────────────────────────────────────────────────
+async function callLLM(messages, { temperature = 0, max_tokens = 500 } = {}) {
+  const r = await fetch(`${process.env.LLM_BASE_URL.replace(/\/$/, '')}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.LLM_API_KEY}` },
+    body: JSON.stringify({ model: process.env.LLM_MODEL, temperature, max_tokens, messages }),
+  });
+  const data = await r.json();
+  const text = data.choices?.[0]?.message?.content;
+  if (!r.ok || !text) throw new Error('LLM returned no content: ' + JSON.stringify(data).slice(0, 300));
+  return text;
+}
+
+// Pull SQL out of a reply and reject anything that is not a single read-only query
+function cleanSql(text) {
+  const fenced = text.match(/```(?:sql)?\s*([\s\S]*?)```/i);
+  let s = (fenced ? fenced[1] : text).trim();
+  const start = s.search(/\b(with|select)\b/i);
+  if (start === -1) throw new Error('No SELECT found in reply');
+  s = s.slice(start).replace(/;+\s*$/, '').trim();
+  if (s.includes(';')) throw new Error('Multiple statements are not allowed');
+  if (/\b(insert|update|delete|drop|alter|truncate|grant|create|copy)\b/i.test(s))
+    throw new Error('Write keywords are not allowed');
+  return s;
+}
+
 // ── LLM: natural-language to SQL ───────────────────────────────────────────
 app.post('/api/ask', async (req, res) => {
   const { question } = req.body || {};
@@ -42,74 +68,37 @@ app.post('/api/ask', async (req, res) => {
   if (!schema) return res.status(503).json({ error: 'Schema digest not available. Connect a database first.' });
 
   try {
-    // Step 1: text-to-SQL
-    const sqlResp = await fetch(`${process.env.LLM_BASE_URL}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.LLM_API_KEY}` },
-      body: JSON.stringify({
-        model: process.env.LLM_MODEL,
-        temperature: 0,
-        max_tokens: 500,
-        messages: [
-          { role: 'system', content: `You are a PostgreSQL query generator. The database has these tables:\n\n${schema}\n\nReturn ONLY a single SELECT or WITH (CTE) statement—no markdown, no explanation, no INSERT/UPDATE/DELETE/DROP. Use double quotes around "User" (reserved word). The result must be one line or valid SQL. Limit rows to at most 25.` },
-          { role: 'user', content: question.trim() }
-        ]
-      })
-    });
-    const sqlData = await sqlResp.json();
-    if (!sqlResp.ok || !sqlData.choices?.[0]?.message?.content)
-      return res.status(502).json({ error: 'LLM did not return a response.', raw: sqlData });
-    let sql = sqlData.choices[0].message.content.trim().replace(/```[a-z]*\n?/g, '').replace(/```/g, '').trim();
+    const system = `You are a PostgreSQL query generator. The database has these tables:\n\n${schema}\n
+Return ONLY one SELECT or WITH statement inside a \`\`\`sql code block. No explanation.
+Use double quotes around "User". Do NOT add a LIMIT clause; one is added for you.
+Domain notes: "days to hire" = employment_contract.signed_at minus application.applied_at (in days), joined on application_id. Verify column names against the schema above.`;
 
-    // Guardrail: only SELECT / WITH
-    const normalized = sql.toUpperCase().replace(/\s+/g, ' ').trim();
-    if (!/^(SELECT|WITH)\b/.test(normalized))
-      return res.status(422).json({ error: 'The generated statement is not a SELECT query.', sql });
+    const messages = [
+      { role: 'system', content: system },
+      { role: 'user', content: question.trim() },
+    ];
 
-    // Step 2: execute (with retry on error)
-    let result;
-    try {
-      result = await runRaw(sql);
-    } catch (dbErr) {
-      // One retry: send the error to the LLM
-      const retryResp = await fetch(`${process.env.LLM_BASE_URL}/chat/completions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.LLM_API_KEY}` },
-        body: JSON.stringify({
-          model: process.env.LLM_MODEL,
-          temperature: 0,
-          max_tokens: 500,
-          messages: [
-            { role: 'system', content: `Fix this PostgreSQL error. Tables:\n\n${schema}` },
-            { role: 'user', content: question.trim() },
-            { role: 'assistant', content: sql },
-            { role: 'user', content: `Error: ${dbErr.message}. Fix the SQL.` }
-          ]
-        })
-      });
-      const retryData = await retryResp.json();
-      if (!retryResp.ok || !retryData.choices?.[0]?.message?.content)
-        return res.status(502).json({ error: 'Query failed and retry also did not return a response.', sql, dbError: dbErr.message });
-      sql = retryData.choices[0].message.content.trim().replace(/```[a-z]*\n?/g, '').replace(/```/g, '').trim();
-      result = await runRaw(sql);
+    let sql, result, lastErr;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const reply = await callLLM(messages);
+      console.log(`LLM reply (attempt ${attempt + 1}):`, JSON.stringify(reply));
+      try {
+        sql = cleanSql(reply);
+        result = await runRaw(sql);
+        lastErr = null;
+        break;
+      } catch (e) {
+        lastErr = e.message;
+        messages.push({ role: 'assistant', content: reply });
+        messages.push({ role: 'user', content: `That failed: ${e.message}\nReply with ONLY the corrected SQL in a \`\`\`sql block. No prose.` });
+      }
     }
+    if (lastErr) return res.status(422).json({ error: 'Could not build a valid query.', detail: lastErr, sql });
 
-    // Step 3: sql-to-text
-    const explainResp = await fetch(`${process.env.LLM_BASE_URL}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.LLM_API_KEY}` },
-      body: JSON.stringify({
-        model: process.env.LLM_MODEL,
-        temperature: 0.3,
-        max_tokens: 300,
-        messages: [
-          { role: 'system', content: 'You summarize SQL query results in clear, plain English. Keep it 1–3 sentences. If the result is empty, say "No matching records were found." Do not mention SQL or tables.' },
-          { role: 'user', content: `Question: ${question.trim()}\n\nResult (${result.rows.length} rows): ${JSON.stringify(result.rows.slice(0, 10))}` }
-        ]
-      })
-    });
-    const explData = await explainResp.json();
-    const answer = explData.choices?.[0]?.message?.content || '(No explanation generated)';
+    const answer = await callLLM([
+      { role: 'system', content: 'Answer in 1-3 plain-English sentences using ONLY the data given. If the result is empty, say "No matching records were found." Do not mention SQL or tables.' },
+      { role: 'user', content: `Question: ${question.trim()}\n\nResult (${result.rows.length} rows): ${JSON.stringify(result.rows.slice(0, 10))}` },
+    ], { temperature: 0.3, max_tokens: 300 });
 
     res.json({ question: question.trim(), sql, answer, rows: result.rows, ms: result.ms });
   } catch (err) {

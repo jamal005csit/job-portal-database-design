@@ -27,7 +27,8 @@ export async function runQuery(q, limit) {
 export async function runRaw(sql, limit = 25) {
   if (!pool) throw new Error('No database configured');
   const t0 = performance.now();
-  const safe = `${sql.trimEnd().replace(/;+$/,'')} LIMIT ${Math.min(limit, 25)}`;
+  const clean = sql.trim().replace(/;+\s*$/, '');
+  const safe = `SELECT * FROM (${clean}) AS q LIMIT ${Math.min(limit, 25)}`;
   const res = await pool.query(safe);
   return { source: 'postgres', rows: res.rows, ms: Math.round(performance.now() - t0) };
 }

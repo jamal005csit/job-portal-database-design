@@ -248,7 +248,7 @@ CREATE TABLE Job_Posting (
 
 CREATE TABLE Job_Skill (
   job_id          int NOT NULL REFERENCES Job_Posting(job_id),
-  skill_id        int NOT NULL REFERENCES Skill(skill_id),
+  skill_id        int NOT NULL,
   is_required     boolean NOT NULL DEFAULT TRUE,
   min_proficiency int CHECK (min_proficiency BETWEEN 1 AND 5),
   PRIMARY KEY (job_id, skill_id)
@@ -367,6 +367,10 @@ CREATE TABLE Skill (
   name         varchar(100) NOT NULL UNIQUE,
   category_id  int REFERENCES Skill_Category(category_id)
 );
+
+ALTER TABLE Job_Skill
+  ADD CONSTRAINT fk_job_skill_skill
+  FOREIGN KEY (skill_id) REFERENCES Skill(skill_id);
 
 CREATE TABLE Candidate_Skill (
   candidate_id        int NOT NULL REFERENCES Candidate(candidate_id),
@@ -675,7 +679,7 @@ CREATE TABLE Message_Attachment (
   attachment_id serial PRIMARY KEY,
   message_id    int NOT NULL REFERENCES Message(message_id),
   file_path     varchar(255) NOT NULL,
-  file_type     varchar(50)
+  file_type     varchar(120)
 );
 
 CREATE TABLE Email_Template (
