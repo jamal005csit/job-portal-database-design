@@ -1,79 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#03060f">
-<title>Job Portal · Data, Designed to Be Understood</title>
-<link rel="stylesheet" href="styles.css">
-<script type="module" src="app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobPortal · Database Explorer</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#/dashboard">
+      <span class="brand-ico" id="brandIco"></span>
+      <span><b>JobPortal</b><small>Database Explorer</small></span>
+    </a>
+    <nav id="nav"></nav>
+    <div class="conn" id="conn"></div>
+  </aside>
 
-<header class="bar">
-  <a class="brand" href="#/dashboard" aria-label="Job Portal home"><i aria-hidden="true"></i>Job Portal</a>
-  <nav class="pill" aria-label="Primary">
-    <a href="#/dashboard" data-route="dashboard">Dashboard</a>
-    <a href="#/explorer" data-route="explorer"><span class="wide">Database </span>Explorer</a>
-    <a href="#/ask" data-route="ask">Ask AI</a>
-  </nav>
-</header>
+  <div class="main">
+    <header class="topbar">
+      <label class="search">
+        <span id="searchIco"></span>
+        <input id="globalSearch" type="search" placeholder="Search for entities, tables, or ask a question…" autocomplete="off">
+      </label>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+      <span class="divider"></span>
+      <span class="avatar">J</span>
+    </header>
+    <main id="view"></main>
+  </div>
 
-<main id="main" tabindex="-1">
-
-  <section class="view" id="view-dashboard" aria-labelledby="h-dash">
-    <div class="hero">
-      <h1 id="h-dash">Job Portal &amp; Recruitment<br>Analytics&nbsp;Dashboard</h1>
-      <p class="sub">An interactive database intelligence platform connecting structured data, analytics, and decision-making.</p>
-      <ol class="flow" aria-label="From database to insight">
-        <li>Job Postings</li><li>Applications</li><li>Pipeline</li><li>Analytics</li>
-      </ol>
-    </div>
-    <div class="stage" id="bi">
-      <img
-        src="/images/job_portal.png"
-        alt="KOB job portal Power BI dashboard: hiring funnel, application status, time to hire, company engagement and active jobs"
-        width="1600" height="900"
-        loading="lazy"
-        style="width:auto;height:auto;display:block;border-radius:12px;">
-    </div>
-  </section>
-
-  <section class="view" id="view-explorer" aria-labelledby="h-exp" hidden>
-    <div class="hero compact">
-      <h1 id="h-exp">Explore the Data.</h1>
-      <p class="sub">Query the underlying PostgreSQL dataset through a curated collection of analytical queries.</p>
-    </div>
-    <div class="explorer">
-      <div class="library" id="library" role="tablist" aria-label="Query library" aria-orientation="vertical"></div>
-      <div class="panes">
-        <figure class="sql" id="sql-pane" hidden>
-          <figcaption id="sql-title"></figcaption>
-          <pre><code id="sql-code"></code></pre>
-        </figure>
-        <div class="results" id="results" aria-live="polite">
-          <p class="hint">Select a query to see its SQL and results.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="view" id="view-ask" aria-labelledby="h-ask" hidden>
-    <div class="hero compact">
-      <h1 id="h-ask">Ask the Data.</h1>
-      <p class="sub">Ask questions in plain English. The system generates SQL, runs it, and explains the results — no SQL knowledge needed.</p>
-    </div>
-    <div class="ask-container">
-      <div class="ask-chat" id="ask-chat" aria-live="polite" role="log"></div>
-      <div class="ask-bar">
-        <input id="ask-input" type="text" placeholder="e.g., How many published jobs are there?" aria-label="Your question">
-        <button id="ask-send" aria-label="Send question">&#10148;</button>
-      </div>
-    </div>
-  </section>
-
-</main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
 </body>
 </html>

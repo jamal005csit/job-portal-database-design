@@ -2,7 +2,8 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { byId, catalog } from './queries.js';
-import { runQuery, runRaw, buildSchemaDigest, getSchemaDigest } from './db.js';
+import { runQuery, runRaw, buildSchemaDigest, getSchemaDigest, hasDb, getSchemaInfo, getSample } from './db.js';
+import { GROUPS } from './entities.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -11,6 +12,7 @@ app.use(express.json({ limit: '8kb' })); // for the /api/ask POST body
 
 // ── Config ─────────────────────────────────────────────────────────────────
 app.get('/api/config', (_req, res) => res.json({
+  dbConnected: hasDb(),
   powerBiEmbedUrl: process.env.POWER_BI_EMBED_URL || null,
   llmEnabled: !!(process.env.LLM_API_KEY && process.env.LLM_BASE_URL && process.env.LLM_MODEL),
 }));
@@ -27,6 +29,50 @@ app.get('/api/queries/:id/run', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'The query could not be completed.' });
+  }
+});
+
+// ── Entities (live from Postgres) ──────────────────────────────────────────
+const lc = s => s.toLowerCase();
+
+function buildEntities(info) {
+  const byLower = Object.fromEntries(Object.keys(info).map(k => [lc(k), k]));
+  const used = new Set();
+  const cards = [];
+  for (const g of GROUPS) {
+    const tables = g.tables.map(t => byLower[t]).filter(Boolean);
+    if (!tables.length) continue;
+    tables.forEach(t => used.add(t));
+    const primary = byLower[g.primary] || tables[0];
+    cards.push({ id: g.id, title: g.title, icon: g.icon, description: g.description,
+      primary, records: info[primary].rows, tables });
+  }
+  const rest = Object.keys(info).filter(t => !used.has(t));
+  if (rest.length) cards.push({ id: 'other', title: 'Other', icon: 'grid',
+    description: 'Tables not part of another group.', primary: rest[0],
+    records: info[rest[0]].rows, tables: rest });
+  return cards;
+}
+
+app.get('/api/entities', async (_req, res) => {
+  try {
+    const info = await getSchemaInfo();
+    if (!info) return res.status(503).json({ error: 'No database connected.' });
+    res.json({ entities: buildEntities(info), tables: info });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not read the schema.' });
+  }
+});
+
+app.get('/api/tables/:name/sample', async (req, res) => {
+  try {
+    const rows = await getSample(req.params.name);
+    if (!rows) return res.status(404).json({ error: 'Unknown table.' });
+    res.json({ rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not read sample rows.' });
   }
 });
 

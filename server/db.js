@@ -78,3 +78,58 @@ export async function buildSchemaDigest() {
 }
 
 export function getSchemaDigest() { return schemaDigest; }
+
+export const hasDb = () => !!pool;
+
+/** Live schema for the Entities pages: columns, PK/FK, row counts. Cached for 60s. */
+let infoCache = null, infoAt = 0;
+export async function getSchemaInfo() {
+  if (!pool) return null;
+  if (infoCache && Date.now() - infoAt < 60_000) return infoCache;
+
+  const [cols, pks, fks, tables] = await Promise.all([
+    pool.query(`SELECT table_name, column_name, data_type, is_nullable
+                FROM information_schema.columns WHERE table_schema = 'public'
+                ORDER BY table_name, ordinal_position`),
+    pool.query(`SELECT tc.table_name, kcu.column_name
+                FROM information_schema.table_constraints tc
+                JOIN information_schema.key_column_usage kcu
+                  ON tc.constraint_name = kcu.constraint_name AND tc.table_schema = kcu.table_schema
+                WHERE tc.constraint_type = 'PRIMARY KEY' AND tc.table_schema = 'public'`),
+    pool.query(`SELECT cl.relname AS table_name, a.attname AS column_name,
+                       rcl.relname AS ref_table, ra.attname AS ref_column
+                FROM pg_constraint c
+                JOIN pg_class cl  ON cl.oid = c.conrelid
+                JOIN pg_namespace n ON n.oid = cl.relnamespace AND n.nspname = 'public'
+                JOIN pg_class rcl ON rcl.oid = c.confrelid
+                CROSS JOIN LATERAL unnest(c.conkey, c.confkey) AS k(attnum, fattnum)
+                JOIN pg_attribute a  ON a.attrelid  = c.conrelid  AND a.attnum  = k.attnum
+                JOIN pg_attribute ra ON ra.attrelid = c.confrelid AND ra.attnum = k.fattnum
+                WHERE c.contype = 'f'`),
+    pool.query(`SELECT table_name FROM information_schema.tables
+                WHERE table_schema = 'public' AND table_type = 'BASE TABLE' ORDER BY table_name`),
+  ]);
+
+  const info = {};
+  for (const { table_name: t } of tables.rows) info[t] = { name: t, columns: [], pk: [], fks: [], rows: 0 };
+  for (const c of cols.rows) info[c.table_name]?.columns.push(
+    { name: c.column_name, type: c.data_type, nullable: c.is_nullable === 'YES' });
+  for (const p of pks.rows) info[p.table_name]?.pk.push(p.column_name);
+  for (const f of fks.rows) info[f.table_name]?.fks.push(
+    { column: f.column_name, refTable: f.ref_table, refColumn: f.ref_column });
+  await Promise.all(Object.values(info).map(async t => {
+    const r = await pool.query(`SELECT COUNT(*)::int AS n FROM "${t.name.replace(/"/g, '""')}"`);
+    t.rows = r.rows[0].n;
+  }));
+
+  infoCache = info; infoAt = Date.now();
+  return info;
+}
+
+/** First rows of one table (name must exist in the schema info). */
+export async function getSample(table, n = 5) {
+  const info = await getSchemaInfo();
+  if (!info?.[table]) return null;
+  const r = await pool.query(`SELECT * FROM "${table.replace(/"/g, '""')}" LIMIT ${Math.min(n, 20)}`);
+  return r.rows;
+}

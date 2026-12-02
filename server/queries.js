@@ -192,6 +192,22 @@ LIMIT $1;`,
     mock: rows(['experience_level','jobs','avg_min','avg_max','avg_midpoint'],
       [['Entry',2,12500,25500,19000],['Mid-Level',3,24333,39333,31833],
        ['Senior',2,110000,155000,132500],['Lead',1,60000,90000,75000]]) },
+
+  // ── 11. Monthly trend (CTE, generate_series, correlated subqueries) ──
+  { id: 'monthly-trend', title: 'Applications & Hires per Month', description: 'Last 6 months: applications received vs. contracts signed',
+    sql: `WITH months AS (
+  SELECT generate_series(date_trunc('month', CURRENT_DATE) - INTERVAL '5 months',
+                         date_trunc('month', CURRENT_DATE), INTERVAL '1 month')::date AS month
+)
+SELECT to_char(m.month, 'Mon') AS label, m.month,
+  (SELECT COUNT(*) FROM Application a WHERE date_trunc('month', a.applied_at)::date = m.month) AS applications,
+  (SELECT COUNT(*) FROM Employment_Contract ec WHERE date_trunc('month', ec.signed_at)::date = m.month) AS hires
+FROM months m
+ORDER BY m.month
+LIMIT $1;`,
+    mock: rows(['label','month','applications','hires'],
+      [['Jul','2026-07-01',0,0],['Aug','2026-08-01',0,0],['Sep','2026-09-01',0,0],
+       ['Oct','2026-10-01',7,0],['Nov','2026-11-01',3,0],['Dec','2026-12-01',0,0]]) },
 ];
 
 export const byId  = id => QUERIES.find(q => q.id === id);
