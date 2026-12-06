@@ -1,5 +1,7 @@
 // Job Portal & Recruitment System — Analytical Queries (DQL)
 // Each query showcases different SQL constructs: aggregates, joins, set ops, window functions, subqueries, CTEs.
+// Faster run per query, from the Query Performance Report (one run each, row limit 25).
+// Old SQL: 1, 2, 5, 6, 9, 10.  New SQL: 3, 4, 7, 8, 11.  (1, 4, 10 are identical in both.)
 
 const rows = (keys, data) => data.map(r => Object.fromEntries(keys.map((k, i) => [k, r[i]])));
 
@@ -53,15 +55,20 @@ LIMIT $1;`,
 
   // ── 3. Most in-demand skills (aggregates, JOIN, ORDER BY + LIMIT) ───
   { id: 'skill-demand', title: 'Most In-Demand Skills', description: 'Skills requested by the most job postings with applicant counts',
-    sql: `SELECT s.name AS skill, COUNT(DISTINCT js.job_id) AS job_postings,
-      ROUND(AVG(js.min_proficiency), 1) AS avg_min_proficiency,
-      COUNT(DISTINCT cs.candidate_id) AS candidates_with_skill
-FROM Skill s
-JOIN Job_Skill js ON js.skill_id = s.skill_id
-LEFT JOIN Candidate_Skill cs ON cs.skill_id = s.skill_id
-GROUP BY s.skill_id, s.name
-ORDER BY job_postings DESC
-LIMIT $1;`,
+    sql: `WITH ranked_skills AS (
+  SELECT s.skill_id, s.name AS skill, COUNT(DISTINCT js.job_id) AS job_postings,
+         ROUND(AVG(js.min_proficiency), 1) AS avg_min_proficiency
+  FROM Skill s
+  JOIN Job_Skill js ON js.skill_id = s.skill_id
+  GROUP BY s.skill_id, s.name
+  ORDER BY job_postings DESC, s.skill_id
+  LIMIT $1
+)
+SELECT s.skill, s.job_postings, s.avg_min_proficiency,
+  (SELECT COUNT(DISTINCT cs.candidate_id) FROM Candidate_Skill cs
+   WHERE cs.skill_id = s.skill_id) AS candidates_with_skill
+FROM ranked_skills s
+ORDER BY s.job_postings DESC, s.skill_id;`,
     mock: rows(['skill','job_postings','avg_min_proficiency','candidates_with_skill'],
       [['PostgreSQL',4,3,3], ['Python',4,3.3,4], ['React',2,4,1],
        ['Kubernetes',3,3.3,1], ['TypeScript',2,3.5,1], ['AWS',3,4,2]]) },
@@ -125,7 +132,7 @@ LIMIT $1;`,
     sql: `SELECT src.name AS source,
       COUNT(app.application_id) AS applications,
       COUNT(DISTINCT app.candidate_id) AS unique_candidates,
-      COUNT(DISTINCT CASE WHEN ast.name IN ('Interview','Offer','Hired') THEN app.application_id END) AS advanced_pipeline
+      COUNT(app.application_id) FILTER (WHERE ast.name IN ('Interview','Offer','Hired')) AS advanced_pipeline
 FROM Application_Source src
 LEFT JOIN Application app ON app.source_id = src.source_id
 LEFT JOIN Application_Status ast ON ast.status_id = app.status_id
@@ -138,8 +145,9 @@ LIMIT $1;`,
   // ── 8. Skill match report (subquery: candidates matching job skills) ─
   { id: 'skill-match', title: 'Candidate–Job Skill Match', description: 'For each published job, how many matching candidates exist',
     sql: `SELECT jp.title, jp.job_id,
-      COUNT(DISTINCT js.skill_id) AS required_skills,
-      (SELECT COUNT(DISTINCT ca.candidate_id)
+      (SELECT COUNT(DISTINCT js.skill_id) FROM Job_Skill js
+       WHERE js.job_id = jp.job_id) AS required_skills,
+      (SELECT COUNT(*)
        FROM Candidate ca
        WHERE NOT EXISTS (
          SELECT 1 FROM Job_Skill js2
@@ -149,9 +157,7 @@ LIMIT $1;`,
            )
        )) AS matching_candidates
 FROM Job_Posting jp
-LEFT JOIN Job_Skill js ON js.job_id = jp.job_id
 WHERE jp.status = 'published'
-GROUP BY jp.job_id, jp.title
 ORDER BY matching_candidates DESC
 LIMIT $1;`,
     mock: rows(['title','job_id','required_skills','matching_candidates'],
@@ -200,8 +206,10 @@ LIMIT $1;`,
                          date_trunc('month', CURRENT_DATE), INTERVAL '1 month')::date AS month
 )
 SELECT to_char(m.month, 'Mon') AS label, m.month,
-  (SELECT COUNT(*) FROM Application a WHERE date_trunc('month', a.applied_at)::date = m.month) AS applications,
-  (SELECT COUNT(*) FROM Employment_Contract ec WHERE date_trunc('month', ec.signed_at)::date = m.month) AS hires
+  (SELECT COUNT(*) FROM Application a WHERE a.applied_at >= m.month
+     AND a.applied_at < m.month + INTERVAL '1 month') AS applications,
+  (SELECT COUNT(*) FROM Employment_Contract ec WHERE ec.signed_at >= m.month
+     AND ec.signed_at < m.month + INTERVAL '1 month') AS hires
 FROM months m
 ORDER BY m.month
 LIMIT $1;`,
