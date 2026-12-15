@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · JobPortal Database Explorer</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { /* ignore */ }</script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <header class="auth-top">
+    <a class="brand" href="/login">
+      <span class="brand-ico" id="brandIco"></span>
+      <span><b>JobPortal</b><small>Database Explorer</small></span>
+    </a>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-hero">
+      <svg class="sky" id="sky" width="520" height="140" viewBox="0 0 520 140" aria-hidden="true"></svg>
+      <h1>Job Portal</h1>
+      <p>Explore. Analyze. Query.</p>
+    </section>
+
+    <div class="auth-notice" id="notice" role="status" hidden></div>
+
+    <!-- Step 1: choose a role -->
+    <section class="auth-view" id="view-role" data-view="role" aria-labelledby="roleTitle">
+      <h2 class="auth-title" id="roleTitle">How would you like to continue?</h2>
+      <p class="muted auth-sub">Choose your role to open the Job Portal Database Explorer.</p>
+      <div class="role-grid">
+        <a class="role-card" href="/login/admin" data-go="admin">
+          <span class="role-top"><span class="ico" data-ico="shield"></span><span class="pill">Credentials required</span></span>
+          <h3>Admin</h3>
+          <p>Full access to the Job Portal Database Explorer.</p>
+          <ul class="role-list">
+            <li data-ico="home">Dashboard &amp; live statistics</li>
+            <li data-ico="grid">Entities, ERDs &amp; sample data</li>
+            <li data-ico="code">SQL Playground</li>
+            <li data-ico="spark">NL2SQL Assistant</li>
+          </ul>
+          <span class="role-go">Continue as Admin <span data-ico="arrow"></span></span>
+        </a>
+        <a class="role-card" href="/login/user" data-go="user">
+          <span class="role-top"><span class="ico" data-ico="user"></span><span class="pill">Name only</span></span>
+          <h3>User</h3>
+          <p>Explore the database using SQL and natural-language queries.</p>
+          <ul class="role-list">
+            <li data-ico="code">SQL Playground</li>
+            <li data-ico="spark">NL2SQL Assistant</li>
+            <li data-ico="info">About</li>
+          </ul>
+          <span class="role-go">Continue as User <span data-ico="arrow"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Step 2a: admin login -->
+    <section class="auth-view" id="view-admin" data-view="admin" hidden aria-labelledby="adminTitle">
+      <form class="panel auth-form" id="adminForm" novalidate>
+        <a class="auth-back" href="/login" data-go="role"><span data-ico="back"></span> Choose a different role</a>
+        <div class="auth-form-head">
+          <span class="ico" data-ico="shield"></span>
+          <div><h2 id="adminTitle">Admin sign in</h2><p class="muted">Full access to the Database Explorer.</p></div>
+        </div>
+        <label class="fld"><span>Username</span>
+          <input class="field" id="adminUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200" required>
+        </label>
+        <label class="fld"><span>Password</span>
+          <span class="pw-wrap">
+            <input class="field" id="adminPass" name="password" type="password" autocomplete="current-password" maxlength="500" required>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false"></button>
+          </span>
+        </label>
+        <div class="auth-err" id="adminErr" role="alert" aria-live="assertive"></div>
+        <button class="btn wide" type="submit" id="adminBtn">Login</button>
+        <p class="auth-foot muted"><span data-ico="lock"></span> Credentials are verified on the server and never stored in your browser.</p>
+      </form>
+    </section>
+
+    <!-- Step 2b: user entry -->
+    <section class="auth-view" id="view-user" data-view="user" hidden aria-labelledby="userTitle">
+      <form class="panel auth-form" id="userForm" novalidate>
+        <a class="auth-back" href="/login" data-go="role"><span data-ico="back"></span> Choose a different role</a>
+        <div class="auth-form-head">
+          <span class="ico" data-ico="user"></span>
+          <div><h2 id="userTitle">Enter as User</h2><p class="muted">No account needed. Just tell us your name.</p></div>
+        </div>
+        <label class="fld"><span>Name</span>
+          <input class="field" id="userName" name="name" autocomplete="name" maxlength="40" required>
+          <small class="muted">2–40 characters: letters, numbers, spaces and . ' - _</small>
+        </label>
+        <div class="auth-err" id="userErr" role="alert" aria-live="assertive"></div>
+        <button class="btn wide" type="submit" id="userBtn">Enter</button>
+        <p class="auth-foot muted"><span data-ico="info"></span> User mode includes the SQL Playground, NL2SQL Assistant and About pages.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="/login.js"></script>
+</body>
+</html>

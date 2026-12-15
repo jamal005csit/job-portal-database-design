@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JobPortal · Database Explorer</title>
-  <link rel="stylesheet" href="styles.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { /* ignore */ }</script>
+  <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="app-shell">
   <aside class="sidebar">
-    <a class="brand" href="#/dashboard">
+    <a class="brand" href="/" id="brandLink">
       <span class="brand-ico" id="brandIco"></span>
       <span><b>JobPortal</b><small>Database Explorer</small></span>
     </a>
@@ -24,12 +25,21 @@
       </label>
       <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       <span class="divider"></span>
-      <span class="avatar">J</span>
+      <div class="profile" id="profile">
+        <button class="profile-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">
+          <span class="profile-meta"><b id="profileName"></b><span class="role-badge" id="profileRole"></span></span>
+          <span class="avatar" id="avatar"></span>
+        </button>
+        <div class="profile-menu" id="profileMenu" role="menu">
+          <div class="who"><b id="menuName"></b><span id="menuRole"></span></div>
+          <button role="menuitem" id="logoutBtn"></button>
+        </div>
+      </div>
     </header>
     <main id="view"></main>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

@@ -20,6 +20,33 @@ Each diagram shows the module's entities with all attributes and every relations
 
 Module F includes the candidate assessment sub-module (5 tables): `Assessment_Template`, `Assessment_Question`, `Candidate_Assessment_Attempt`, `Assessment_Answer`, `Assessment_Result`. `Assessment_Result.attempt_id` is UNIQUE, so each attempt has at most one result.
 
+## Running the Database Explorer (web app)
+
+The `server/` (Node.js + Express) and `public/` (vanilla JS) folders hold a read-only web explorer for this database.
+
+```bash
+npm install
+cp .env.example .env        # Windows: copy .env.example .env
+# edit .env: ADMIN_USERNAME, ADMIN_PASSWORD, DATABASE_URL (or POSTGRES_*), LLM_*
+npm start                   # http://localhost:3000
+```
+
+Requires Node.js 20.6 or newer (`--env-file`). Load the database with `db/duckdb/schema.sql`, then `db/seed_realistic.sql`, then `db/duckdb/views.sql`.
+
+### Roles and access control
+
+Opening the site shows a role selection page.
+
+| Role | How to enter | Pages |
+| :-- | :-- | :-- |
+| **Admin** | Username + password from `ADMIN_USERNAME` / `ADMIN_PASSWORD` in `.env`, verified on the server | Dashboard, Entities, SQL Playground, NL2SQL Assistant, About (and Power BI if configured) |
+| **User** | Any name (2–40 letters, digits, spaces, `. ' - _`) | SQL Playground, NL2SQL Assistant, About |
+
+- Sessions are stored on the server; the browser only holds a random token in an `HttpOnly`, `SameSite=Strict` cookie.
+- Every page request and every API call is checked against the session's role. A User who opens `/dashboard` or `/entities` gets HTTP 403, and `/api/entities` and `/api/tables/*` return 403.
+- Admin login is rate-limited (5 failed attempts per 15 minutes per IP). Logging out deletes the server session.
+- The policy lives in one place: `PAGE_ACCESS` in `server/auth.js`.
+
 ## A. Users & Access
 
 ```mermaid

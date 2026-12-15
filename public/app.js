@@ -31,13 +31,18 @@ const ICONS = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
   pie: '<path d="M12 3v9h9"/><path d="M20 15a9 9 0 11-11-11"/>',
+  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  logout: '<path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
 };
 const ico = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ICONS.grid}</svg>`;
 
 async function api(url, opts) {
-  const r = await fetch(url, opts);
+  const r = await fetch(url, { credentials: 'same-origin', ...opts });
   let data = null;
   try { data = await r.json(); } catch { /* non-JSON */ }
+  if (r.status === 401) { location.replace('/login?expired=1'); throw new Error('Session expired.'); }
   if (!r.ok) {
     const e = new Error(data?.error || `Request failed (${r.status})`);
     e.detail = data?.detail; e.sql = data?.sql; throw e;
@@ -72,6 +77,11 @@ function tableHtml(rows) {
 
 // ── app state ──────────────────────────────────────────────────────────────
 let config = { llmEnabled: false, dbConnected: false, powerBiEmbedUrl: null };
+// Who is signed in. Comes from the server (/api/auth/session); the server also
+// enforces every permission, so changing this object in dev tools unlocks nothing.
+let session = { role: null, name: '', pages: [], home: 'playground' };
+const isAdmin = () => session.role === 'admin';
+const ROLE_LABEL = { admin: 'Admin', user: 'User' };
 let entitiesP = null;
 const getEntities = () => (entitiesP ??= api('/api/entities').catch(e => { entitiesP = null; throw e; }));
 let pendingQuestion = null;
@@ -84,15 +94,46 @@ const NAV = [
 ];
 function buildShell() {
   $('#brandIco').innerHTML = ico('briefcase', 24);
+  $('#brandLink').setAttribute('href', `/${session.home}`);
   $('#searchIco').innerHTML = ico('search', 18);
-  $('#nav').innerHTML = NAV.filter(n => n[0] !== 'powerbi' || config.powerBiEmbedUrl)
-    .map(([id, label, i]) => `<a href="#/${id}" data-r="${id}">${ico(i, 20)}<span>${label}</span></a>`).join('');
+  // Sidebar is built only from the pages the server says this role may open.
+  $('#nav').innerHTML = NAV.filter(n => session.pages.includes(n[0]) && (n[0] !== 'powerbi' || config.powerBiEmbedUrl))
+    .map(([id, label, i]) => `<a href="/${id}" data-r="${id}">${ico(i, 20)}<span>${label}</span></a>`).join('');
+  if (!isAdmin()) $('#globalSearch').placeholder = config.llmEnabled ? 'Ask a question about the job portal data…' : 'Ask a question (LLM not configured)…';
+  buildProfile();
   const now = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
   $('#conn').innerHTML = `<div class="row">${ico('db', 24)}<span>${config.dbConnected ? 'Connected to<br><b>PostgreSQL</b>' : 'Demo mode<br><b>Sample data</b>'}</span></div>
     <hr><div class="muted">Last refreshed<br><span style="color:var(--text)">${esc(now)}</span></div>`;
   let saved = 'dark'; try { saved = localStorage.getItem('theme') || 'dark'; } catch { /* ignore */ }
   setTheme(saved);
   $('#themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+}
+function buildProfile() {
+  const role = ROLE_LABEL[session.role] || '';
+  const initial = ([...session.name.trim()][0] || '?').toUpperCase();
+  $('#avatar').textContent = initial;
+  $('#profileName').textContent = session.name;
+  $('#profileRole').className = `role-badge ${session.role}`;
+  $('#profileRole').innerHTML = `<i></i>${esc(role)}`;
+  $('#menuName').textContent = session.name;
+  $('#menuRole').textContent = isAdmin() ? 'Admin · full access' : 'User · SQL Playground, NL2SQL, About';
+  $('#logoutBtn').innerHTML = `${ico('logout', 18)} Log out`;
+  $('#profileBtn').title = `${session.name} (${role})`;
+
+  const btn = $('#profileBtn'), menu = $('#profileMenu');
+  const setOpen = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.onclick = e => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); };
+  document.addEventListener('click', e => { if (!e.target.closest('#profile')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  $('#logoutBtn').onclick = logout;
+}
+async function logout() {
+  const b = $('#logoutBtn'); b.disabled = true;
+  try {
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  } catch { /* the server session will still expire */ }
+  document.body.style.transition = 'opacity .2s'; document.body.style.opacity = '0';
+  setTimeout(() => location.replace('/login?signed_out=1'), 200);
 }
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
@@ -102,13 +143,30 @@ function setTheme(t) {
 
 // ── router ─────────────────────────────────────────────────────────────────
 const ROUTES = { dashboard: renderDashboard, entities: renderEntitiesPage, playground: renderPlayground, ask: renderAsk, powerbi: renderPowerBi, about: renderAbout };
+// Pages are real paths (/dashboard, /playground, …). The server checks the role
+// before serving them; the client checks again so in-app navigation matches.
+const pageId = () => location.pathname.replace(/^\/+/, '').split('/')[0];
+function navigate(path, { replace = false } = {}) {
+  if (path !== location.pathname) history[replace ? 'replaceState' : 'pushState'](null, '', path);
+  route();
+}
 function route() {
-  const id = (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]) || 'dashboard';
-  const fn = ROUTES[id] || renderDashboard;
+  let id = pageId();
+  if (!ROUTES[id]) { history.replaceState(null, '', `/${session.home}`); id = session.home; }
+  const allowed = session.pages.includes(id);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.r === id));
   $('#view').innerHTML = '';
   window.scrollTo(0, 0);
-  fn($('#view'));
+  document.title = `${(NAV.find(n => n[0] === id) || [, 'JobPortal'])[1]} · JobPortal Database Explorer`;
+  (allowed ? ROUTES[id] : renderDenied)($('#view'));
+}
+function renderDenied(el) {
+  document.title = 'Access denied · JobPortal Database Explorer';
+  el.innerHTML = hero('Access denied', 'This page is not available in your role.', false) + `
+    <section class="panel denied" role="alert"><span class="ico">${ico('lock', 26)}</span>
+      <h3>You don't have permission to view this page</h3>
+      <p>You're signed in as <b>${esc(session.name)}</b> (${esc(ROLE_LABEL[session.role])}). This area is reserved for administrators.</p>
+      <a class="btn" href="/${session.home}">${ico('arrow', 14)} Go to ${esc((NAV.find(n => n[0] === session.home) || [, 'home'])[1])}</a></section>`;
 }
 
 function hero(title, sub, withSky = true) {
@@ -210,7 +268,7 @@ function mountMiniNl(el) {
     <div class="body"><div class="nlrow">${ico('search', 16)}<input id="miniQ" placeholder="Ask me anything in natural language…" ${config.llmEnabled ? '' : 'disabled'}></div>
     <button class="btn wide" id="miniGo" ${config.llmEnabled ? '' : 'disabled'}>${ico('play', 14)} Generate SQL</button>
     ${sqlBox('miniSql', '-- Generated SQL will appear here')}<div id="miniAns"></div>
-    <div style="margin-top:10px"><a class="link" href="#/ask">Open full assistant ${ico('arrow', 14)}</a></div></div>`;
+    <div style="margin-top:10px"><a class="link" href="/ask">Open full assistant ${ico('arrow', 14)}</a></div></div>`;
   wireCopy($('#miniSql'));
   const go = async () => {
     const q = $('#miniQ').value.trim(); if (q.length < 3) return;
@@ -307,7 +365,7 @@ async function mountEntities(el, { limit }) {
   const shown = entities.slice(0, limit);
   el.innerHTML = `<div class="split">
     <section class="panel"><header><h3>${ico('db')} Entities Overview</h3>
-      ${limit < entities.length ? `<a class="link" href="#/entities">View All ${ico('arrow', 14)}</a>` : `<span class="pill">${entities.length} groups · ${Object.keys(tables).length} tables</span>`}</header>
+      ${limit < entities.length ? `<a class="link" href="/entities">View All ${ico('arrow', 14)}</a>` : `<span class="pill">${entities.length} groups · ${Object.keys(tables).length} tables</span>`}</header>
       <div class="cards">${shown.map(e => `<button class="card" data-id="${e.id}">
         <h4>${ico(e.icon, 22)} ${esc(e.title)}</h4><p>${esc(e.description)}</p>
         <div class="foot"><span>${compact(e.records)} records<small>${e.tables.length} table${e.tables.length > 1 ? 's' : ''}</small></span><span class="go">${ico('arrow', 13)}</span></div></button>`).join('')}</div></section>
@@ -451,29 +509,49 @@ function renderAbout(el) {
     <p>The assistant only accepts a single SELECT/WITH statement, blocks write keywords, wraps it in a row limit, and every query has an 8-second timeout.</p>
     <h3>Configuration</h3>
     <p><code>DATABASE_URL</code> or <code>POSTGRES_HOST/PORT/DB/USER/PASSWORD</code>, <code>POSTGRES_SSL</code>, <code>LLM_API_KEY</code>, <code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, optional <code>POWER_BI_EMBED_URL</code>.</p>
-    <p class="muted">Status: database ${config.dbConnected ? 'connected' : 'not connected (demo data)'} · LLM ${config.llmEnabled ? 'enabled' : 'not configured'}.</p></div>`;
+    <h3>Access</h3>
+    <p>Two roles are available. <b>Admin</b> signs in with the credentials configured on the server and can use every page. <b>User</b> enters with a name only and can use the SQL Playground, the NL2SQL Assistant and this page. Permissions are checked by the server on every page load and API request.</p>
+    <p class="muted">Signed in as ${esc(session.name)} (${esc(ROLE_LABEL[session.role])}) · database ${config.dbConnected ? 'connected' : 'not connected (demo data)'} · LLM ${config.llmEnabled ? 'enabled' : 'not configured'}.</p></div>`;
 }
 
 // ── global search ──────────────────────────────────────────────────────────
 async function onSearch(text) {
   const q = text.trim(); if (!q) return;
-  try {
+  if (isAdmin()) try {
     const { entities, tables } = await getEntities();
     const lq = q.toLowerCase();
     const hit = entities.find(e => e.title.toLowerCase() === lq || e.tables.some(t => t.toLowerCase() === lq.replace(/\s+/g, '_')))
       || entities.find(e => e.title.toLowerCase().includes(lq) || e.tables.some(t => t.toLowerCase().includes(lq.replace(/\s+/g, '_'))));
-    if (hit && q.split(/\s+/).length <= 2) { selected = hit.id; if (location.hash === '#/entities') route(); else location.hash = '#/entities'; return; }
+    if (hit && q.split(/\s+/).length <= 2) { selected = hit.id; navigate('/entities'); return; }
   } catch { /* fall through to NL2SQL */ }
-  if (config.llmEnabled) { pendingQuestion = q; if (location.hash === '#/ask') route(); else location.hash = '#/ask'; }
-  else toast('No matching entity. Configure the LLM to ask questions.');
+  if (config.llmEnabled) { pendingQuestion = q; navigate('/ask'); }
+  else toast(isAdmin() ? 'No matching entity. Configure the LLM to ask questions.' : 'The NL2SQL assistant is not configured on the server.');
 }
 
 // ── boot ───────────────────────────────────────────────────────────────────
 (async function init() {
+  // 1) Who am I? (server-side session; 401 → back to the login page)
+  try { session = await api('/api/auth/session'); } catch { return; }
   try { config = await api('/api/config'); } catch { /* keep defaults */ }
+
+  // Old bookmarks like /#/entities → /entities
+  const legacy = location.hash.match(/^#\/?([a-z]+)/);
+  if (legacy) history.replaceState(null, '', `/${legacy[1]}`);
+
   buildShell();
   $('#globalSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { onSearch(e.target.value); e.target.value = ''; } });
-  window.addEventListener('hashchange', route);
+
+  // In-app links → client-side navigation (no full reload)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || a.target || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1).split(/[/?#]/)[0];
+    if (!ROUTES[id]) return;
+    e.preventDefault(); navigate(`/${id}`);
+  });
+  window.addEventListener('popstate', route);
+  // Restored from the back/forward cache (e.g. after logging out) → re-check the session.
+  window.addEventListener('pageshow', e => { if (e.persisted) api('/api/auth/session').then(() => {}, () => {}); });
   route();
 })();
 })();

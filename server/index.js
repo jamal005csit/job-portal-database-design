@@ -4,23 +4,84 @@ import { fileURLToPath } from 'node:url';
 import { byId, catalog } from './queries.js';
 import { runQuery, runRaw, buildSchemaDigest, getSchemaDigest, hasDb, getSchemaInfo, getSample } from './db.js';
 import { GROUPS } from './entities.js';
+import { mountAuthRoutes, getSession, requireAuth, allow, sameOrigin, canOpen, HOME, PAGE_ACCESS, ROLES, adminConfigured } from './auth.js';
+
+const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public');
+const ADMIN = ROLES.ADMIN, USER = ROLES.USER;
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), '../public')));
-app.use(express.json({ limit: '8kb' })); // for the /api/ask POST body
+if (process.env.TRUST_PROXY) app.set('trust proxy', process.env.TRUST_PROXY); // e.g. "1" behind Render/Heroku/nginx
+
+// Basic hardening headers for every response
+app.use((_req, res, next) => {
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin' });
+  next();
+});
+app.use(express.json({ limit: '8kb' })); // for the login and /api/ask POST bodies
+
+// ── Authentication (/api/auth/*) ───────────────────────────────────────────
+mountAuthRoutes(app);
+
+// Everything else under /api needs a valid server-side session; each route
+// below then states which roles may use it. Responses are never cached.
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  if (req.path.startsWith('/auth/')) return next();
+  requireAuth(req, res, next);
+});
+app.use('/api', sameOrigin); // POSTs must be same-origin JSON
+
+// ── Pages ──────────────────────────────────────────────────────────────────
+const noStore = res => res.set('Cache-Control', 'no-store');
+
+// Entry point: send visitors to the login flow, signed-in people to their home page.
+app.get('/', (req, res) => {
+  const s = getSession(req);
+  noStore(res);
+  res.redirect(302, s ? `/${HOME[s.role]}` : '/login');
+});
+
+// Role selection + login forms (public). Already signed in → straight to the app.
+app.get(['/login', '/login/admin', '/login/user'], (req, res) => {
+  const s = getSession(req);
+  noStore(res);
+  if (s) return res.redirect(302, `/${HOME[s.role]}`);
+  res.sendFile(path.join(PUBLIC_DIR, 'login.html'));
+});
+
+// App pages: the server checks the role before serving the app shell.
+// A signed-in user who types an admin URL gets HTTP 403 (and an "Access denied" view).
+app.get(Object.keys(PAGE_ACCESS).map(p => `/${p}`), (req, res) => {
+  const s = getSession(req);
+  noStore(res);
+  if (!s) return res.redirect(302, '/login');
+  const page = req.path.slice(1);
+  res.status(canOpen(s.role, page) ? 200 : 403).sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
+
+// The app shell and its script are only served to signed-in sessions.
+app.get(['/index.html', '/app.js'], (req, res, next) => {
+  const s = getSession(req);
+  noStore(res);
+  if (!s) return req.path === '/app.js' ? res.status(401).type('text/plain').send('Sign in required.') : res.redirect(302, '/login');
+  if (req.path === '/index.html') return res.redirect(302, `/${HOME[s.role]}`);
+  next();
+});
+
+app.use(express.static(PUBLIC_DIR, { index: false }));
 
 // ── Config ─────────────────────────────────────────────────────────────────
-app.get('/api/config', (_req, res) => res.json({
+app.get('/api/config', allow(ADMIN, USER), (_req, res) => res.json({
   dbConnected: hasDb(),
   powerBiEmbedUrl: process.env.POWER_BI_EMBED_URL || null,
   llmEnabled: !!(process.env.LLM_API_KEY && process.env.LLM_BASE_URL && process.env.LLM_MODEL),
 }));
 
 // ── Query catalog ──────────────────────────────────────────────────────────
-app.get('/api/queries', (_req, res) => res.json(catalog()));
+app.get('/api/queries', allow(ADMIN, USER), (_req, res) => res.json(catalog()));
 
-app.get('/api/queries/:id/run', async (req, res) => {
+app.get('/api/queries/:id/run', allow(ADMIN, USER), async (req, res) => {
   const q = byId(req.params.id);
   if (!q) return res.status(404).json({ error: 'Unknown query.' });
   const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 25, 1), 100);
@@ -54,7 +115,7 @@ function buildEntities(info) {
   return cards;
 }
 
-app.get('/api/entities', async (_req, res) => {
+app.get('/api/entities', allow(ADMIN), async (_req, res) => {
   try {
     const info = await getSchemaInfo();
     if (!info) return res.status(503).json({ error: 'No database connected.' });
@@ -65,7 +126,7 @@ app.get('/api/entities', async (_req, res) => {
   }
 });
 
-app.get('/api/tables/:name/sample', async (req, res) => {
+app.get('/api/tables/:name/sample', allow(ADMIN), async (req, res) => {
   try {
     const rows = await getSample(req.params.name);
     if (!rows) return res.status(404).json({ error: 'Unknown table.' });
@@ -103,7 +164,7 @@ function cleanSql(text) {
 }
 
 // ── LLM: natural-language to SQL ───────────────────────────────────────────
-app.post('/api/ask', async (req, res) => {
+app.post('/api/ask', allow(ADMIN, USER), async (req, res) => {
   const { question } = req.body || {};
   if (!question || typeof question !== 'string' || question.trim().length < 3)
     return res.status(400).json({ error: 'Please provide a question (≥3 characters).' });
@@ -153,10 +214,14 @@ Domain notes: "days to hire" = employment_contract.signed_at minus application.a
   }
 });
 
+// Unknown API routes → JSON 404 (never fall through to HTML)
+app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));
+
 // ── Boot ───────────────────────────────────────────────────────────────────
 const port = process.env.PORT || 3000;
 app.listen(port, async () => {
-  console.log(`Meridian running on http://localhost:${port}`);
+  console.log(`JobPortal Database Explorer running on http://localhost:${port}`);
+  if (!adminConfigured()) console.warn('ADMIN_USERNAME / ADMIN_PASSWORD are not set in .env — admin login is disabled.');
   try {
     await buildSchemaDigest();
     console.log('Schema digest built successfully.');
