@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-22T10:24:16.163617+00:00",
+  "source": "postgresql://localhost:5432/job_portal",
+  "tables": {
+    "dim_job": 65,
+    "dim_candidate": 36,
+    "dim_company": 20,
+    "fact_application": 210,
+    "fact_interview": 175,
+    "dim_date": 1095,
+    "mart_hiring_funnel": 65,
+    "mart_pipeline_status": 8,
+    "mart_time_to_hire": 15,
+    "mart_company_engagement": 20,
+    "mart_candidate_skills": 36,
+    "mart_active_jobs": 41
+  }
+}

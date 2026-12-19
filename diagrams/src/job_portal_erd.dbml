@@ -1,0 +1,1150 @@
+// Job Portal & Recruitment System — dbdiagram.io (DBML)
+// 84 tables, 15 recursive relationships. Paste into https://dbdiagram.io/d
+// Legend: [pk] primary key · '-' one-to-one · '>' many-to-one
+
+// ======================================================================
+// A. Users & Access
+// ======================================================================
+Table User [headercolor: #3498DB] {
+  user_id int [pk, increment, not null]
+  email varchar(255) [not null, unique]
+  password_hash varchar(255) [not null]
+  phone varchar(25)
+  status varchar(20) [default: 'active', not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  role_id int [note: 'NULL allowed. FK to Role.role_id']
+  checks {
+    `status IN ('active','pending','suspended','deactivated')`
+  }
+}
+
+Table Role [headercolor: #3498DB] {
+  role_id int [pk, increment, not null]
+  name varchar(50) [not null, unique]
+  description text
+  parent_role_id int [note: 'NULL allowed. Self-reference to Role.role_id']
+}
+
+Table Permission [headercolor: #3498DB] {
+  permission_id int [pk, increment, not null]
+  name varchar(100) [not null, unique]
+  description text
+}
+
+Table Role_Permission [headercolor: #3498DB] {
+  role_id int [not null, note: 'FK to Role.role_id']
+  permission_id int [not null, note: 'FK to Permission.permission_id']
+  granted_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  indexes {
+    (role_id, permission_id) [pk]
+  }
+}
+
+Table Login_History [headercolor: #3498DB] {
+  log_id int [pk, increment, not null]
+  user_id int [not null, note: 'FK to User.user_id']
+  ip_address varchar(45)
+  device varchar(255)
+  login_time timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Notification [headercolor: #3498DB] {
+  notification_id int [pk, increment, not null]
+  user_id int [not null, note: 'FK to User.user_id']
+  type varchar(50) [not null]
+  message text [not null]
+  is_read boolean [default: false, not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Admin [headercolor: #3498DB] {
+  admin_id int [pk, not null, note: 'FK to User.user_id']
+  department varchar(100)
+  access_level varchar(20) [default: 'standard', not null]
+  checks {
+    `access_level IN ('standard','senior','super')`
+  }
+}
+
+Table Audit_Log [headercolor: #3498DB] {
+  audit_id int [pk, increment, not null]
+  user_id int [not null, note: 'FK to User.user_id']
+  action varchar(50) [not null]
+  table_name varchar(100) [not null]
+  record_id int
+  occurred_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+// ======================================================================
+// B. Lookup & Location
+// ======================================================================
+Table Country [headercolor: #27AE60] {
+  country_id int [pk, increment, not null]
+  name varchar(100) [not null]
+  iso_code char(2)
+  phone_code varchar(10)
+}
+
+Table City [headercolor: #27AE60] {
+  city_id int [pk, increment, not null]
+  country_id int [not null, note: 'FK to Country.country_id']
+  name varchar(100) [not null]
+}
+
+Table Address [headercolor: #27AE60] {
+  address_id int [pk, increment, not null]
+  city_id int [not null, note: 'FK to City.city_id']
+  street varchar(255) [not null]
+  postal_code varchar(20)
+}
+
+Table Currency [headercolor: #27AE60] {
+  currency_id int [pk, increment, not null]
+  code char(3) [not null, unique]
+  symbol varchar(10)
+  name varchar(100) [not null]
+}
+
+Table Language [headercolor: #27AE60] {
+  language_id int [pk, increment, not null]
+  name varchar(100) [not null]
+  iso_code char(2)
+}
+
+Table Industry [headercolor: #27AE60] {
+  industry_id int [pk, increment, not null]
+  name varchar(150) [not null, unique]
+  parent_industry_id int [note: 'NULL allowed. Self-reference to Industry.industry_id']
+}
+
+Table Employment_Type [headercolor: #27AE60] {
+  type_id int [pk, increment, not null]
+  name varchar(50) [not null, unique, note: 'Examples: full-time, part-time, contract, internship']
+}
+
+Table Experience_Level [headercolor: #27AE60] {
+  level_id int [pk, increment, not null]
+  name varchar(50) [not null]
+  min_years int
+  max_years int
+  checks {
+    `min_years >= 0`
+  }
+}
+
+// ======================================================================
+// C. Candidate Profile
+// ======================================================================
+Table Candidate [headercolor: #F1C40F] {
+  candidate_id int [pk, not null, note: 'FK to User.user_id']
+  first_name varchar(100) [not null]
+  last_name varchar(100) [not null]
+  birth_date date
+  gender varchar(20)
+  headline varchar(255)
+  summary text
+  expected_salary decimal(12,2)
+  availability_date date
+  address_id int [note: 'NULL allowed. FK to Address.address_id. A profile can omit the address.']
+  nationality_id int [note: 'NULL allowed. FK to Country.country_id']
+  checks {
+    `gender IN ('male','female','other','undisclosed')`
+  }
+}
+
+Table Education [headercolor: #F1C40F] {
+  education_id int [pk, increment, not null]
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  institution_id int [not null, note: 'FK to Institution.institution_id']
+  degree_level_id int [not null, note: 'FK to Degree_Level.degree_level_id']
+  field_of_study varchar(150) [not null]
+  start_date date
+  end_date date
+  gpa decimal(4,2)
+  checks {
+    `gpa >= 0 AND gpa <= 4`
+  }
+}
+
+Table Institution [headercolor: #F1C40F] {
+  institution_id int [pk, increment, not null]
+  name varchar(150) [not null]
+  city_id int [note: 'NULL allowed. FK to City.city_id']
+  type varchar(20)
+  checks {
+    `type IN ('university','college','vocational','online')`
+  }
+}
+
+Table Degree_Level [headercolor: #F1C40F] {
+  degree_level_id int [pk, increment, not null]
+  name varchar(50) [not null, unique, note: 'Examples: BSc, MSc, PhD…']
+}
+
+Table Work_Experience [headercolor: #F1C40F] {
+  experience_id int [pk, increment, not null]
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  company_name varchar(150) [not null]
+  job_title varchar(150) [not null]
+  start_date date
+  end_date date
+  description text
+  is_current boolean [default: false, not null]
+  checks {
+    `end_date IS NULL OR end_date >= start_date`
+  }
+}
+
+Table Skill_Category [headercolor: #F1C40F] {
+  category_id int [pk, increment, not null]
+  name varchar(100) [not null]
+  parent_category_id int [note: 'NULL allowed. Self-reference to Skill_Category.category_id']
+}
+
+Table Skill [headercolor: #F1C40F] {
+  skill_id int [pk, increment, not null]
+  name varchar(100) [not null, unique]
+  category_id int [note: 'NULL allowed. FK to Skill_Category.category_id']
+}
+
+Table Candidate_Skill [headercolor: #F1C40F] {
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  skill_id int [not null, note: 'FK to Skill.skill_id']
+  proficiency varchar(20)
+  years_of_experience int
+  indexes {
+    (candidate_id, skill_id) [pk]
+  }
+  checks {
+    `proficiency IN ('beginner','intermediate','advanced','expert')`
+    `years_of_experience >= 0`
+  }
+}
+
+Table Certification [headercolor: #F1C40F] {
+  certification_id int [pk, increment, not null]
+  name varchar(150) [not null]
+  issuing_organization varchar(150)
+}
+
+Table Candidate_Certification [headercolor: #F1C40F] {
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  certification_id int [not null, note: 'FK to Certification.certification_id']
+  issue_date date
+  expiry_date date
+  credential_url varchar(255)
+  indexes {
+    (candidate_id, certification_id) [pk]
+  }
+  checks {
+    `expiry_date IS NULL OR expiry_date >= issue_date`
+  }
+}
+
+Table Candidate_Language [headercolor: #F1C40F] {
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  language_id int [not null, note: 'FK to Language.language_id']
+  proficiency_level varchar(20)
+  indexes {
+    (candidate_id, language_id) [pk]
+  }
+  checks {
+    `proficiency_level IN ('basic','conversational','fluent','native')`
+  }
+}
+
+Table Resume [headercolor: #F1C40F] {
+  resume_id int [pk, increment, not null]
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  file_path varchar(255) [not null]
+  title varchar(150)
+  is_primary boolean [default: false, not null]
+  uploaded_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Project [headercolor: #F1C40F] {
+  project_id int [pk, increment, not null]
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  title varchar(150) [not null]
+  description text
+  url varchar(255)
+  start_date date
+  end_date date
+}
+
+Table Reference [headercolor: #F1C40F] {
+  reference_id int [pk, increment, not null]
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  name varchar(150) [not null]
+  relationship varchar(100)
+  email varchar(255)
+  phone varchar(25)
+}
+
+Table Candidate_Connection [headercolor: #F1C40F] {
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  connected_candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  status varchar(20) [default: 'accepted', not null]
+  connected_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  indexes {
+    (candidate_id, connected_candidate_id) [pk]
+  }
+  checks {
+    `status IN ('pending','accepted','removed')`
+    `candidate_id <> connected_candidate_id`
+  }
+}
+
+Table Saved_Job [headercolor: #F1C40F] {
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  saved_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  indexes {
+    (candidate_id, job_id) [pk]
+  }
+}
+
+Table Job_Alert [headercolor: #F1C40F] {
+  alert_id int [pk, increment, not null]
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  keywords varchar(100)
+  category_id int [note: 'NULL allowed. FK to Job_Category.category_id. Keyword alerts need no category.']
+  city_id int [note: 'NULL allowed. FK to City.city_id. Keyword alerts need no city.']
+  frequency varchar(10) [default: 'weekly', not null]
+  checks {
+    `frequency IN ('daily','weekly')`
+  }
+}
+
+Table Follow_Company [headercolor: #F1C40F] {
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  company_id int [not null, note: 'FK to Company.company_id']
+  followed_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  indexes {
+    (candidate_id, company_id) [pk]
+  }
+}
+
+// ======================================================================
+// D. Company / Employer
+// ======================================================================
+Table Company [headercolor: #E67E22] {
+  company_id int [pk, increment, not null]
+  name varchar(150) [not null, unique]
+  industry_id int [note: 'NULL allowed. FK to Industry.industry_id']
+  size varchar(20)
+  website varchar(255)
+  logo varchar(255)
+  description text
+  founded_year int
+  parent_company_id int [note: 'NULL allowed. Self-reference to Company.company_id']
+  checks {
+    `size IN ('1-10','11-50','51-200','201-1000','1001-5000','5000+')`
+    `founded_year >= 1800`
+  }
+}
+
+Table Branch [headercolor: #E67E22] {
+  branch_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  address_id int [not null, note: 'FK to Address.address_id']
+  name varchar(150)
+  is_headquarters boolean [default: false, not null]
+}
+
+Table Department [headercolor: #E67E22] {
+  department_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  name varchar(150) [not null]
+  parent_department_id int [note: 'NULL allowed. Self-reference to Department.department_id']
+}
+
+Table Recruiter [headercolor: #E67E22] {
+  recruiter_id int [pk, not null, note: 'FK to User.user_id']
+  company_id int [not null, note: 'FK to Company.company_id']
+  department_id int [note: 'NULL allowed. FK to Department.department_id']
+  job_title varchar(150)
+  mentor_id int [note: 'NULL allowed. Self-reference to Recruiter.recruiter_id']
+  supervisor_id int [note: 'NULL allowed. Self-reference to Recruiter.recruiter_id']
+}
+
+Table Benefit [headercolor: #E67E22] {
+  benefit_id int [pk, increment, not null]
+  name varchar(150) [not null]
+  description text
+}
+
+Table Company_Benefit [headercolor: #E67E22] {
+  company_id int [not null, note: 'FK to Company.company_id']
+  benefit_id int [not null, note: 'FK to Benefit.benefit_id']
+  indexes {
+    (company_id, benefit_id) [pk]
+  }
+}
+
+Table Company_Review [headercolor: #E67E22] {
+  review_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  rating int [not null]
+  title varchar(255)
+  comment text
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  checks {
+    `rating BETWEEN 1 AND 5`
+  }
+}
+
+Table Company_Verification [headercolor: #E67E22] {
+  verification_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  document_path varchar(255) [not null]
+  status varchar(20) [default: 'pending', not null]
+  verified_by int [note: 'NULL allowed. FK to Admin.admin_id. May await verifier assignment.']
+  verified_at timestamp
+  checks {
+    `status IN ('pending','approved','rejected')`
+  }
+}
+
+Table Talent_Pool [headercolor: #E67E22] {
+  pool_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  name varchar(150) [not null]
+  description text
+  created_by int [note: 'NULL allowed. FK to Recruiter.recruiter_id']
+}
+
+Table Talent_Pool_Candidate [headercolor: #E67E22] {
+  pool_id int [not null, note: 'FK to Talent_Pool.pool_id']
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  added_by int [note: 'NULL allowed. FK to Recruiter.recruiter_id']
+  added_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  indexes {
+    (pool_id, candidate_id) [pk]
+  }
+}
+
+// ======================================================================
+// E. Jobs
+// ======================================================================
+Table Job_Category [headercolor: #7F8C8D] {
+  category_id int [pk, increment, not null]
+  name varchar(100) [not null]
+  parent_category_id int [note: 'NULL allowed. Self-reference to Job_Category.category_id']
+}
+
+Table Job_Posting [headercolor: #7F8C8D] {
+  job_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  recruiter_id int [note: 'NULL allowed. FK to Recruiter.recruiter_id']
+  branch_id int [note: 'NULL allowed. FK to Branch.branch_id. Remote jobs need not have a branch.']
+  category_id int [note: 'NULL allowed. FK to Job_Category.category_id']
+  type_id int [note: 'NULL allowed. FK to Employment_Type.type_id']
+  level_id int [note: 'NULL allowed. FK to Experience_Level.level_id']
+  currency_id int [note: 'NULL allowed. FK to Currency.currency_id']
+  title varchar(255) [not null]
+  description text
+  salary_min decimal(12,2)
+  salary_max decimal(12,2)
+  vacancies int
+  posted_date date [default: `CURRENT_DATE`, not null]
+  deadline date
+  status varchar(20) [default: 'draft', not null]
+  reposted_from_job_id int [note: 'NULL allowed. Self-reference to Job_Posting.job_id']
+  checks {
+    `vacancies > 0`
+    `status IN ('draft','published','paused','closed','filled')`
+    `deadline IS NULL OR deadline >= posted_date`
+  }
+}
+
+Table Job_Skill [headercolor: #7F8C8D] {
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  skill_id int [not null, note: 'FK to Skill.skill_id']
+  is_required boolean [default: true, not null]
+  min_proficiency int
+  indexes {
+    (job_id, skill_id) [pk]
+  }
+  checks {
+    `min_proficiency BETWEEN 1 AND 5`
+  }
+}
+
+Table Job_Benefit [headercolor: #7F8C8D] {
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  benefit_id int [not null, note: 'FK to Benefit.benefit_id']
+  indexes {
+    (job_id, benefit_id) [pk]
+  }
+}
+
+Table Job_Question [headercolor: #7F8C8D] {
+  question_id int [pk, increment, not null]
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  question_text text [not null]
+  question_type varchar(20) [default: 'text', not null]
+  is_required boolean [default: true, not null]
+  checks {
+    `question_type IN ('text','textarea','yesno','multiple_choice')`
+  }
+}
+
+Table Tag [headercolor: #7F8C8D] {
+  tag_id int [pk, increment, not null]
+  name varchar(50) [not null, unique]
+}
+
+Table Job_Tag [headercolor: #7F8C8D] {
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  tag_id int [not null, note: 'FK to Tag.tag_id']
+  indexes {
+    (job_id, tag_id) [pk]
+  }
+}
+
+Table Job_View [headercolor: #7F8C8D] {
+  view_id int [pk, increment, not null]
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  viewed_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Job_Report [headercolor: #7F8C8D] {
+  report_id int [pk, increment, not null]
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  reporter_id int [not null, note: 'FK to User.user_id']
+  reason text [not null]
+  status varchar(20) [default: 'pending', not null]
+  reviewed_by int [note: 'NULL allowed. FK to Admin.admin_id. No reviewer before assignment.']
+  checks {
+    `status IN ('pending','investigating','resolved','dismissed')`
+  }
+}
+
+// ======================================================================
+// F. Application & Hiring Pipeline
+// ======================================================================
+Table Application [headercolor: #2C3E50] {
+  application_id int [increment, not null]
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  candidate_id int [not null, note: 'FK to Candidate.candidate_id']
+  resume_id int [note: 'NULL allowed. FK to Resume.resume_id']
+  status_id int [not null, note: 'FK to Application_Status.status_id']
+  source_id int [note: 'NULL allowed. FK to Application_Source.source_id']
+  cover_letter text
+  applied_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  previous_application_id int [note: 'NULL allowed. Self-reference to Application.application_id']
+  indexes {
+    (candidate_id, job_id) [unique]
+  }
+}
+
+Table Application_Status [headercolor: #2C3E50] {
+  status_id int [pk, increment, not null]
+  name varchar(50) [not null, unique]
+  sort_order int [note: 'Examples: Applied, Screening, Interview, Offer, Rejected…']
+}
+
+Table Application_Status_History [headercolor: #2C3E50] {
+  history_id int [pk, increment, not null]
+  application_id int [not null, note: 'FK to Application.application_id']
+  status_id int [not null, note: 'FK to Application_Status.status_id']
+  changed_by int [note: 'NULL allowed. FK to User.user_id']
+  changed_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  note text
+}
+
+Table Application_Source [headercolor: #2C3E50] {
+  source_id int [pk, increment, not null]
+  name varchar(50) [not null, unique, note: 'Examples: Website, Referral, LinkedIn…']
+}
+
+Table Application_Answer [headercolor: #2C3E50] {
+  answer_id int [increment, not null]
+  application_id int [not null, note: 'FK to Application.application_id']
+  question_id int [not null, note: 'FK to Job_Question.question_id']
+  answer_text text [not null]
+  indexes {
+    (application_id, question_id) [unique]
+  }
+}
+
+Table Rejection_Reason [headercolor: #2C3E50] {
+  reason_id int [pk, increment, not null]
+  application_id int [not null, unique, note: 'FK to Application.application_id']
+  reason_text text [not null]
+  rejected_by int [note: 'NULL allowed. FK to Recruiter.recruiter_id']
+}
+
+Table Recruiter_Note [headercolor: #2C3E50] {
+  note_id int [pk, increment, not null]
+  application_id int [not null, note: 'FK to Application.application_id']
+  recruiter_id int [not null, note: 'FK to Recruiter.recruiter_id']
+  note_text text [not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Background_Check [headercolor: #2C3E50] {
+  check_id int [pk, increment, not null]
+  application_id int [not null, note: 'FK to Application.application_id']
+  provider varchar(150)
+  status varchar(20) [default: 'requested', not null]
+  result text
+  checked_at timestamp
+  checks {
+    `status IN ('requested','in_progress','completed','passed','failed')`
+  }
+}
+
+Table Referral [headercolor: #2C3E50] {
+  referral_id int [pk, increment, not null]
+  referrer_id int [not null, note: 'FK to Candidate.candidate_id']
+  referred_id int [not null, note: 'FK to Candidate.candidate_id']
+  job_id int [not null, note: 'FK to Job_Posting.job_id']
+  status varchar(20) [default: 'pending', not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  checks {
+    `status IN ('pending','accepted','expired')`
+    `referrer_id <> referred_id`
+  }
+}
+
+Table Assessment_Template [headercolor: #2C3E50] {
+  assessment_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  created_by int [note: 'NULL allowed. FK to User.user_id']
+  assessment_title varchar(255) [not null]
+  description text
+  duration_minutes int
+  total_marks int
+  passing_score int
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  is_active boolean [default: true, not null]
+  checks {
+    `duration_minutes > 0`
+    `total_marks > 0`
+  }
+}
+
+Table Assessment_Question [headercolor: #2C3E50] {
+  question_id int [pk, increment, not null]
+  assessment_id int [not null, note: 'FK to Assessment_Template.assessment_id']
+  question_text text [not null]
+  question_type varchar(20) [default: 'multiple_choice', not null]
+  difficulty_level varchar(10) [default: 'medium', not null]
+  marks int
+  correct_answer text
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  checks {
+    `question_type IN ('multiple_choice','true_false','short_answer','coding')`
+    `difficulty_level IN ('easy','medium','hard')`
+    `marks > 0`
+  }
+}
+
+Table Candidate_Assessment_Attempt [headercolor: #2C3E50] {
+  attempt_id int [increment, not null]
+  assessment_id int [not null, note: 'FK to Assessment_Template.assessment_id']
+  application_id int [not null, note: 'FK to Application.application_id']
+  started_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  submitted_at timestamp
+  attempt_status varchar(20) [default: 'in_progress', not null]
+  attempt_number int [default: 1, not null]
+  indexes {
+    (application_id, assessment_id, attempt_number) [unique]
+  }
+  checks {
+    `attempt_status IN ('in_progress','submitted','timed_out')`
+    `attempt_number > 0`
+  }
+}
+
+Table Assessment_Answer [headercolor: #2C3E50] {
+  answer_id int [increment, not null]
+  attempt_id int [not null, note: 'FK to Candidate_Assessment_Attempt.attempt_id']
+  question_id int [not null, note: 'FK to Assessment_Question.question_id']
+  answer_text text [not null]
+  marks_awarded decimal(6,2)
+  is_correct boolean
+  submitted_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  indexes {
+    (attempt_id, question_id) [unique]
+  }
+}
+
+Table Assessment_Result [headercolor: #2C3E50] {
+  result_id int [pk, increment, not null]
+  attempt_id int [not null, unique, note: 'FK to Candidate_Assessment_Attempt.attempt_id']
+  total_score decimal(6,2)
+  percentage decimal(5,2)
+  passed boolean
+  evaluated_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  evaluation_status varchar(20) [default: 'completed', not null]
+  checks {
+    `percentage >= 0 AND percentage <= 100`
+    `evaluation_status IN ('pending','completed','manually_reviewed')`
+  }
+}
+
+Table Interview_Round [headercolor: #2C3E50] {
+  round_id int [pk, increment, not null]
+  name varchar(50) [not null, unique]
+  round_order int [note: 'Examples: HR, Technical, Final…']
+}
+
+Table Interview [headercolor: #2C3E50] {
+  interview_id int [pk, increment, not null]
+  application_id int [not null, note: 'FK to Application.application_id']
+  round_id int [not null, note: 'FK to Interview_Round.round_id']
+  scheduled_at timestamp
+  mode varchar(20) [default: 'online', not null]
+  meeting_link varchar(255)
+  branch_id int [note: 'NULL allowed. FK to Branch.branch_id. Online and phone interviews need no branch.']
+  status varchar(20) [default: 'scheduled', not null]
+  previous_interview_id int [note: 'NULL allowed. Self-reference to Interview.interview_id. Optional 1:1 intended; SQL does not enforce successor uniqueness.']
+  checks {
+    `mode IN ('online','in_person','phone')`
+    `status IN ('scheduled','cancelled','completed','no_show')`
+  }
+}
+
+Table Interview_Panel [headercolor: #2C3E50] {
+  interview_id int [not null, note: 'FK to Interview.interview_id']
+  recruiter_id int [not null, note: 'FK to Recruiter.recruiter_id']
+  panel_role varchar(50) [default: 'member', not null]
+  indexes {
+    (interview_id, recruiter_id) [pk]
+  }
+  checks {
+    `panel_role IN ('chair','member','observer')`
+  }
+}
+
+Table Interview_Feedback [headercolor: #2C3E50] {
+  feedback_id int [pk, increment, not null]
+  interview_id int [not null, note: 'FK to Interview.interview_id']
+  recruiter_id int [not null, note: 'FK to Recruiter.recruiter_id']
+  rating int
+  comments text
+  recommendation varchar(20)
+  checks {
+    `rating BETWEEN 1 AND 5`
+    `recommendation IN ('hire','reject','consider','undecided')`
+  }
+}
+
+Table Offer [headercolor: #2C3E50] {
+  offer_id int [pk, increment, not null]
+  application_id int [not null, note: 'FK to Application.application_id']
+  currency_id int [note: 'NULL allowed. FK to Currency.currency_id']
+  offered_salary decimal(12,2)
+  start_date date
+  expiry_date date
+  status varchar(20) [default: 'pending', not null]
+  issued_by int [note: 'NULL allowed. FK to Recruiter.recruiter_id']
+  checks {
+    `status IN ('pending','accepted','declined','expired','withdrawn')`
+    `expiry_date IS NULL OR expiry_date >= CURRENT_DATE`
+  }
+}
+
+Table Employment_Contract [headercolor: #2C3E50] {
+  contract_id int [pk, increment, not null]
+  offer_id int [not null, unique, note: 'FK to Offer.offer_id']
+  contract_type varchar(50) [default: 'permanent', not null]
+  start_date date
+  end_date date
+  signed_at timestamp
+  checks {
+    `contract_type IN ('permanent','fixed_term','internship','consultancy')`
+  }
+}
+
+// ======================================================================
+// G. Communication, Content & Support
+// ======================================================================
+Table Message [headercolor: #E74C3C] {
+  message_id int [pk, increment, not null]
+  sender_id int [not null, note: 'FK to User.user_id']
+  receiver_id int [not null, note: 'FK to User.user_id']
+  application_id int [note: 'NULL allowed. FK to Application.application_id. A conversation need not concern an application.']
+  body text [not null]
+  sent_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  is_read boolean [default: false, not null]
+  parent_message_id int [note: 'NULL allowed. Self-reference to Message.message_id']
+  checks {
+    `sender_id <> receiver_id`
+  }
+}
+
+Table Message_Attachment [headercolor: #E74C3C] {
+  attachment_id int [pk, increment, not null]
+  message_id int [not null, note: 'FK to Message.message_id']
+  file_path varchar(255) [not null]
+  file_type varchar(120)
+}
+
+Table Email_Template [headercolor: #E74C3C] {
+  template_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  name varchar(150) [not null]
+  subject varchar(255)
+  body text
+}
+
+Table Support_Ticket [headercolor: #E74C3C] {
+  ticket_id int [pk, increment, not null]
+  user_id int [not null, note: 'FK to User.user_id']
+  assigned_admin_id int [note: 'NULL allowed. FK to Admin.admin_id. May be unassigned at intake.']
+  subject varchar(255) [not null]
+  status varchar(20) [default: 'open', not null]
+  priority varchar(20) [default: 'normal', not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  checks {
+    `status IN ('open','in_progress','resolved','closed')`
+    `priority IN ('low','normal','high','urgent')`
+  }
+}
+
+Table Ticket_Reply [headercolor: #E74C3C] {
+  reply_id int [pk, increment, not null]
+  ticket_id int [not null, note: 'FK to Support_Ticket.ticket_id']
+  user_id int [not null, note: 'FK to User.user_id']
+  body text [not null]
+  sent_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Career_Article [headercolor: #E74C3C] {
+  article_id int [pk, increment, not null]
+  author_id int [not null, note: 'FK to Admin.admin_id']
+  title varchar(255) [not null]
+  body text [not null]
+  category varchar(100)
+  published_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+}
+
+Table Article_Comment [headercolor: #E74C3C] {
+  comment_id int [pk, increment, not null]
+  article_id int [not null, note: 'FK to Career_Article.article_id']
+  user_id int [not null, note: 'FK to User.user_id']
+  body text [not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  parent_comment_id int [note: 'NULL allowed. Self-reference to Article_Comment.comment_id']
+}
+
+// ======================================================================
+// H. Billing
+// ======================================================================
+Table Subscription_Plan [headercolor: #16A085] {
+  plan_id int [pk, increment, not null]
+  name varchar(100) [not null, unique]
+  price decimal(12,2) [not null]
+  currency_id int [note: 'NULL allowed. FK to Currency.currency_id']
+  duration_days int
+  max_job_posts int
+  checks {
+    `duration_days > 0`
+    `max_job_posts > 0`
+  }
+}
+
+Table Company_Subscription [headercolor: #16A085] {
+  subscription_id int [pk, increment, not null]
+  company_id int [not null, note: 'FK to Company.company_id']
+  plan_id int [not null, note: 'FK to Subscription_Plan.plan_id']
+  start_date date [default: `CURRENT_DATE`, not null]
+  end_date date
+  status varchar(20) [default: 'active', not null]
+  checks {
+    `status IN ('active','expired','cancelled')`
+  }
+}
+
+Table Payment [headercolor: #16A085] {
+  payment_id int [pk, increment, not null]
+  subscription_id int [not null, note: 'FK to Company_Subscription.subscription_id']
+  amount decimal(12,2) [not null]
+  method varchar(50) [not null]
+  paid_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  transaction_ref varchar(255)
+}
+
+Table Invoice [headercolor: #16A085] {
+  invoice_id int [pk, increment, not null]
+  payment_id int [not null, unique, note: 'FK to Payment.payment_id']
+  invoice_number varchar(50) [not null, unique]
+  issued_at timestamp [default: `CURRENT_TIMESTAMP`, not null]
+  tax_amount decimal(12,2) [default: 0]
+}
+
+// ======================================================================
+// TABLE GROUPS (one per module)
+// ======================================================================
+TableGroup users_access [color: #3498DB] {
+  User
+  Role
+  Permission
+  Role_Permission
+  Login_History
+  Notification
+  Admin
+  Audit_Log
+}
+
+TableGroup lookup_location [color: #27AE60] {
+  Country
+  City
+  Address
+  Currency
+  Language
+  Industry
+  Employment_Type
+  Experience_Level
+}
+
+TableGroup candidate_profile [color: #F1C40F] {
+  Candidate
+  Education
+  Institution
+  Degree_Level
+  Work_Experience
+  Skill_Category
+  Skill
+  Candidate_Skill
+  Certification
+  Candidate_Certification
+  Candidate_Language
+  Resume
+  Project
+  Reference
+  Candidate_Connection
+  Saved_Job
+  Job_Alert
+  Follow_Company
+}
+
+TableGroup company_employer [color: #E67E22] {
+  Company
+  Branch
+  Department
+  Recruiter
+  Benefit
+  Company_Benefit
+  Company_Review
+  Company_Verification
+  Talent_Pool
+  Talent_Pool_Candidate
+}
+
+TableGroup jobs [color: #7F8C8D] {
+  Job_Category
+  Job_Posting
+  Job_Skill
+  Job_Benefit
+  Job_Question
+  Tag
+  Job_Tag
+  Job_View
+  Job_Report
+}
+
+TableGroup application_pipeline [color: #2C3E50] {
+  Application
+  Application_Status
+  Application_Status_History
+  Application_Source
+  Application_Answer
+  Rejection_Reason
+  Recruiter_Note
+  Background_Check
+  Referral
+  Assessment_Template
+  Assessment_Question
+  Candidate_Assessment_Attempt
+  Assessment_Answer
+  Assessment_Result
+  Interview_Round
+  Interview
+  Interview_Panel
+  Interview_Feedback
+  Offer
+  Employment_Contract
+}
+
+TableGroup communication_support [color: #E74C3C] {
+  Message
+  Message_Attachment
+  Email_Template
+  Support_Ticket
+  Ticket_Reply
+  Career_Article
+  Article_Comment
+}
+
+TableGroup billing [color: #16A085] {
+  Subscription_Plan
+  Company_Subscription
+  Payment
+  Invoice
+}
+
+// ======================================================================
+// RELATIONSHIPS (foreign keys; self-references are the recursive ones)
+// ======================================================================
+// --- A. Users & Access
+Ref: User.role_id > Role.role_id
+Ref: Role.parent_role_id > Role.role_id  // recursive
+Ref: Role_Permission.role_id > Role.role_id
+Ref: Role_Permission.permission_id > Permission.permission_id
+Ref: Login_History.user_id > User.user_id
+Ref: Notification.user_id > User.user_id
+Ref: User.user_id - Admin.admin_id
+Ref: Audit_Log.user_id > User.user_id
+
+// --- B. Lookup & Location
+Ref: City.country_id > Country.country_id
+Ref: Address.city_id > City.city_id
+Ref: Industry.parent_industry_id > Industry.industry_id  // recursive
+
+// --- C. Candidate Profile
+Ref: User.user_id - Candidate.candidate_id
+Ref: Candidate.address_id > Address.address_id
+Ref: Candidate.nationality_id > Country.country_id
+Ref: Education.candidate_id > Candidate.candidate_id
+Ref: Education.institution_id > Institution.institution_id
+Ref: Education.degree_level_id > Degree_Level.degree_level_id
+Ref: Institution.city_id > City.city_id
+Ref: Work_Experience.candidate_id > Candidate.candidate_id
+Ref: Skill_Category.parent_category_id > Skill_Category.category_id  // recursive
+Ref: Skill.category_id > Skill_Category.category_id
+Ref: Candidate_Skill.candidate_id > Candidate.candidate_id
+Ref: Candidate_Skill.skill_id > Skill.skill_id
+Ref: Candidate_Certification.candidate_id > Candidate.candidate_id
+Ref: Candidate_Certification.certification_id > Certification.certification_id
+Ref: Candidate_Language.candidate_id > Candidate.candidate_id
+Ref: Candidate_Language.language_id > Language.language_id
+Ref: Resume.candidate_id > Candidate.candidate_id
+Ref: Project.candidate_id > Candidate.candidate_id
+Ref: Reference.candidate_id > Candidate.candidate_id
+Ref: Candidate_Connection.candidate_id > Candidate.candidate_id
+Ref: Candidate_Connection.connected_candidate_id > Candidate.candidate_id
+Ref: Saved_Job.candidate_id > Candidate.candidate_id
+Ref: Saved_Job.job_id > Job_Posting.job_id
+Ref: Job_Alert.candidate_id > Candidate.candidate_id
+Ref: Job_Alert.category_id > Job_Category.category_id
+Ref: Job_Alert.city_id > City.city_id
+Ref: Follow_Company.candidate_id > Candidate.candidate_id
+Ref: Follow_Company.company_id > Company.company_id
+
+// --- D. Company / Employer
+Ref: Company.industry_id > Industry.industry_id
+Ref: Company.parent_company_id > Company.company_id  // recursive
+Ref: Branch.company_id > Company.company_id
+Ref: Branch.address_id > Address.address_id
+Ref: Department.company_id > Company.company_id
+Ref: Department.parent_department_id > Department.department_id  // recursive
+Ref: User.user_id - Recruiter.recruiter_id
+Ref: Recruiter.company_id > Company.company_id
+Ref: Recruiter.department_id > Department.department_id
+Ref: Recruiter.mentor_id > Recruiter.recruiter_id  // recursive
+Ref: Recruiter.supervisor_id > Recruiter.recruiter_id  // recursive
+Ref: Company_Benefit.company_id > Company.company_id
+Ref: Company_Benefit.benefit_id > Benefit.benefit_id
+Ref: Company_Review.company_id > Company.company_id
+Ref: Company_Review.candidate_id > Candidate.candidate_id
+Ref: Company_Verification.company_id > Company.company_id
+Ref: Company_Verification.verified_by > Admin.admin_id
+Ref: Talent_Pool.company_id > Company.company_id
+Ref: Talent_Pool.created_by > Recruiter.recruiter_id
+Ref: Talent_Pool_Candidate.pool_id > Talent_Pool.pool_id
+Ref: Talent_Pool_Candidate.candidate_id > Candidate.candidate_id
+Ref: Talent_Pool_Candidate.added_by > Recruiter.recruiter_id
+
+// --- E. Jobs
+Ref: Job_Category.parent_category_id > Job_Category.category_id  // recursive
+Ref: Job_Posting.company_id > Company.company_id
+Ref: Job_Posting.recruiter_id > Recruiter.recruiter_id
+Ref: Job_Posting.branch_id > Branch.branch_id
+Ref: Job_Posting.category_id > Job_Category.category_id
+Ref: Job_Posting.type_id > Employment_Type.type_id
+Ref: Job_Posting.level_id > Experience_Level.level_id
+Ref: Job_Posting.currency_id > Currency.currency_id
+Ref: Job_Posting.reposted_from_job_id > Job_Posting.job_id  // recursive
+Ref: Job_Skill.job_id > Job_Posting.job_id
+Ref: Job_Skill.skill_id > Skill.skill_id
+Ref: Job_Benefit.job_id > Job_Posting.job_id
+Ref: Job_Benefit.benefit_id > Benefit.benefit_id
+Ref: Job_Question.job_id > Job_Posting.job_id
+Ref: Job_Tag.job_id > Job_Posting.job_id
+Ref: Job_Tag.tag_id > Tag.tag_id
+Ref: Job_View.job_id > Job_Posting.job_id
+Ref: Job_View.candidate_id > Candidate.candidate_id
+Ref: Job_Report.job_id > Job_Posting.job_id
+Ref: Job_Report.reporter_id > User.user_id
+Ref: Job_Report.reviewed_by > Admin.admin_id
+
+// --- F. Application & Hiring Pipeline
+Ref: Application.job_id > Job_Posting.job_id
+Ref: Application.candidate_id > Candidate.candidate_id
+Ref: Application.resume_id > Resume.resume_id
+Ref: Application.status_id > Application_Status.status_id
+Ref: Application.source_id > Application_Source.source_id
+Ref: Application.previous_application_id > Application.application_id  // recursive
+Ref: Application_Status_History.application_id > Application.application_id
+Ref: Application_Status_History.status_id > Application_Status.status_id
+Ref: Application_Status_History.changed_by > User.user_id
+Ref: Application_Answer.application_id > Application.application_id
+Ref: Application_Answer.question_id > Job_Question.question_id
+Ref: Application.application_id - Rejection_Reason.application_id
+Ref: Rejection_Reason.rejected_by > Recruiter.recruiter_id
+Ref: Recruiter_Note.application_id > Application.application_id
+Ref: Recruiter_Note.recruiter_id > Recruiter.recruiter_id
+Ref: Background_Check.application_id > Application.application_id
+Ref: Referral.referrer_id > Candidate.candidate_id
+Ref: Referral.referred_id > Candidate.candidate_id
+Ref: Referral.job_id > Job_Posting.job_id
+Ref: Assessment_Template.company_id > Company.company_id
+Ref: Assessment_Template.created_by > User.user_id
+Ref: Assessment_Question.assessment_id > Assessment_Template.assessment_id
+Ref: Candidate_Assessment_Attempt.assessment_id > Assessment_Template.assessment_id
+Ref: Candidate_Assessment_Attempt.application_id > Application.application_id
+Ref: Assessment_Answer.attempt_id > Candidate_Assessment_Attempt.attempt_id
+Ref: Assessment_Answer.question_id > Assessment_Question.question_id
+Ref: Candidate_Assessment_Attempt.attempt_id - Assessment_Result.attempt_id
+Ref: Interview.application_id > Application.application_id
+Ref: Interview.round_id > Interview_Round.round_id
+Ref: Interview.branch_id > Branch.branch_id
+Ref: Interview.interview_id - Interview.previous_interview_id  // recursive
+Ref: Interview_Panel.interview_id > Interview.interview_id
+Ref: Interview_Panel.recruiter_id > Recruiter.recruiter_id
+Ref: Interview_Feedback.interview_id > Interview.interview_id
+Ref: Interview_Feedback.recruiter_id > Recruiter.recruiter_id
+Ref: Offer.application_id > Application.application_id
+Ref: Offer.currency_id > Currency.currency_id
+Ref: Offer.issued_by > Recruiter.recruiter_id
+Ref: Offer.offer_id - Employment_Contract.offer_id
+
+// --- G. Communication, Content & Support
+Ref: Message.sender_id > User.user_id
+Ref: Message.receiver_id > User.user_id
+Ref: Message.application_id > Application.application_id
+Ref: Message.parent_message_id > Message.message_id  // recursive
+Ref: Message_Attachment.message_id > Message.message_id
+Ref: Email_Template.company_id > Company.company_id
+Ref: Support_Ticket.user_id > User.user_id
+Ref: Support_Ticket.assigned_admin_id > Admin.admin_id
+Ref: Ticket_Reply.ticket_id > Support_Ticket.ticket_id
+Ref: Ticket_Reply.user_id > User.user_id
+Ref: Career_Article.author_id > Admin.admin_id
+Ref: Article_Comment.article_id > Career_Article.article_id
+Ref: Article_Comment.user_id > User.user_id
+Ref: Article_Comment.parent_comment_id > Article_Comment.comment_id  // recursive
+
+// --- H. Billing
+Ref: Subscription_Plan.currency_id > Currency.currency_id
+Ref: Company_Subscription.company_id > Company.company_id
+Ref: Company_Subscription.plan_id > Subscription_Plan.plan_id
+Ref: Payment.subscription_id > Company_Subscription.subscription_id
+Ref: Payment.payment_id - Invoice.payment_id
