@@ -68,14 +68,14 @@ function destroySession(req, res) {
   setCookie(res, req, '', 0);
 }
 
-/** Returns { role, name } for a valid session, or null. Slides the idle timer. */
+/** Returns { id, role, name } for a valid session, or null. Slides the idle timer. `id` is a log reference, not the token. */
 export function getSession(req) {
   if (req._session !== undefined) return req._session;
   const token = readCookie(req, COOKIE);
   let s = null;
   if (token && token.length <= 128) {
     const k = keyOf(token), rec = sessions.get(k), now = Date.now();
-    if (rec && now < rec.expiresAt && now - rec.lastSeen < IDLE_MS) { rec.lastSeen = now; s = { role: rec.role, name: rec.name }; }
+    if (rec && now < rec.expiresAt && now - rec.lastSeen < IDLE_MS) { rec.lastSeen = now; s = { id: k.slice(0, 12), role: rec.role, name: rec.name }; }
     else if (rec) sessions.delete(k);
   }
   return (req._session = s);
@@ -110,7 +110,7 @@ function setCookie(res, req, value, maxAgeSec) {
 
 // ── Rate limiting (in memory, per client IP) ───────────────────────────────
 const buckets = new Map();
-function limiter(kind, max, windowMs) {
+export function limiter(kind, max, windowMs) {
   return {
     blocked(req) {
       const b = buckets.get(kind + req.ip);

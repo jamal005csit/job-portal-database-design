@@ -1,4 +1,5 @@
 import pg from 'pg';
+import { SECRET_COLUMNS } from './chatbot-data-policy.js';
 
 const env = process.env;
 const configured = env.DATABASE_URL || env.POSTGRES_HOST;
@@ -23,61 +24,59 @@ export async function runQuery(q, limit) {
   return { source: 'postgres', rows: res.rows, ms: Math.round(performance.now() - t0) };
 }
 
-/** Runs arbitrary SQL (pre-validated as SELECT/WITH only). Returns rows with a limit. */
-export async function runRaw(sql, limit = 25) {
-  if (!pool) throw new Error('No database configured');
+// The assistant's own connection. With CHATBOT_DATABASE_URL set it logs in as a role that
+// has no grant on private columns at all (db/duckdb/roles_chatbot.sql).
+export const chatbotHasOwnLogin = !!env.CHATBOT_DATABASE_URL;
+const chatbotPool = !chatbotHasOwnLogin ? pool : new pg.Pool({
+  connectionString: env.CHATBOT_DATABASE_URL, ssl, max: 3, connectionTimeoutMillis: 8000, statement_timeout: 8000,
+});
+
+/** Runs a statement prepared by guardSql() in a read-only transaction that is always rolled back. */
+export async function runGuarded(text) {
+  if (!chatbotPool) throw new Error('No database configured');
   const t0 = performance.now();
-  const clean = sql.trim().replace(/;+\s*$/, '');
-  const safe = `SELECT * FROM (${clean}) AS q LIMIT ${Math.min(limit, 25)}`;
-  const res = await pool.query(safe);
-  return { source: 'postgres', rows: res.rows, ms: Math.round(performance.now() - t0) };
-}
-
-/** One-time digest: full schema for the LLM, built at boot (~1500 tokens). */
-let schemaDigest = null;
-
-export async function buildSchemaDigest() {
-  if (!pool) return;
-  const { rows: tables } = await pool.query(`
-    SELECT table_name FROM information_schema.tables
-    WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
-    ORDER BY table_name`);
-  const parts = [];
-  for (const t of tables) {
-    const { rows: cols } = await pool.query(`
-      SELECT column_name, data_type, is_nullable,
-        (SELECT tc.constraint_type
-         FROM information_schema.table_constraints tc
-         JOIN information_schema.key_column_usage kcu USING (constraint_name)
-         WHERE tc.table_name = c.table_name AND kcu.column_name = c.column_name
-           AND constraint_type IN ('PRIMARY KEY','UNIQUE')
-         LIMIT 1) AS constraint_type,
-        (SELECT ccu.table_name || '.' || ccu.column_name
-         FROM information_schema.table_constraints tc
-         JOIN information_schema.key_column_usage kcu USING (constraint_name)
-         JOIN information_schema.constraint_column_usage ccu
-           ON tc.constraint_name = ccu.constraint_name
-         WHERE tc.table_name = c.table_name AND kcu.column_name = c.column_name
-           AND tc.constraint_type = 'FOREIGN KEY'
-         LIMIT 1) AS fk_ref
-      FROM information_schema.columns c
-      WHERE c.table_name = $1
-      ORDER BY c.ordinal_position`, [t.table_name]);
-    const colDefs = cols.map(c => {
-      let def = `${c.column_name} ${c.data_type}`;
-      if (c.constraint_type === 'PRIMARY KEY') def += ' PK';
-      if (c.constraint_type === 'UNIQUE') def += ' UQ';
-      if (c.is_nullable === 'NO') def += ' NOTNULL';
-      if (c.fk_ref) def += ` → ${c.fk_ref}`;
-      return def;
-    }).join(', ');
-    parts.push(`-- ${t.table_name}(${colDefs})`);
+  const client = await chatbotPool.connect();
+  let broken;
+  try {
+    await client.query('BEGIN TRANSACTION READ ONLY');
+    const res = await client.query(text);
+    return { rows: res.rows, ms: Math.round(performance.now() - t0) };
+  } finally {
+    await client.query('ROLLBACK').catch(e => { broken = e; });
+    client.release(broken);
   }
-  schemaDigest = parts.join('\n');
-  return schemaDigest;
 }
 
-export function getSchemaDigest() { return schemaDigest; }
+/** Tables, columns, keys and references, read once. Input for buildAccess(). */
+let chatbotSchema = null;
+export async function getChatbotSchema() {
+  if (!pool) return null;
+  if (chatbotSchema) return chatbotSchema;
+  const { rows } = await pool.query(`
+    SELECT cl.relname AS table_name, a.attname AS name, format_type(a.atttypid, NULL) AS type,
+      EXISTS (SELECT 1 FROM pg_constraint p
+              WHERE p.conrelid = cl.oid AND p.contype = 'p' AND a.attnum = ANY (p.conkey)) AS pk,
+      fk.ref_table, fk.ref_column
+    FROM pg_class cl
+    JOIN pg_namespace n ON n.oid = cl.relnamespace AND n.nspname = 'public'
+    JOIN pg_attribute a ON a.attrelid = cl.oid AND a.attnum > 0 AND NOT a.attisdropped
+    LEFT JOIN LATERAL (
+      SELECT rcl.relname AS ref_table, ra.attname AS ref_column
+      FROM pg_constraint f
+      JOIN pg_class rcl ON rcl.oid = f.confrelid
+      JOIN pg_attribute ra ON ra.attrelid = f.confrelid AND ra.attnum = f.confkey[1]
+      WHERE f.conrelid = cl.oid AND f.contype = 'f' AND f.conkey = ARRAY[a.attnum]
+      LIMIT 1) fk ON true
+    WHERE cl.relkind IN ('r', 'p', 'v', 'm', 'f')
+    ORDER BY cl.relname, a.attnum`);
+  const byTable = new Map();
+  for (const r of rows) {
+    if (!byTable.has(r.table_name)) byTable.set(r.table_name, { table: r.table_name, columns: [] });
+    byTable.get(r.table_name).columns.push({ name: r.name, type: r.type, pk: r.pk,
+      ref: r.ref_table ? { table: r.ref_table, column: r.ref_column } : null });
+  }
+  return (chatbotSchema = byTable.size ? [...byTable.values()] : null);
+}
 
 export const hasDb = () => !!pool;
 export async function checkConnection() {
@@ -130,10 +129,12 @@ export async function getSchemaInfo() {
   return info;
 }
 
-/** First rows of one table (name must exist in the schema info). */
+/** First rows of one table (name must exist in the schema info). Secrets are masked. */
 export async function getSample(table, n = 5) {
   const info = await getSchemaInfo();
   if (!info?.[table]) return null;
   const r = await pool.query(`SELECT * FROM "${table.replace(/"/g, '""')}" LIMIT ${Math.min(n, 20)}`);
+  for (const row of r.rows)
+    for (const c of Object.keys(row)) if (SECRET_COLUMNS.has(c)) row[c] = '[hidden]';
   return r.rows;
 }

@@ -8,10 +8,12 @@
   },
   "scripts": {
     "start": "node --env-file=.env server/index.js",
-    "dev": "node --watch --env-file=.env server/index.js"
+    "dev": "node --watch --env-file=.env server/index.js",
+    "test": "node --test tests/chatbot-security.test.js"
   },
   "dependencies": {
     "express": "^4.21.0",
+    "libpg-query": "^18.3.0",
     "pg": "^8.13.0"
   }
 }

@@ -110,6 +110,7 @@ LIMIT $1;`,
 
   // ── 6. Time in pipeline (window function: DENSE_RANK, date math) ─────
   { id: 'time-in-pipeline', title: 'Applications Aging', description: 'Days since application with window-function ranking',
+    adminColumns: ['candidate'], // names: removed from the result for regular users
     sql: `SELECT app.application_id, jp.title, ca.first_name || ' ' || ca.last_name AS candidate,
       app.applied_at::date AS applied, CURRENT_DATE - app.applied_at::date AS days_aging,
       ast.name AS status,

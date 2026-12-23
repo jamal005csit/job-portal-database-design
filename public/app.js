@@ -45,7 +45,7 @@ async function api(url, opts) {
   if (r.status === 401) { location.replace('/login?expired=1'); throw new Error('Session expired.'); }
   if (!r.ok) {
     const e = new Error(data?.error || `Request failed (${r.status})`);
-    e.detail = data?.detail; e.sql = data?.sql; throw e;
+    e.code = data?.code; throw e;
   }
   return data;
 }
@@ -306,6 +306,11 @@ for (const type of ['pointermove','pointerdown','focusin']) document.addEventLis
 for (const type of ['scroll','focusout','pointerleave','keydown']) document.addEventListener(type,()=>{ tooltip.hidden = true; });
 
 // ── NL2SQL ─────────────────────────────────────────────────────────────────
+// A refusal for privacy reasons is a normal answer, not a fault, so it is not shown in red.
+const askError = e => e.code === 'restricted'
+  ? `<div class="answer" role="status">${ico('lock', 14)} ${esc(e.message)}</div>`
+  : `<div class="err" role="alert">${esc(e.message)}</div>`;
+
 async function ask(question) {
   return api('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) });
 }
@@ -332,9 +337,9 @@ function mountMiniNl(el) {
       $('#miniSql code').textContent = d.sql; $('#miniAns').innerHTML = `<div class="answer">${esc(d.answer)}</div>`;
     } catch (e) {
       if (!btn.isConnected) return;
-      $('#miniSql .copy').disabled = !e.sql;
-      $('#miniSql code').textContent = e.sql || '-- Generated SQL will appear here';
-      $('#miniAns').innerHTML = `<div class="err">${esc(e.message)}${e.detail ? ' — ' + esc(e.detail) : ''}</div>`;
+      $('#miniSql .copy').disabled = true;
+      $('#miniSql code').textContent = '-- Generated SQL will appear here';
+      $('#miniAns').innerHTML = askError(e);
     }
     btn.disabled = false; btn.innerHTML = `${ico('play', 14)} Generate SQL`;
   };
@@ -365,8 +370,7 @@ function renderAsk(el) {
       wireCopy($('#sqlOut'));
     } catch (e) {
       if (!btn.isConnected) return;
-      $('#out').innerHTML = `<div class="err">${esc(e.message)}${e.detail ? '<br>' + esc(e.detail) : ''}</div>${e.sql ? sqlBox('sqlOut', e.sql) : ''}`;
-      if (e.sql) wireCopy($('#sqlOut'));
+      $('#out').innerHTML = askError(e);
     }
     btn.disabled = false; btn.innerHTML = `${ico('play', 14)} Generate &amp; run`;
   };
