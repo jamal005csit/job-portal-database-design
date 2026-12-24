@@ -10,22 +10,31 @@
 // protected page and API call looks the role up on the server.
 // No extra dependencies: only node:crypto.
 import crypto from 'node:crypto';
+import { EventEmitter } from 'node:events';
 
 // ── Access policy (single source of truth) ─────────────────────────────────
 export const ROLES = Object.freeze({ ADMIN: 'admin', USER: 'user' });
 
 /** Which roles may open which page of the single-page app. */
 export const PAGE_ACCESS = Object.freeze({
-  dashboard:  [ROLES.ADMIN],
-  entities:   [ROLES.ADMIN],
-  playground: [ROLES.ADMIN, ROLES.USER],
-  ask:        [ROLES.ADMIN, ROLES.USER],
-  about:      [ROLES.ADMIN, ROLES.USER],
-  powerbi:    [ROLES.ADMIN],
+  dashboard:   [ROLES.ADMIN],
+  insights:    [ROLES.USER],                // public subset; admins have the full dashboard
+  entities:    [ROLES.ADMIN],
+  playground:  [ROLES.ADMIN, ROLES.USER],
+  ask:         [ROLES.ADMIN, ROLES.USER],
+  reports:     [ROLES.ADMIN, ROLES.USER],   // each role gets its own report catalog
+  performance: [ROLES.ADMIN],
+  quality:     [ROLES.ADMIN],
+  security:    [ROLES.ADMIN],
+  powerbi:     [ROLES.ADMIN],
+  about:       [ROLES.ADMIN, ROLES.USER],
 });
 
 /** Landing page after login, per role. */
-export const HOME = Object.freeze({ [ROLES.ADMIN]: 'dashboard', [ROLES.USER]: 'playground' });
+export const HOME = Object.freeze({ [ROLES.ADMIN]: 'dashboard', [ROLES.USER]: 'insights' });
+
+/** Emits 'admin-login' (req), 'admin-login-failed' (req) and 'denied' (req, session). See audit-store.js. */
+export const authEvents = new EventEmitter();
 
 export const pagesFor = role => Object.keys(PAGE_ACCESS).filter(p => PAGE_ACCESS[p].includes(role));
 export const canOpen = (role, page) => !!PAGE_ACCESS[page]?.includes(role);
@@ -166,12 +175,19 @@ export function requireAuth(req, res, next) {
 }
 
 /** Only the listed roles; checked against the server-side session on every request. */
-export const allow = (...roles) => (req, res, next) => {
-  const s = getSession(req);
-  if (!s) return res.status(401).json({ error: 'Your session has expired. Please sign in again.' });
-  if (!roles.includes(s.role)) return res.status(403).json({ error: 'You do not have permission to access this resource.' });
-  next();
-};
+export function allow(...roles) {
+  const guard = (req, res, next) => {
+    const s = getSession(req);
+    if (!s) return res.status(401).json({ error: 'Your session has expired. Please sign in again.' });
+    if (!roles.includes(s.role)) {
+      authEvents.emit('denied', req, s);
+      return res.status(403).json({ error: 'You do not have permission to access this resource.' });
+    }
+    next();
+  };
+  guard.roles = roles;   // the Security Center reads the API access matrix from here
+  return guard;
+}
 
 // ── Routes: /api/auth/* ────────────────────────────────────────────────────
 export function mountAuthRoutes(app) {
@@ -203,6 +219,7 @@ export function mountAuthRoutes(app) {
     if (!(okUser & okPass)) {
       adminFailures.hit(req);
       console.warn(`[auth] failed admin login from ${req.ip}`);
+      authEvents.emit('admin-login-failed', req);
       return res.status(401).json({ error: 'Incorrect username or password.' });
     }
     adminFailures.reset(req);
@@ -210,6 +227,7 @@ export function mountAuthRoutes(app) {
     res.removeHeader('Set-Cookie');
     const s = createSession(res, req, ROLES.ADMIN, 'Administrator');
     console.log(`[auth] admin signed in from ${req.ip}`);
+    authEvents.emit('admin-login', req);
     res.json(sessionView(s));
   });
 

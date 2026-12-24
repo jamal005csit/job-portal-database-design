@@ -7,7 +7,8 @@ import { GROUPS } from './entities.js';
 import { buildAccess } from './chatbot-data-policy.js';
 import { extractSql, guardSql, InvalidSqlError, RestrictedDataError } from './chatbot-sql-validator.js';
 import { RESTRICTED_MESSAGE, redact, redactText, audit } from './chatbot-security.js';
-import { mountAuthRoutes, limiter, getSession, requireAuth, allow, sameOrigin, canOpen, HOME, PAGE_ACCESS, ROLES, adminConfigured } from './auth.js';
+import { mountAuthRoutes, limiter, getSession, requireAuth, allow, sameOrigin, canOpen, HOME, PAGE_ACCESS, ROLES, adminConfigured, authEvents } from './auth.js';
+import { mountPlatformRoutes } from './platform-routes.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const ADMIN = ROLES.ADMIN, USER = ROLES.USER;
@@ -60,8 +61,9 @@ app.get(Object.keys(PAGE_ACCESS).map(p => `/${p}`), (req, res) => {
   const s = getSession(req);
   noStore(res);
   if (!s) return res.redirect(302, '/login');
-  const page = req.path.slice(1);
-  res.status(canOpen(s.role, page) ? 200 : 403).sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  const allowed = canOpen(s.role, req.path.slice(1));
+  if (!allowed) authEvents.emit('denied', req, s);
+  res.status(allowed ? 200 : 403).sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
 // The app shell and its script are only served to signed-in sessions.
@@ -83,10 +85,11 @@ app.get('/api/config', allow(ADMIN, USER), async (req, res) => res.json({
 }));
 
 // ── Query catalog ──────────────────────────────────────────────────────────
-app.get('/api/queries', allow(ADMIN, USER), (_req, res) => res.json(catalog()));
+// Each role only sees, and can only run, its own queries (see `roles` in queries.js).
+app.get('/api/queries', allow(ADMIN, USER), (req, res) => res.json(catalog(getSession(req).role)));
 
 app.get('/api/queries/:id/run', allow(ADMIN, USER), async (req, res) => {
-  const q = byId(req.params.id);
+  const q = byId(req.params.id, getSession(req).role);
   if (!q) return res.status(404).json({ error: 'Unknown query.' });
   const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 25, 1), 100);
   try {
@@ -240,6 +243,9 @@ app.post('/api/ask', allow(ADMIN, USER), async (req, res) => {
     res.status(500).json({ error: 'The assistant could not answer right now. Please try again.' });
   }
 });
+
+// ── Dashboard, insights, reports, Performance Lab, security, data quality ──
+mountPlatformRoutes(app);
 
 // Unknown API routes → JSON 404 (never fall through to HTML)
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));

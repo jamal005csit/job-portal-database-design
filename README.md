@@ -1,3 +1,60 @@
+# Job Portal & Recruitment System - Database Explorer
+
+A web application on top of the 84-table Job Portal database: Express, PostgreSQL and plain JavaScript. The [ERD per module](#job-portal--recruitment-system---erd-per-module-mermaid) follows below.
+
+## Run it
+
+You need Node.js 20.6 or newer and PostgreSQL.
+
+1. Install the packages: `npm ci`
+2. Prepare the database.
+   - **You already have it:** add the reporting views. This changes no table and no row, and can be repeated.
+     ```
+     psql -U postgres -d job_portal -v ON_ERROR_STOP=1 -f db/duckdb/intelligence_views.sql
+     ```
+   - **You start from nothing (Windows):** `.\db\duckdb\setup_postgres.ps1 -WriteEnv` creates and loads everything. It stops if the database already has tables. `-Recreate` deletes the existing database first, so use it only if you want that.
+3. Copy `.env.example` to `.env` if you have none. Set the database connection, `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
+4. Start the site with `npm start` and open <http://localhost:3000>.
+
+Optional settings, all explained in `.env.example`:
+
+| Setting | Effect |
+|---|---|
+| `REPORTING_DATABASE_URL` | Reports and Market Insights use the login `jobportal_insights`, which can read six views and no table |
+| `CHATBOT_DATABASE_URL` | The assistant uses the login `jobportal_chatbot`, which has no right to private columns |
+| `ADMIN_AUDIT_USER_ID` | Admin sign-ins and actions are written to `Login_History` and `Audit_Log` under this administrator |
+| `PUBLIC_MIN_GROUP_SIZE` | Smallest group users may see (default 5) |
+
+The logins come from `db/duckdb/roles.sql` and `db/duckdb/roles_chatbot.sql`. Neither file contains a password; the comments at the top say how to set one. `db/duckdb/performance_indexes.sql` adds two measured, optional indexes.
+
+## Who sees what
+
+| Page | Admin | User (name only, anonymous) |
+|---|:--:|:--:|
+| Dashboard: funnel, waiting applications, time to hire, sources, skills, companies, recruiter workload | yes | no |
+| Market Insights: published jobs, skills and salaries as totals | no | yes |
+| Entities | yes | no |
+| SQL Playground | all 14 queries | 5 public queries |
+| NL2SQL Assistant | admin policy | restricted policy |
+| Smart SQL Reports | 10 reports | 3 public reports, small groups left out |
+| Performance Lab, Data Quality, Security & Audit, Power BI | yes | no |
+| About | yes | yes |
+
+The server checks this for every page and every API call. The Security & Audit page shows the rules as they are enforced.
+
+## How the numbers are defined
+
+- **Hire:** an application with a signed contract (`Employment_Contract.signed_at`). A contract that is not signed is not a hire.
+- **Interviewed / offered:** applications with at least one interview that was not cancelled / at least one offer. Each application counts once.
+- **Conversion:** a step divided by the step before it. Empty when that step is zero.
+- **Time to hire:** calendar days from application to signature.
+- **Waiting:** status is not Hired, Rejected or Withdrawn.
+- **Period:** applications by application date, both days included. Users, companies and published jobs are not limited by it.
+
+## Tests
+
+`npm test` runs what needs no database. To include the tests with a real server and PostgreSQL, set `TEST_DATABASE_URL` to a login that may create databases. The tests create temporary databases and delete them again; existing ones are not touched.
+
 # Job Portal & Recruitment System - ERD per module (Mermaid)
 
 Each diagram shows the module's entities with all attributes and every relationship whose foreign key lives in that module. Entities from other modules appear as empty boxes where a foreign key points to them.

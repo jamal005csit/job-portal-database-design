@@ -13,6 +13,11 @@ const pool = !configured ? null : new pg.Pool({
   ssl, max: 5, connectionTimeoutMillis: 8000, statement_timeout: 8000,
 });
 
+// PostgreSQL closing an idle connection (a restart, for example) must not stop the server;
+// the pool opens a new connection for the next query.
+const keepAlive = p => p?.on('error', e => console.error('[db] idle connection lost:', e.code || e.message));
+keepAlive(pool);
+
 /** Runs a predefined query. Falls back to mock rows when no database is configured. */
 export async function runQuery(q, limit) {
   const t0 = performance.now();
@@ -24,12 +29,57 @@ export async function runQuery(q, limit) {
   return { source: 'postgres', rows: res.rows, ms: Math.round(performance.now() - t0) };
 }
 
+export class NoDatabaseError extends Error {}
+
+// Reports, Market Insights and view-based benchmarks can use a login that reads the approved
+// views and nothing else (jobportal_reporting in db/duckdb/roles.sql). Optional.
+export const reportingHasOwnLogin = !!env.REPORTING_DATABASE_URL;
+const reportingPool = !reportingHasOwnLogin ? pool : new pg.Pool({
+  connectionString: env.REPORTING_DATABASE_URL, ssl, max: 3, connectionTimeoutMillis: 8000, statement_timeout: 8000,
+});
+if (reportingHasOwnLogin) keepAlive(reportingPool);
+
+/**
+ * Runs `fn(query)` in one read-only transaction that is always rolled back. All statements see
+ * the same snapshot, so the numbers on a page agree with each other.
+ */
+export async function readOnly(fn, { timeoutMs = 8000, reporting = false } = {}) {
+  const source = reporting ? reportingPool : pool;
+  if (!source) throw new NoDatabaseError('No database connected.');
+  const client = await source.connect();
+  let broken;
+  try {
+    await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    await client.query(`SET LOCAL statement_timeout = ${Math.trunc(timeoutMs)}`);
+    return await fn((text, values) => client.query({ text, values }));
+  } finally {
+    await client.query('ROLLBACK').catch(e => { broken = e; });
+    client.release(broken);
+  }
+}
+
+// ── Audit writes (the only INSERTs in this application; see audit-store.js) ─
+/** Is this the id of an active administrator? */
+export async function isAdminUser(id) {
+  if (!pool) throw new NoDatabaseError('No database connected.');
+  const { rowCount } = await pool.query(
+    `SELECT 1 FROM Admin a JOIN "User" u ON u.user_id = a.admin_id WHERE a.admin_id = $1 AND u.status = 'active'`, [id]);
+  return rowCount === 1;
+}
+export const insertAuditLog = ({ userId, action, resource, recordId = null }) =>
+  pool.query('INSERT INTO Audit_Log (user_id, action, table_name, record_id) VALUES ($1, $2, $3, $4)',
+    [userId, action.slice(0, 50), resource.slice(0, 100), recordId]);
+export const insertLogin = ({ userId, ip, device }) =>
+  pool.query('INSERT INTO Login_History (user_id, ip_address, device) VALUES ($1, $2, $3)',
+    [userId, ip?.slice(0, 45) ?? null, device?.slice(0, 255) ?? null]);
+
 // The assistant's own connection. With CHATBOT_DATABASE_URL set it logs in as a role that
 // has no grant on private columns at all (db/duckdb/roles_chatbot.sql).
 export const chatbotHasOwnLogin = !!env.CHATBOT_DATABASE_URL;
 const chatbotPool = !chatbotHasOwnLogin ? pool : new pg.Pool({
   connectionString: env.CHATBOT_DATABASE_URL, ssl, max: 3, connectionTimeoutMillis: 8000, statement_timeout: 8000,
 });
+if (chatbotHasOwnLogin) keepAlive(chatbotPool);
 
 /** Runs a statement prepared by guardSql() in a read-only transaction that is always rolled back. */
 export async function runGuarded(text) {
@@ -94,11 +144,14 @@ export async function getSchemaInfo() {
     pool.query(`SELECT table_name, column_name, data_type, is_nullable
                 FROM information_schema.columns WHERE table_schema = 'public'
                 ORDER BY table_name, ordinal_position`),
-    pool.query(`SELECT tc.table_name, kcu.column_name
-                FROM information_schema.table_constraints tc
-                JOIN information_schema.key_column_usage kcu
-                  ON tc.constraint_name = kcu.constraint_name AND tc.table_schema = kcu.table_schema
-                WHERE tc.constraint_type = 'PRIMARY KEY' AND tc.table_schema = 'public'`),
+    // pg_constraint, not information_schema: the latter hides keys from a read-only login
+    pool.query(`SELECT cl.relname AS table_name, a.attname AS column_name
+                FROM pg_constraint c
+                JOIN pg_class cl ON cl.oid = c.conrelid
+                JOIN pg_namespace n ON n.oid = cl.relnamespace AND n.nspname = 'public'
+                CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY AS k(attnum, position)
+                JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = k.attnum
+                WHERE c.contype = 'p' ORDER BY cl.relname, k.position`),
     pool.query(`SELECT cl.relname AS table_name, a.attname AS column_name,
                        rcl.relname AS ref_table, ra.attname AS ref_column
                 FROM pg_constraint c
@@ -129,12 +182,12 @@ export async function getSchemaInfo() {
   return info;
 }
 
-/** First rows of one table (name must exist in the schema info). Secrets are masked. */
+/** First rows of one table (name must exist in the schema info). Secrets are never read from the database. */
 export async function getSample(table, n = 5) {
   const info = await getSchemaInfo();
   if (!info?.[table]) return null;
-  const r = await pool.query(`SELECT * FROM "${table.replace(/"/g, '""')}" LIMIT ${Math.min(n, 20)}`);
-  for (const row of r.rows)
-    for (const c of Object.keys(row)) if (SECRET_COLUMNS.has(c)) row[c] = '[hidden]';
+  const quote = name => `"${name.replace(/"/g, '""')}"`;
+  const columns = info[table].columns.map(c => SECRET_COLUMNS.has(c.name) ? `'[hidden]' AS ${quote(c.name)}` : quote(c.name));
+  const r = await pool.query(`SELECT ${columns.join(', ')} FROM ${quote(table)} LIMIT ${Math.min(n, 20)}`);
   return r.rows;
 }

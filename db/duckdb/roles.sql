@@ -1,47 +1,67 @@
 -- ============================================================================
--- Job Portal & Recruitment System — User Control (Roles & Grants)
--- Run after schema + views:
---     psql -d job_portal -f db/roles.sql
+-- Job Portal: database logins and their rights
+-- Run last, as the database owner, connected to the job portal database:
+--     psql -d job_portal -v ON_ERROR_STOP=1 -f db/duckdb/roles.sql
+-- Needs schema.sql, views.sql and intelligence_views.sql. Safe to run again: existing
+-- logins are kept, and their rights are set back to exactly what is listed here.
+--
+-- No passwords are stored in this file. New logins have none and cannot sign in with a
+-- password until you choose one. psql asks for it without showing or logging it:
+--     psql -d job_portal -c "\password jobportal_app"
+-- An older version of this file contained fixed passwords. They are in the git history,
+-- so if you ever ran it, set new ones for jobportal_app, jobportal_admin and
+-- jobportal_reporting as well.
+--
+--   jobportal_app        the website (DATABASE_URL). Reads everything except password hashes;
+--                        may only add rows to Audit_Log and Login_History.
+--   jobportal_insights   reports and Market Insights (REPORTING_DATABASE_URL, optional).
+--                        Reads six views without any personal data, and no table.
+--   jobportal_reporting  Power BI. Reads the reporting views, and no table. Two of them
+--                        (v_candidate_skill_match, v_time_to_hire) contain candidate names.
+--   jobportal_admin      data maintenance by hand. Can change rows, not the schema.
+--                        The website never uses it.
+-- The assistant's login is in roles_chatbot.sql.
 -- ============================================================================
+BEGIN;
 
--- Remove existing roles if they exist (safe to ignore errors)
-DROP ROLE IF EXISTS jobportal_app;
-DROP ROLE IF EXISTS jobportal_admin;
-DROP ROLE IF EXISTS jobportal_reporting;
+DO $$
+DECLARE login text;
+BEGIN
+  FOREACH login IN ARRAY ARRAY['jobportal_app', 'jobportal_insights', 'jobportal_reporting', 'jobportal_admin'] LOOP
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = login) THEN
+      EXECUTE format('CREATE ROLE %I LOGIN CONNECTION LIMIT 10', login);
+    END IF;
+    -- Start from nothing, including the default privileges the older script handed out
+    EXECUTE format('REVOKE ALL ON ALL TABLES IN SCHEMA public FROM %I', login);
+    EXECUTE format('REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM %I', login);
+    EXECUTE format('ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM %I', login);
+    EXECUTE format('GRANT CONNECT ON DATABASE %I TO %I', current_database(), login);
+    EXECUTE format('GRANT USAGE ON SCHEMA public TO %I', login);
+  END LOOP;
+END $$;
 
--- ── Application role: read-only, used by the Express API ──────────────────
-CREATE ROLE jobportal_app WITH LOGIN PASSWORD 'jp_app_secure'
-  CONNECTION LIMIT 10;
-GRANT CONNECT ON DATABASE job_portal TO jobportal_app;
-GRANT USAGE ON SCHEMA public TO jobportal_app;
+-- ── Website ───────────────────────────────────────────────────────────────
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO jobportal_app;
-GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO jobportal_app;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO jobportal_app;
+REVOKE SELECT ON "User" FROM jobportal_app;
+GRANT SELECT (user_id, email, phone, status, created_at, role_id) ON "User" TO jobportal_app;   -- not password_hash
+GRANT INSERT ON Audit_Log, Login_History TO jobportal_app;
+GRANT USAGE ON SEQUENCE audit_log_audit_id_seq, login_history_log_id_seq TO jobportal_app;
 
--- ── Admin role: full data access, no schema changes ───────────────────────
-CREATE ROLE jobportal_admin WITH LOGIN PASSWORD 'jp_admin_secure'
-  CONNECTION LIMIT 5;
-GRANT CONNECT ON DATABASE job_portal TO jobportal_admin;
-GRANT USAGE ON SCHEMA public TO jobportal_admin;
+-- ── Reports and Market Insights ───────────────────────────────────────────
+GRANT SELECT ON v_job_facts, v_application_facts, v_job_skill_facts, v_job_funnel,
+  v_skill_demand_supply, v_company_activity TO jobportal_insights;
+ALTER ROLE jobportal_insights SET default_transaction_read_only = on;
+
+-- ── Power BI ──────────────────────────────────────────────────────────────
+GRANT SELECT ON v_active_jobs, v_hiring_funnel, v_candidate_skill_match, v_time_to_hire,
+  v_application_pipeline, v_company_engagement,
+  syn_job_list, syn_funnel, syn_skills, syn_tth, syn_pipeline, syn_engagement,
+  v_job_facts, v_application_facts, v_job_skill_facts, v_job_funnel,
+  v_skill_demand_supply, v_company_activity TO jobportal_reporting;
+ALTER ROLE jobportal_reporting SET default_transaction_read_only = on;
+
+-- ── Maintenance by hand ───────────────────────────────────────────────────
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO jobportal_admin;
 GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO jobportal_admin;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO jobportal_admin;
 
--- ── Reporting role: read-only views only (least privilege for dashboards) ─
-CREATE ROLE jobportal_reporting WITH LOGIN PASSWORD 'jp_report_secure'
-  CONNECTION LIMIT 5;
-GRANT CONNECT ON DATABASE job_portal TO jobportal_reporting;
-GRANT USAGE ON SCHEMA public TO jobportal_reporting;
--- Grant only views, not tables
-GRANT SELECT ON v_active_jobs TO jobportal_reporting;
-GRANT SELECT ON v_hiring_funnel TO jobportal_reporting;
-GRANT SELECT ON v_candidate_skill_match TO jobportal_reporting;
-GRANT SELECT ON v_time_to_hire TO jobportal_reporting;
-GRANT SELECT ON v_application_pipeline TO jobportal_reporting;
-GRANT SELECT ON v_company_engagement TO jobportal_reporting;
-GRANT SELECT ON syn_job_list TO jobportal_reporting;
-GRANT SELECT ON syn_funnel TO jobportal_reporting;
-GRANT SELECT ON syn_skills TO jobportal_reporting;
-GRANT SELECT ON syn_tth TO jobportal_reporting;
-GRANT SELECT ON syn_pipeline TO jobportal_reporting;
-GRANT SELECT ON syn_engagement TO jobportal_reporting;
+COMMIT;

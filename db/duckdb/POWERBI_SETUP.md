@@ -4,7 +4,7 @@ Three layers:
 
 | Layer | Role |
 |---|---|
-| **PostgreSQL** | System of record. Loads `schema.sql`, `seed.sql`, `views.sql`. |
+| **PostgreSQL** | System of record. Loads `schema.sql`, `seed_realistic.sql`, `views.sql`, `intelligence_views.sql`. |
 | **DuckDB** | Local ETL engine. Reads PostgreSQL, builds a small star schema, writes Parquet. |
 | **Power BI** | Charts. Either connects to PostgreSQL views directly or imports the Parquet files. |
 
@@ -23,20 +23,20 @@ winget install PostgreSQL.PostgreSQL.17
 Then run the bootstrap script from the repository root:
 
 ```powershell
-.\db\setup_postgres.ps1 -Password 'your_password' -WriteEnv
+.\db\duckdb\setup_postgres.ps1 -Password 'your_password' -WriteEnv
 ```
 
 What it does:
 1. creates `job_portal` (use `-Recreate` to drop/reload an existing one),
-2. loads `schema.sql` → `seed.sql` → `views.sql` → `roles.sql`,
-3. verifies 84 tables / 60 users / 65 jobs / 210 applications / 12 views,
+2. loads `schema.sql` → `seed_realistic.sql` → `views.sql` → `intelligence_views.sql` → `roles.sql` → `roles_chatbot.sql`,
+3. verifies 84 tables / 250 users / 120 jobs / 817 applications / 18 views,
 4. with `-WriteEnv`, writes a git-ignored `.env` for the Node API and DuckDB.
 
 Useful variants:
 ```powershell
-.\db\setup_postgres.ps1 -Recreate -WriteEnv     # clean reload
-.\db\setup_postgres.ps1 -SkipRoles              # keep existing DB roles
-.\db\setup_postgres.ps1 -PgBin "C:\Program Files\PostgreSQL\16\bin" -Password '...'
+.\db\duckdb\setup_postgres.ps1 -Recreate -WriteEnv     # clean reload
+.\db\duckdb\setup_postgres.ps1 -SkipRoles              # keep existing DB roles
+.\db\duckdb\setup_postgres.ps1 -PgBin "C:\Program Files\PostgreSQL\16\bin" -Password '...'
 ```
 
 Verify manually:
@@ -83,7 +83,7 @@ Re-run the script after any data change; it overwrites the Parquet files.
 ### Option A — direct PostgreSQL connection (live source)
 1. **Get Data → Database → PostgreSQL Database**
 2. Server: `localhost:5432`, Database: `job_portal`
-3. Credentials: use `jobportal_reporting` / `jp_report_secure` (read-only, from `roles.sql`) or `postgres`.
+3. Credentials: use `jobportal_reporting` (read-only, from `roles.sql`). Choose its password first: `psql -U postgres -d job_portal -c "\password jobportal_reporting"`.
 4. Select the six `v_*` views (and dimension tables if needed).
 5. Use **Import** mode for a fast demo. **DirectQuery** needs a Personal Gateway once published.
 
@@ -113,4 +113,4 @@ Re-run the script after any data change; it overwrites the Parquet files.
 - **`psql.exe not found`** → pass `-PgBin "C:\Program Files\PostgreSQL\17\bin"`.
 - **`database already contains tables`** → use `-Recreate` (destructive: reloads the demo dataset).
 - **DuckDB `ATTACH` fails** → confirm the server is up, port 5432 is open, and `pg_hba.conf` permits local MD5/SCRAM connections.
-- **Power BI can't see views** → grant `SELECT` to the reporting role, e.g. run `db/roles.sql` after `views.sql`.
+- **Power BI can't see views** → grant `SELECT` to the reporting role, run `db/duckdb/roles.sql` after `views.sql` and `intelligence_views.sql`.

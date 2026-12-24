@@ -32,6 +32,7 @@ const ICONS = {
   check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
   pie: '<path d="M12 3v9h9"/><path d="M20 15a9 9 0 11-11-11"/>',
   shield: '<path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  speed: '<path d="M4 18a9 9 0 1116 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
   logout: '<path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
@@ -83,7 +84,7 @@ function tableHtml(rows) {
 let config = { llmEnabled: false, dbConnected: false, powerBiEmbedUrl: null };
 // Who is signed in. Comes from the server (/api/auth/session); the server also
 // enforces every permission, so changing this object in dev tools unlocks nothing.
-let session = { role: null, name: '', pages: [], home: 'playground' };
+let session = { role: null, name: '', pages: [], home: 'insights' };
 const isAdmin = () => session.role === 'admin';
 const ROLE_LABEL = { admin: 'Admin', user: 'User' };
 let entitiesP = null;
@@ -97,8 +98,9 @@ let selected = null; // currently selected entity id
 
 // ── shell ──────────────────────────────────────────────────────────────────
 const NAV = [
-  ['dashboard', 'Dashboard', 'home'], ['entities', 'Entities', 'grid'], ['playground', 'SQL Playground', 'code'],
-  ['ask', 'NL2SQL Assistant', 'spark'], ['powerbi', 'Power BI', 'chart'], ['about', 'About', 'info'],
+  ['dashboard', 'Dashboard', 'home'], ['insights', 'Market Insights', 'chart'], ['entities', 'Entities', 'grid'], ['playground', 'SQL Playground', 'code'],
+  ['ask', 'NL2SQL Assistant', 'spark'], ['reports', 'Smart SQL Reports', 'file'], ['performance', 'Performance Lab', 'speed'],
+  ['quality', 'Data Quality', 'check'], ['security', 'Security & Audit', 'shield'], ['powerbi', 'Power BI', 'pie'], ['about', 'About', 'info'],
 ];
 function buildShell() {
   $('#brandIco').innerHTML = ico('briefcase', 24);
@@ -125,7 +127,7 @@ function buildProfile() {
   $('#profileRole').className = `role-badge ${session.role}`;
   $('#profileRole').innerHTML = `<i></i>${esc(role)}`;
   $('#menuName').textContent = session.name;
-  $('#menuRole').textContent = isAdmin() ? 'Admin · full access' : 'User · SQL Playground, NL2SQL, About';
+  $('#menuRole').textContent = isAdmin() ? 'Admin · full access' : 'User · anonymous, read-only';
   $('#logoutBtn').innerHTML = `${ico('logout', 18)} Log out`;
   $('#profileBtn').title = `${session.name} (${role})`;
 
@@ -151,7 +153,8 @@ function setTheme(t) {
 }
 
 // ── router ─────────────────────────────────────────────────────────────────
-const ROUTES = { dashboard: renderDashboard, entities: renderEntitiesPage, playground: renderPlayground, ask: renderAsk, powerbi: renderPowerBi, about: renderAbout };
+const ROUTES = { dashboard: renderDashboard, insights: renderInsights, entities: renderEntitiesPage, playground: renderPlayground, ask: renderAsk, reports: renderReports,
+  performance: renderPerformance, quality: renderQuality, security: renderSecurity, powerbi: renderPowerBi, about: renderAbout };
 // Pages are real paths (/dashboard, /playground, …). The server checks the role
 // before serving them; the client checks again so in-app navigation matches.
 const pageId = () => location.pathname.replace(/^\/+/, '').split('/')[0];
@@ -197,75 +200,6 @@ function hero(title, sub, withSky = true) {
   return `<section class="hero">${sky}<h1>${esc(title)}</h1><p>${esc(sub)}</p></section>`;
 }
 
-// ── Dashboard ──────────────────────────────────────────────────────────────
-const KPI_ICON = { 'Published Jobs': 'briefcase', Companies: 'building', 'Registered Users': 'users', Applications: 'file', 'Interviews Scheduled': 'calendar', 'Offers Made': 'check' };
-const KPI_ORDER = ['Published Jobs', 'Companies', 'Registered Users', 'Applications', 'Interviews Scheduled', 'Offers Made'];
-
-function renderDashboard(el) {
-  el.innerHTML = hero('Job Portal', 'Explore. Analyze. Query.') + `
-    <div class="kpis" id="kpis" aria-live="polite"><div class="panel pad">Loading metrics…</div></div>
-    <div class="grid3">
-      <section class="panel"><header><h3>${ico('chart')} Job Trends</h3><select class="range" id="period" aria-label="Job trends period"><option value="6">Last 6 months</option><option value="3">Last 3 months</option></select></header><div class="body" id="trend"><div class="muted">Loading…</div></div></section>
-      <section class="panel"><header><h3>${ico('pie')} Applications by Source</h3></header><div class="body" id="donut"><div class="muted">Loading…</div></div></section>
-      <section class="panel" id="nlPanel"></section>
-    </div>
-    <div id="entSection"></div>`;
-  mountMiniNl($('#nlPanel'));
-  if (!config.dbConnected) {
-    $('#kpis').innerHTML = '<div class="empty">PostgreSQL is unavailable. Connect the database and reload to see live analytics.</div>';
-    $('#trend').innerHTML = $('#donut').innerHTML = '<div class="empty">Waiting for PostgreSQL.</div>';
-    $('#period').disabled = true;
-    return;
-  }
-  mountEntities($('#entSection'), { limit: 6 });
-
-  const metrics = $('#kpis'), trend = $('#trend'), source = $('#donut'), period = $('#period');
-  async function load(target, query, render) {
-    try {
-      const { rows } = await runSaved(query, 100);
-      target.innerHTML = rows.length ? render(rows) : '<div class="empty">No rows returned.</div>';
-    } catch (error) {
-      target.innerHTML = `<div role="status" class="empty">${esc(error.message)}</div>`;
-    }
-  }
-  load(metrics, 'core-metrics', rows => {
-    const by = Object.fromEntries(rows.map(r => [r.metric, Number(r.value)]));
-    return KPI_ORDER.filter(k => k in by).map(k => `
-      <div class="panel kpi"><span class="ico">${ico(KPI_ICON[k], 26)}</span>
-      <div><div class="num">${fmt(by[k])}</div><div class="lbl">${esc(k)}</div></div></div>`).join('');
-  });
-  load(trend, 'monthly-trend', rows => {
-    const chart = () => barChart(rows.slice(-Number(period.value)));
-    period.onchange = () => { trend.innerHTML = chart(); };
-    return chart();
-  });
-  load(source, 'source-effectiveness', donut);
-}
-
-function barChart(rows) {
-  const data = rows.map(r => ({ l: r.label, a: Number(r.applications), h: Number(r.hires) }));
-  const max = Math.max(1, ...data.flatMap(d => [d.a, d.h]));
-  const step = Math.ceil(max / 4), top = step * 4;
-  const W = 520, H = 250, L = Math.max(38, String(top).length * 10 + 10), B = 26, T = 10, R = 6;
-  const iw = W - L - R, ih = H - B - T, gw = iw / data.length, bw = Math.min(22, gw / 3);
-  const y = v => T + ih - (v / top) * ih;
-  let s = '';
-  for (let i = 0; i <= 4; i++) {
-    const v = i * step;
-    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-  }
-  data.forEach((d, i) => {
-    const cx = L + gw * i + gw / 2;
-    s += `<rect x="${cx - bw - 1}" y="${y(d.a)}" width="${bw}" height="${ih - (y(d.a) - T)}" rx="2" fill="var(--c1)"><title>${esc(d.l)}: ${d.a} applications</title></rect>`;
-    s += `<rect x="${cx + 1}" y="${y(d.h)}" width="${bw}" height="${ih - (y(d.h) - T)}" rx="2" fill="var(--c2)"><title>${esc(d.l)}: ${d.h} hires</title></rect>`;
-    const tip = `${esc(d.l)}: ${fmt(d.a)} applications · ${fmt(d.h)} hires`;
-    s += `<rect class="hit" x="${cx-gw/2}" y="${T}" width="${gw}" height="${ih}" fill="transparent" tabindex="0" role="img" aria-label="${tip}" data-tip="${tip}"/>`;
-    s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(d.l)}</text>`;
-  });
-  return `<div class="legend"><span><i style="background:var(--c1)"></i>Applications</span><span><i style="background:var(--c2)"></i>Hires (contracts signed)</span></div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="Applications and hires per month">${s}</svg>`;
-}
-
 function donut(rows) {
   let items = rows.map(r => ({ name: r.source, v: Number(r.applications) })).filter(i => i.v > 0).sort((a, b) => b.v - a.v);
   if (items.length > 5) { const rest = items.slice(4).reduce((a, b) => a + b.v, 0); items = [...items.slice(0, 4), { name: 'Others', v: rest }]; }
@@ -279,7 +213,7 @@ function donut(rows) {
     acc += len;
   });
   const pct = v => (100 * v / total).toFixed(1) + '%';
-  return `<div class="donut-wrap"><svg width="180" height="180" viewBox="0 0 180 180">${segs}
+  return `<div class="donut-wrap"><svg width="180" height="180" viewBox="0 0 180 180" role="group" aria-label="Applications by source">${segs}
     <text x="90" y="92" text-anchor="middle" style="fill:var(--strong);font:600 20px var(--sans)">${pct(items[0].v)}</text>
     <text x="90" y="110" text-anchor="middle" style="fill:var(--muted);font:12px var(--sans)">${esc(clip(items[0].name, 13))}</text></svg>
     <ul class="donut-legend">${items.map((it, i) => `<li><i style="background:var(--d${i + 1})"></i><span>${esc(it.name)}</span><span>${pct(it.v)}</span></li>`).join('')}</ul></div>`;
@@ -304,6 +238,363 @@ function showTip(event) {
 }
 for (const type of ['pointermove','pointerdown','focusin']) document.addEventListener(type,showTip);
 for (const type of ['scroll','focusout','pointerleave','keydown']) document.addEventListener(type,()=>{ tooltip.hidden = true; });
+
+// ── Shared pieces for the analytics, report and admin pages ────────────────
+const pretty = k => { const s = String(k).replace(/_pct$/, ' %').replace(/_/g, ' '); return s[0].toUpperCase() + s.slice(1); };
+/** Table with readable headers; empty values show as a dash with an explanation for screen readers. */
+function dataTable(rows, empty = 'No rows for this selection.') {
+  if (!rows?.length) return `<div class="empty">${esc(empty)}</div>`;
+  const keys = Object.keys(rows[0]);
+  const isNum = k => rows.some(r => r[k] !== null) && rows.every(r => r[k] === null || typeof r[k] === 'number' || (typeof r[k] === 'string' && /^-?\d+(\.\d+)?$/.test(r[k])));
+  const num = new Set(keys.filter(isNum));
+  const val = (k, v) => v === null || v === undefined ? '<span class="muted" title="No value">–</span>' : num.has(k) ? fmtNum(v) : cell(v);
+  return `<div class="tbl-wrap" tabindex="0"><table class="t"><thead><tr>${keys.map(k => `<th scope="col" class="${num.has(k) ? 'n' : ''}">${esc(pretty(k))}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${keys.map(k => `<td class="${num.has(k) ? 'n' : ''}">${val(k, r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const fmtNum = v => Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const asTable = rows => `<details class="as-table"><summary>Show as table</summary>${dataTable(rows)}</details>`;
+const sourcePill = d => `<span class="pill" title="Read from the connected database">PostgreSQL · ${fmt(d.ms)} ms</span>`;
+const badge = (tone, text) => `<span class="badge ${tone}">${esc(text)}</span>`;
+const loading = text => `<div class="loading" role="status">${esc(text)}</div>`;
+const problem = e => `<div class="empty" role="alert">${esc(e.message)}</div>`;
+const panel = (icon, title, help, body, extra = '') => `<section class="panel ${extra}"><header><h3>${ico(icon)} ${esc(title)}</h3></header>
+  <div class="body">${help ? `<p class="help">${esc(help)}</p>` : ''}${body}</div></section>`;
+const kpi = (icon, value, label, note = '') => `<div class="panel kpi"><span class="ico">${ico(icon, 24)}</span>
+  <div><div class="num">${value === null || value === undefined ? '–' : fmtNum(value)}</div><div class="lbl">${esc(label)}</div>${note ? `<div class="note">${esc(note)}</div>` : ''}</div></div>`;
+const postJson = (url, body) => api(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const when = iso => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+/** Horizontal bars. The value is printed next to each bar, so nothing depends on seeing its length. */
+function bars(rows, label, value, { suffix = '', empty = 'No data for this selection.' } = {}) {
+  const max = Math.max(0, ...rows.map(r => Number(r[value]) || 0));
+  if (!rows.length || !max) return `<div class="empty">${esc(empty)}</div>`;
+  return `<ul class="bars">${rows.map(r => `<li><span class="bl" title="${esc(r[label])}">${esc(r[label])}</span>
+    <span class="bt"><i style="width:${(100 * (Number(r[value]) || 0) / max).toFixed(1)}%"></i></span><b>${r[value] === null ? '–' : fmtNum(r[value]) + suffix}</b></li>`).join('')}</ul>`;
+}
+/** Small column chart for one series over time, on its own scale. */
+function columns(rows, label, value, title) {
+  if (!rows.length) return '<div class="empty">No data for this selection.</div>';
+  const W = 360, H = 128, T = 18, B = 20, gw = W / rows.length, bw = Math.min(34, gw * .62);
+  const max = Math.max(1, ...rows.map(r => Number(r[value]))), every = Math.ceil(rows.length / 8);
+  const s = rows.map((r, i) => {
+    const v = Number(r[value]), h = v / max * (H - T - B), cx = gw * i + gw / 2, tip = `${esc(r[label])}: ${fmtNum(v)} ${esc(title.toLowerCase())}`;
+    return `<rect x="${cx - bw / 2}" y="${H - B - h}" width="${bw}" height="${Math.max(h, v ? 1.5 : 0)}" rx="2" fill="var(--c1)"/>
+      ${rows.length <= 12 ? `<text x="${cx}" y="${H - B - h - 5}" text-anchor="middle">${fmtNum(v)}</text>` : ''}
+      ${i % every ? '' : `<text x="${cx}" y="${H - 5}" text-anchor="middle" class="ax">${esc(String(r[label]).replace(/ 20(\d\d)$/, ' $1'))}</text>`}
+      <rect x="${gw * i}" y="0" width="${gw}" height="${H}" fill="transparent" tabindex="0" role="img" aria-label="${tip}" data-tip="${tip}"/>`;
+  }).join('');
+  return `<figure class="cols"><figcaption>${esc(title)}</figcaption><svg viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="${esc(title)} per month">${s}<line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/></svg></figure>`;
+}
+
+const FILTER_NAMES = { company: 'Company', industry: 'Industry', city: 'City', type: 'Employment type', level: 'Experience level', category: 'Job category' };
+let filterOptionsP = null;
+const getFilterOptions = () => (filterOptionsP ??= api('/api/filters').catch(e => { filterOptionsP = null; throw e; }));
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Filter fields for the given keys. `onChange` receives only the filters that are set. */
+function mountFilters(el, keys, options, onChange, dateLabel = '') {
+  const dates = keys.includes('from');
+  el.innerHTML = `<div class="filters">${dates ? `
+    <label>Period${dateLabel ? ` (${esc(dateLabel)})` : ''}<select data-preset><option value="">All dates</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option><option value="custom">Custom…</option></select></label>
+    <label data-custom hidden>From<input class="field" type="date" data-f="from"></label><label data-custom hidden>To<input class="field" type="date" data-f="to"></label>` : ''}
+    ${keys.filter(k => FILTER_NAMES[k]).map(k => `<label>${FILTER_NAMES[k]}<select data-f="${k}"><option value="">All</option>${(options[k] || []).map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></label>`).join('')}
+    <button type="button" class="btn ghost" data-clear>Clear</button></div>`;
+  const fields = [...el.querySelectorAll('[data-f]')], preset = $('[data-preset]', el);
+  const emit = () => onChange(Object.fromEntries(fields.filter(f => f.value).map(f => [f.dataset.f, f.value])));
+  const showCustom = on => el.querySelectorAll('[data-custom]').forEach(l => { l.hidden = !on; });
+  fields.forEach(f => { f.onchange = emit; });
+  if (preset) preset.onchange = () => {
+    showCustom(preset.value === 'custom');
+    if (preset.value === 'custom') { $('[data-f=from]', el).focus(); return; }
+    const start = new Date(); start.setDate(start.getDate() - Number(preset.value));
+    $('[data-f=from]', el).value = preset.value ? isoDay(start) : '';
+    $('[data-f=to]', el).value = '';
+    emit();
+  };
+  $('[data-clear]', el).onclick = () => { fields.forEach(f => { f.value = ''; }); if (preset) { preset.value = ''; showCustom(false); } emit(); };
+}
+
+/** Filter bar + results that reload together. A slow answer never overwrites a newer one. */
+async function mountAnalytics(el, url, keys, draw) {
+  const bar = $('[data-filters]', el), out = $('[data-results]', el);
+  let latest = 0;
+  const load = async filters => {
+    const mine = ++latest;
+    out.classList.add('stale');
+    if (!out.innerHTML) out.innerHTML = loading('Loading figures from PostgreSQL…');
+    try {
+      const d = await api(`${url}?${new URLSearchParams(filters)}`);
+      if (mine === latest && out.isConnected) out.innerHTML = draw(d);
+    } catch (e) { if (mine === latest && out.isConnected) out.innerHTML = problem(e); }
+    if (mine === latest) out.classList.remove('stale');
+  };
+  try { mountFilters(bar, keys, await getFilterOptions(), load); bar.hidden = false; } catch (e) { if (out.isConnected) out.innerHTML = problem(e); return; }
+  load({});
+}
+
+// ── Dashboard (admin) ──────────────────────────────────────────────────────
+function renderDashboard(el) {
+  el.innerHTML = hero('Job Portal', 'Explore. Analyze. Query.') + `
+    <section class="panel filter-panel" data-filters hidden aria-label="Filters"></section><div data-results aria-live="polite"></div>
+    <div class="grid2 lower"><section class="panel" id="nlPanel"></section></div><div id="entSection"></div>`;
+  mountMiniNl($('#nlPanel'));
+  if (config.dbConnected) mountEntities($('#entSection'), { limit: 6 });
+  mountAnalytics(el, '/api/analytics/admin', ['from', ...Object.keys(FILTER_NAMES)], drawDashboard);
+}
+
+function drawDashboard({ data, ms }) {
+  const k = data.kpis[0], f = data.funnel[0];
+  const steps = [['Job views', f.views], ['Applications', f.applications], ['Interviewed', f.interviewed], ['Offered', f.offered], ['Hired', f.hired]].map(([l, v]) => [l, Number(v)]);
+  const top = Math.max(1, ...steps.map(s => s[1]));
+  const funnel = `<ol class="funnel">${steps.map(([l, v], i) => {
+    const before = i ? steps[i - 1][1] : 0;
+    return `<li><span>${l}</span><span class="bt"><i style="width:${(100 * v / top).toFixed(1)}%"></i></span><b>${fmtNum(v)}</b><small>${i ? (before ? `${(100 * v / before).toFixed(1)}% of ${steps[i - 1][0].toLowerCase()}` : 'no earlier step') : ''}</small></li>`;
+  }).join('')}</ol>`;
+  const buckets = ['0-14 days', '15-30 days', '31-60 days', '61+ days'], most = Math.max(1, ...data.aging.flatMap(r => buckets.map(b => Number(r[b]))));
+  const aging = data.aging.length ? `<div class="tbl-wrap"><table class="t heat"><thead><tr><th scope="col">Status</th>${buckets.map(b => `<th scope="col" class="n">${b}</th>`).join('')}<th scope="col" class="n">Total</th></tr></thead>
+    <tbody>${data.aging.map(r => `<tr><td>${esc(r.status)}</td>${buckets.map(b => `<td class="n" style="--heat:${Math.round(38 * r[b] / most)}%">${fmtNum(r[b])}</td>`).join('')}<td class="n"><b>${fmtNum(r.waiting)}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No applications are waiting.</div>';
+  const overdue = k.interviews_scheduled - k.interviews_upcoming;
+  return `<div class="kpis kpis4">
+      ${kpi('users', k.registered_users, 'Registered users', 'Whole platform')}
+      ${kpi('building', k.companies, 'Companies', 'Whole platform')}
+      ${kpi('briefcase', k.published_jobs, 'Published jobs', `${fmtNum(k.open_jobs)} still open for applications`)}
+      ${kpi('file', k.applications, 'Applications', 'In the selected period')}
+      ${kpi('calendar', k.interviews_upcoming, 'Upcoming interviews', overdue ? `${fmtNum(overdue)} more marked scheduled, date passed` : 'Scheduled for later')}
+      ${kpi('file', k.offers_issued, 'Offers issued', `${fmtNum(k.offers_pending)} waiting for an answer`)}
+      ${kpi('check', k.hires, 'Hires', 'Signed contracts')}
+      ${kpi('chart', k.avg_days_to_hire, 'Average days to hire', k.median_days_to_hire === null ? 'No signed contracts' : `Median ${fmtNum(k.median_days_to_hire)} days`)}
+    </div>
+    <div class="grid2">
+      ${panel('chart', 'Hiring funnel', 'Views are counted in the period. Every later step counts the applications received in the period that got at least that far, once each.', funnel)}
+      ${panel('grid', 'Applications by current status', 'Where the applications of the period are now.', bars(data.pipeline, 'status', 'applications') + asTable(data.pipeline))}
+      ${panel('calendar', 'Per month', 'Each chart has its own scale. Hires are shown in the month the contract was signed.',
+        `<div class="cols3">${columns(data.monthly, 'month', 'job_postings', 'Job postings')}${columns(data.monthly, 'month', 'applications', 'Applications')}${columns(data.monthly, 'month', 'hires', 'Hires')}</div>${asTable(data.monthly)}`, 'wide')}
+      ${panel('calendar', 'Waiting for a decision', 'Applications that are not hired, rejected or withdrawn, by days since they arrived.', aging)}
+      ${panel('check', 'Time to hire', 'Calendar days from application to signed contract, by month of signature. Hires without a signature date are left out.', dataTable(data.timeToHire, 'No signed contracts in this selection.'))}
+      ${panel('pie', 'Applications by source', 'Hire rate is signed contracts divided by applications from that source.', `<div class="side"><div>${donut(data.sources)}</div>${dataTable(data.sources)}</div>`, 'wide')}
+      ${panel('star', 'Skills: demand and supply', 'Published jobs asking for the skill, next to all candidates who list it.', `<div class="side">${bars(data.skills, 'skill', 'jobs_asking', { suffix: ' jobs' })}${dataTable(data.skills)}</div>`, 'wide')}
+      ${panel('building', 'Companies', 'The 15 companies with the most applications in the period.', dataTable(data.companies), 'wide')}
+      ${panel('users', 'Recruiter workload', 'The 15 recruiters with the most open applications. Shown by number; names and contacts are not loaded.', dataTable(data.recruiters), 'wide')}
+    </div><p class="panel foot-note">Source: PostgreSQL, read in ${fmt(ms)} ms as one consistent snapshot.</p>`;
+}
+
+// ── Market Insights (users) ────────────────────────────────────────────────
+function renderInsights(el) {
+  el.innerHTML = hero('Market Insights', 'What the job market is asking for') + `
+    <section class="panel filter-panel" data-filters hidden aria-label="Filters"></section><div data-results aria-live="polite"></div>`;
+  mountAnalytics(el, '/api/analytics/public', ['industry', 'city', 'type', 'level', 'category'], ({ data, ms, minGroupSize: n }) => {
+    const t = data.totals[0], months = data.trend.slice().reverse();
+    const share = (icon, title, rows) => panel(icon, title, '', bars(rows, 'name', 'jobs') + asTable(rows));
+    return `<div class="kpis kpis4">${kpi('briefcase', t.published_jobs, 'Published jobs')}${kpi('check', t.open_jobs, 'Open for applications', 'Deadline not passed')}
+        ${kpi('users', t.vacancies, 'Vacancies', 'Positions in those jobs')}${kpi('building', t.hiring_companies, 'Companies hiring', `In ${fmtNum(t.cities)} cities`)}</div>
+      <div class="grid2">
+        ${share('chart', 'Jobs by industry', data.industries)}
+        ${panel('star', 'Most requested skills', `Published jobs that list the skill. Skills in fewer than ${n} jobs are left out.`, bars(data.skills, 'skill', 'jobs', { empty: `No skill is requested by ${n} or more of these jobs.` }) + asTable(data.skills))}
+        ${share('grid', 'Jobs by category', data.categories)}
+        ${share('pin', 'Jobs by city', data.cities)}
+        ${share('file', 'Jobs by employment type', data.types)}
+        ${panel('calendar', 'New jobs per month', 'Published jobs by posting date.', `<div class="cols1">${columns(months, 'month', 'job_postings', 'Job postings')}</div>` + asTable(months))}
+        ${panel('chart', 'Advertised salaries', `Average monthly range in the job's own currency. Amounts in different currencies are never combined, and groups with fewer than ${n} jobs are left out.`, dataTable(data.salaries, `No currency and level has ${n} or more jobs here.`), 'wide')}
+      </div><p class="panel foot-note">Source: PostgreSQL, read in ${fmt(ms)} ms. Only published job postings are used. Groups with fewer than ${n} jobs are added up as “Other” or left out.</p>`;
+  });
+}
+
+// ── Smart SQL Reports ──────────────────────────────────────────────────────
+const MAX_METRICS = 4;
+async function renderReports(el) {
+  el.innerHTML = hero('Smart SQL Reports', 'Pick what to measure. The server writes the SQL.', false) + `<div class="pg"><section class="panel"><div id="builder">${loading('Loading reports…')}</div></section>
+    <section class="panel" id="report"><div class="empty">Choose a report on the left and run it.</div></section></div>`;
+  let catalog, options;
+  try { [catalog, options] = await Promise.all([api('/api/reports/catalog'), getFilterOptions()]); } catch (e) { if (el.isConnected && $('#builder')) $('#builder').innerHTML = problem(e); return; }
+  const box = $('#builder'), out = $('#report'); if (!box) return;
+  const domains = [...new Set(catalog.map(r => r.domain))];
+  let chosen, filters;
+
+  const pick = id => {
+    chosen = catalog.find(r => r.id === id); filters = {};
+    box.innerHTML = `<form class="steps">
+      <fieldset><legend><i>1</i> Report</legend><select id="rep" aria-label="Report">${domains.map(d => `<optgroup label="${esc(d)}">${catalog.filter(r => r.domain === d).map(r => `<option value="${r.id}" ${r.id === id ? 'selected' : ''}>${esc(r.title)}</option>`).join('')}</optgroup>`).join('')}</select><p class="help">${esc(chosen.description)}</p></fieldset>
+      <fieldset><legend><i>2</i> Measure <small>up to ${MAX_METRICS}</small></legend>${chosen.metrics.map((m, i) => `<label class="opt" title="${esc(m.help)}"><input type="checkbox" name="m" value="${m.id}" ${i < 2 ? 'checked' : ''}><span>${esc(m.label)}<small>${esc(m.help)}</small></span></label>`).join('')}</fieldset>
+      <fieldset><legend><i>3</i> Group by</legend><select id="dim" aria-label="Group by">${chosen.dimensions.map(d => `<option value="${d.id}">${esc(d.label)}</option>`).join('')}</select></fieldset>
+      ${chosen.filters.length ? '<fieldset><legend><i>4</i> Filter</legend><div id="repFilters"></div></fieldset>' : ''}
+      <button class="btn wide" type="submit">${ico('play', 14)} Run report</button></form>`;
+    if (chosen.filters.length) mountFilters($('#repFilters'), chosen.filters.map(f => f.id), options, f => { filters = f; }, chosen.dateLabel);
+    $('#rep').onchange = e => { pick(e.target.value); $('#rep').focus(); };
+    const boxes = [...box.querySelectorAll('[name=m]')], limit = () => {
+      const on = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => { b.disabled = !b.checked && on >= MAX_METRICS; });
+      $('[type=submit]', box).disabled = !on;
+    };
+    boxes.forEach(b => { b.onchange = limit; }); limit();
+    $('form', box).onsubmit = e => { e.preventDefault(); run({ report: chosen.id, metrics: boxes.filter(b => b.checked).map(b => b.value), dimension: $('#dim').value, filters }); };
+  };
+
+  const run = async request => {
+    const btn = $('[type=submit]', box); btn.disabled = true; out.innerHTML = loading('Running…');
+    try {
+      const r = await postJson('/api/reports/run', request); if (!out.isConnected) return;
+      const [dim, first] = r.columns;
+      out.innerHTML = `<header><h3>${ico('chart')} ${esc(r.title)}</h3><span class="row-end"><span class="pill">PostgreSQL · ${r.rowCount} rows · ${r.ms} ms</span><button class="btn ghost small" id="csv" ${r.rowCount ? '' : 'disabled'}>Download CSV</button></span></header><div class="body">
+        <p class="help">${Object.keys(r.filters).length ? `Filters: ${Object.entries(r.filters).map(([k, v]) => `${esc(FILTER_NAMES[k] || pretty(k))} = ${esc(options[k]?.find(o => o.id === v)?.name ?? v)}`).join(', ')}.` : 'No filters.'} ${esc(r.note || '')} ${r.rowCount === r.maxRows ? `Only the first ${r.maxRows} rows are shown.` : ''}</p>
+        ${r.rowCount && r.chart ? `<h4>${esc(first)}</h4>${r.time && r.rows.length > 1 ? `<div class="cols1">${columns(r.rows, dim, first, first)}</div>` : bars(r.rows.slice(0, 15), dim, first, { empty: 'All values are zero.' })}${r.rows.length > 15 && !r.time ? '<p class="help">The chart shows the first 15 groups; the table has all of them.</p>' : ''}<h4>Result</h4>` : ''}
+        ${dataTable(r.rows)}
+        <h4>SQL that ran</h4>${sqlBox('repSql', r.sql)}
+        <p class="help">${r.params.length ? `Values sent separately: ${r.params.map((p, i) => `<code>$${i + 1} = ${esc(p)}</code>`).join(' ')}. ` : ''}Values never become part of the SQL text, so they cannot change what it does.</p></div>`;
+      wireCopy($('#repSql'));
+      $('#csv').onclick = () => download(request);
+    } catch (e) { if (out.isConnected) out.innerHTML = problem(e); }
+    btn.disabled = false;
+  };
+  const download = async request => {
+    try {
+      const res = await fetch('/api/reports/export', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || 'Download failed.');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await res.blob()); a.download = `${request.report}.csv`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch (e) { toast(e.message); }
+  };
+  pick(catalog[0].id);
+}
+
+// ── Performance Lab ────────────────────────────────────────────────────────
+const msText = v => `${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ms`;
+async function renderPerformance(el) {
+  el.innerHTML = hero('Performance Lab', 'Real execution plans from PostgreSQL', false) + `<section class="panel"><div class="tabs" role="group" aria-label="Section"></div><div class="body" id="lab">${loading('Loading…')}</div></section>`;
+  let lab; try { lab = await api('/api/performance/queries'); } catch (e) { if ($('#lab')) $('#lab').innerHTML = problem(e); return; }
+  if (!$('#lab')) return;
+  tabs(el, [['plan', 'Execution plan', planTab], ['history', 'Measured runs', historyTab], ['indexes', 'Indexes', indexTab]]);
+
+  function planTab(box) {
+    if (!config.dbConnected) { box.innerHTML = '<div class="empty">PostgreSQL is not connected. The lab only shows real measurements, so there is nothing to display.</div>'; return; }
+    const groups = [...new Set(lab.queries.map(q => q.group))];
+    box.innerHTML = `<p class="help">EXPLAIN (ANALYZE, BUFFERS) runs the query for real, in a read-only transaction with a 10-second limit. Only the approved queries below can be chosen.</p>
+      <div class="filters"><label class="grow">Query<select id="lq">${groups.map(g => `<optgroup label="${esc(g)}">${lab.queries.filter(q => q.group === g).map(q => `<option value="${q.id}">${esc(q.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <label>Row limit<select id="ll"><option>25</option><option selected>100</option><option>1000</option></select></label>
+      <label>Runs<select id="lr"><option>1</option><option selected>3</option><option>5</option></select></label>
+      <button class="btn" id="lgo">${ico('play', 14)} Run EXPLAIN ANALYZE</button><button class="btn ghost" id="lcmp">Compare both versions</button></div>
+      <p class="help" id="ld"></p><div id="lout" aria-live="polite"></div>`;
+    const sel = $('#lq'), current = () => lab.queries.find(q => q.id === sel.value);
+    const sync = () => { const q = current(); $('#ld').textContent = q.description; $('#lcmp').hidden = !q.compareWith; $('#ll').disabled = q.fixedLimit; $('#lout').innerHTML = sqlBox('labSql', q.sql); wireCopy($('#labSql')); };
+    sel.onchange = sync; sync();
+    const measure = id => postJson('/api/performance/explain', { id, limit: +$('#ll').value, runs: +$('#lr').value });
+    const work = async fn => {
+      const out = $('#lout'); $('#lgo').disabled = $('#lcmp').disabled = true; out.innerHTML = loading('PostgreSQL is running the query…');
+      try { const html = await fn(); if (out.isConnected) { out.innerHTML = html; out.querySelectorAll('.sqlbox').forEach(wireCopy); } } catch (e) { if (out.isConnected) out.innerHTML = problem(e); }
+      if (out.isConnected) $('#lgo').disabled = $('#lcmp').disabled = false;
+    };
+    $('#lgo').onclick = () => work(async () => { const r = await measure(sel.value); lab.history = r.history; return planHtml(r); });
+    $('#lcmp').onclick = () => work(async () => {
+      const a = await measure(sel.value), b = await measure(current().compareWith); lab.history = b.history;
+      const [slow, fast] = a.medianMs >= b.medianMs ? [a, b] : [b, a];
+      return `<p class="answer"><b>${esc(fast.title)}</b> took ${msText(fast.medianMs)}, <b>${esc(slow.title)}</b> ${msText(slow.medianMs)} (${(slow.medianMs / Math.max(fast.medianMs, .001)).toFixed(1)} times as long). Median of ${a.runs} run${a.runs > 1 ? 's' : ''} each, just now, on the same data.</p>
+        ${dataTable([a, b].map(r => ({ Version: r.title, 'Median ms': r.medianMs, 'Fastest ms': r.fastestMs, 'Slowest ms': r.slowestMs, 'Rows in largest step': r.largestStepRows, 'Pages read': r.sharedHit + r.sharedRead })))}
+        ${[a, b].map(r => `<h4 class="plan-title">${esc(r.title)}</h4>${planHtml(r, true)}`).join('')}`;
+    });
+  }
+  function planHtml(r, brief) {
+    const p = r.plan, slowest = Math.max(.001, ...p.nodes.map(n => n.selfMs));
+    return `${brief ? '' : `<div class="facts"><div><b>${msText(r.medianMs)}</b>Execution, median of ${r.runs}</div><div><b>${msText(p.planningMs)}</b>Planning</div><div><b>${fmtNum(p.returnedRows)}</b>Rows returned</div><div><b>${fmtNum(p.largestStepRows)}</b>Rows in largest step</div><div><b>${fmtNum(p.sharedHit)} / ${fmtNum(p.sharedRead)}</b>Pages from memory / disk</div></div>`}
+      ${p.notes.length ? `<ul class="notes">${p.notes.map(n => `<li>${badge(n.level === 'warn' ? 'warn' : 'info', n.level === 'warn' ? 'Look here' : 'Fine')} ${esc(n.text)}</li>`).join('')}</ul>` : ''}
+      <p class="help">Read from the most indented step outwards. “Expected” is the planner's estimate; “actual”, time and pages were measured. Time is spent in that step alone.${p.indexesUsed.length ? ` Indexes used: ${esc(p.indexesUsed.join(', '))}.` : ' No index was used.'}</p>
+      <div class="tbl-wrap plan" tabindex="0"><table class="t"><thead><tr><th scope="col">Step</th><th scope="col" class="n">Expected rows</th><th scope="col" class="n">Actual rows</th><th scope="col" class="n">Repeats</th><th scope="col">Time</th><th scope="col" class="n">Pages: memory / disk</th></tr></thead><tbody>
+      ${p.nodes.map(n => `<tr><td style="padding-left:${12 + Math.min(n.depth, 14) * 14}px"><b>${esc(n.type)}</b>${n.joinType && !/^Inner$/.test(n.joinType) ? ` <span class="muted">${esc(n.joinType)}</span>` : ''}${n.relation ? ` on ${esc(n.relation)}` : ''}${n.index ? ` <span class="muted">using ${esc(n.index)}</span>` : ''}
+        ${n.condition || n.filter ? `<small title="${esc(n.condition || n.filter)}">${esc(clip(n.condition || n.filter, 90))}</small>` : ''}</td><td class="n">${fmtNum(n.estimatedRows)}</td><td class="n">${n.loops ? fmtNum(n.actualRows) : 'not run'}</td><td class="n">${fmtNum(n.loops)}</td>
+        <td class="time"><i style="width:${(70 * n.selfMs / slowest).toFixed(1)}px"></i> ${msText(n.selfMs)}</td><td class="n">${fmtNum(n.sharedHit)} / ${fmtNum(n.sharedRead)}</td></tr>`).join('')}</tbody></table></div>
+      ${brief ? '' : `<h4>SQL</h4>${sqlBox('labSql', r.sql)}`}`;
+  }
+  function historyTab(box) {
+    box.innerHTML = `<p class="help">Measurements taken here since the server started. They are not saved. Compare only runs with the same row limit.</p>` + dataTable(lab.history.map(h => ({ Time: when(h.at), Query: h.title, 'Row limit': h.limit ?? 'default', Runs: h.runs, 'Median ms': h.medianMs, 'Fastest ms': h.fastestMs, 'Slowest ms': h.slowestMs, 'Rows in largest step': h.largestStepRows, 'Pages from disk': h.sharedRead })), 'Nothing measured yet. Run a query on the first tab.');
+  }
+  async function indexTab(box) {
+    box.innerHTML = loading('Reading the index catalog…');
+    let d; try { d = await api('/api/performance/indexes'); } catch (e) { box.innerHTML = problem(e); return; }
+    box.innerHTML = `<p class="help">Suggestions to review, not advice to follow blindly. An index speeds up some reads, slows down every write, and does nothing for small tables. This page cannot create or drop one.</p>
+      <h4>Foreign keys without an index, largest tables first</h4>${dataTable(d.unindexed.map(u => ({ Table: u.table, Column: u.column, Rows: u.rows, 'Statement to test': u.suggestion })))}
+      <h4>Indexes another index already covers</h4>${dataTable(d.redundant.map(u => ({ Index: u.index, Table: u.table, 'Covered by': u.covered_by })), 'None.')}
+      <h4>All ${d.indexes.length} indexes</h4><p class="help">“Uses” counts index scans since PostgreSQL last reset its statistics.</p>${dataTable(d.indexes.map(i => ({ Table: i.table, Index: i.index, Uses: i.scans, Size: i.size, Unique: i.unique ? 'yes' : 'no', Definition: i.definition })))}`;
+  }
+}
+
+/** Tab strip; each tab renders into the panel body when opened. */
+function tabs(el, list, first = list[0][0]) {
+  const strip = $('.tabs', el), box = strip.nextElementSibling;
+  const open = id => {
+    strip.innerHTML = list.map(([k, l]) => `<button aria-pressed="${k === id}" class="${k === id ? 'on' : ''}" data-t="${k}">${l}</button>`).join('');
+    strip.querySelectorAll('button').forEach(b => { b.onclick = () => { open(b.dataset.t); $('.on', strip).focus({ preventScroll: true }); }; });
+    const pane = document.createElement('div'); box.replaceChildren(pane);   // a late answer for a closed tab lands in a detached node
+    list.find(t => t[0] === id)[2](pane);
+  };
+  open(first);
+}
+
+// ── Data Quality ───────────────────────────────────────────────────────────
+const KINDS = [['business', 'Business rules', 'Rules from the requirements that the schema does not enforce by itself.'],
+  ['schema', 'Schema', 'What the connected database should contain according to schema.sql. PostgreSQL enforces these constraints itself.'],
+  ['completeness', 'Completeness', 'Optional information. Missing values are allowed and never count as errors.']];
+async function renderQuality(el) {
+  el.innerHTML = hero('Data Quality', 'Read-only checks on the connected database', false) + `<div id="dq">${loading('Loading checks…')}</div>`;
+  const box = $('#dq'), note = { passed: ['ok', 'Passed'], warning: ['warn', 'Warning'], error: ['bad', 'Error'], failed: ['bad', 'Could not run'] };
+  const draw = d => {
+    const s = d.summary, ran = d.checks.length - s.notRun;
+    box.innerHTML = `<div class="kpis kpis4">${kpi('check', ran ? s.passed : null, 'Checks passed', `of ${d.checks.length}`)}${kpi('info', ran ? s.warnings : null, 'Warnings', 'Unusual or out of date')}
+        ${kpi('shield', ran ? s.errors : null, 'Errors', 'Data contradicts a rule')}${kpi('grid', s.notRun + s.failed, 'Without a result', s.failed ? `${s.failed} could not run` : s.notRun ? 'Not run yet' : 'Every check has run')}</div>
+      <section class="panel"><header><h3>${ico('check')} Checks</h3><span class="row-end"><span class="pill">${d.lastFullScan ? `Last full scan ${when(d.lastFullScan)}` : 'No full scan yet'}</span><button class="btn" data-run="">${ico('play', 14)} Run all checks</button></span></header>
+      <div class="body"><p class="help">Nothing here changes data. Each check lists what to fix by hand, and shows record numbers only. Results are kept until the server restarts.</p>
+      ${KINDS.map(([kind, title, help]) => `<h4>${title}</h4><p class="help">${help}</p><ul class="checks">${d.checks.filter(c => c.kind === kind).map(c => {
+        const r = d.results[c.id], [tone, text] = r ? note[r.status] : ['none', 'Not run'];
+        const label = r?.status === 'passed' && kind !== 'schema' ? 'None found' : text;   // titles name the problem, so "passed" would read the wrong way round
+        const open = r && r.status !== 'passed';
+        return `<li><details ${open ? 'open' : ''}><summary>${badge(tone, label)}<span>${esc(c.title)}</span><b>${r?.affected ? (kind === 'schema' ? `differs by ${fmt(r.affected)}` : `${fmt(r.affected)} affected`) : ''}</b></summary>
+          <dl><dt>Rule</dt><dd>${esc(c.basis)}</dd><dt>Tables</dt><dd>${esc(c.tables.join(', '))}</dd><dt>If it fails</dt><dd>${c.severity === 'error' ? 'Error: the data contradicts a rule.' : c.kind === 'completeness' ? 'Warning: allowed, but useful to have.' : 'Warning: allowed by the database, but someone should look.'}</dd>
+          ${r?.examples?.length ? `<dt>Examples</dt><dd>${esc(c.idLabel || c.tables[0])} ${r.examples.map(i => `#${i}`).join(', ')}</dd>` : ''}<dt>To fix</dt><dd>${esc(c.fix)}</dd></dl>
+          <button class="btn ghost small" data-run="${c.id}">Run this check</button>${r ? ` <span class="muted">${when(r.at)} · ${r.ms} ms</span>` : ''}</details></li>`; }).join('')}</ul>`).join('')}</div></section>`;
+    box.querySelectorAll('[data-run]').forEach(b => { b.onclick = async () => {
+      box.querySelectorAll('[data-run]').forEach(x => { x.disabled = true; }); b.textContent = 'Running…';
+      try { const next = await postJson('/api/quality/run', b.dataset.run ? { id: b.dataset.run } : {}); if (box.isConnected) draw(next); }
+      catch (e) { if (box.isConnected) box.innerHTML = problem(e); }
+    }; });
+  };
+  if (!config.dbConnected) { box.innerHTML = '<div class="empty">PostgreSQL is not connected, so no check can run. No score is shown.</div>'; return; }
+  try { const d = await api('/api/quality/summary'); if (box.isConnected) draw(d); } catch (e) { if (box.isConnected) box.innerHTML = problem(e); }
+}
+
+// ── Security & Audit ───────────────────────────────────────────────────────
+async function renderSecurity(el) {
+  el.innerHTML = hero('Security & Audit', 'Who may see what, and what happened', false) + `<section class="panel"><div class="tabs" role="group" aria-label="Section"></div><div class="body">${loading('Loading…')}</div></section>`;
+  let d; try { d = await api('/api/security/overview'); } catch (e) { const b = $('.panel .body', el); if (b) b.innerHTML = problem(e); return; }
+  if (!el.contains($('.tabs', el))) return;
+  const mark = on => on ? '<span class="yes">✓<span class="sr"> allowed</span></span>' : '<span class="no">–<span class="sr"> not allowed</span></span>';
+  const matrix = (first, rows) => `<div class="tbl-wrap"><table class="t"><thead><tr><th scope="col">${first}</th>${d.roles.map(r => `<th scope="col">${esc(ROLE_LABEL[r] || r)}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, access]) => `<tr><td>${name}</td>${d.roles.map(r => `<td>${mark(access === 'public' || access.includes(r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const list = items => items === null ? '<span class="muted">Not available without a database connection</span>' : `<div class="chips">${items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>`;
+  const auditNote = `<p class="answer">${badge(d.audit.tone, d.audit.state === 'active' ? 'Active' : 'Off')} ${esc(d.audit.message)}${d.audit.failed ? ` ${d.audit.failed} write${d.audit.failed > 1 ? 's' : ''} failed since the server started; see the server log.` : ''}</p>`;
+
+  const pagedTab = (url, note, columnsOf) => async box => {
+    const load = async page => {
+      box.innerHTML = loading('Loading…');
+      try {
+        const r = await api(`${url}?page=${page}`);
+        box.innerHTML = `${note(r)}${dataTable(r.rows.map(columnsOf), 'No entries.')}<div class="bar-row"><button class="btn ghost small" data-p="${page - 1}" ${page > 1 ? '' : 'disabled'}>Newer</button><span class="muted">Page ${page}</span><button class="btn ghost small" data-p="${page + 1}" ${r.hasMore ? '' : 'disabled'}>Older</button></div>`;
+        box.querySelectorAll('[data-p]').forEach(b => { b.onclick = () => load(+b.dataset.p); });
+      } catch (e) { box.innerHTML = problem(e); }
+    };
+    load(1);
+  };
+
+  tabs(el, [
+    ['access', 'Access matrix', box => { box.innerHTML = `<p class="help">Read from the rules the server enforces on every request. “User” sessions are anonymous: anyone can enter with any name.</p>
+      <h4>Pages</h4>${matrix('Page', d.pages.map(p => [esc((NAV.find(n => n[0] === p.page) || [, p.page])[1]), p.access]))}
+      <h4>API</h4>${matrix('Endpoint', d.api.map(a => [`<code>${a.method} ${esc(a.path)}</code>${a.access === 'public' ? ' <span class="muted">open, needed to sign in and out</span>' : ''}`, a.access]))}`; }],
+    ['policy', 'Assistant data', box => { box.innerHTML = `<p class="help">What the NL2SQL assistant can reach. The list is an allowlist: a new table or column stays hidden until someone adds it. Column names are listed, never values.</p>
+      ${d.chatbot.policy.map(p => `<h4>${esc(ROLE_LABEL[p.role])}: ${p.allowedTables.length} tables readable${p.blockedTables ? `, ${p.blockedTables.length} blocked` : ''}</h4>
+      <details><summary>Readable tables</summary>${list(p.allowedTables)}</details><details><summary>Blocked tables</summary>${list(p.blockedTables)}</details><details><summary>Columns this role can see nowhere</summary>${list(p.hiddenColumns)}</details>`).join('')}`; }],
+    ['audit', 'Audit log', pagedTab('/api/security/audit', () => `${auditNote}<p class="help">Table Audit_Log, newest first. People appear by role and number only.</p>`, r => ({ Time: r.occurred_at, Actor: r.actor, Action: r.action.replace(/_/g, ' '), Resource: r.resource, Record: r.record_id === null ? null : `#${r.record_id}` }))],
+    ['logins', 'Admin sign-ins', pagedTab('/api/security/logins', r => `<p class="help">Table Login_History, administrators only; the last part of each address is removed. All accounts together: ${fmt(r.totals.sign_ins)} sign-ins by ${fmt(r.totals.accounts)} accounts, ${fmt(r.totals.admin_sign_ins)} of them by administrators.</p>`, r => ({ Time: r.login_time, Account: r.account, Address: r.ip, Device: r.device }))],
+    ['refused', 'Refused requests', box => { box.innerHTML = `<p class="help">${esc(d.activity.note)} Questions, SQL and data are never recorded.</p><div class="facts">${d.activity.counts.map(c => `<div><b>${fmt(c.count)}</b>${esc(c.label)}</div>`).join('')}</div>
+      ${dataTable(d.activity.recent.map(e => ({ Time: when(e.at), Role: ROLE_LABEL[e.role] || 'Not signed in', Event: e.action.replace(/_/g, ' '), Resource: e.resource, Reason: e.reason })), 'Nothing was refused since the server started.')}`; }],
+    ['logins-db', 'Database logins', box => { box.innerHTML = d.databaseRoles.available ? `<p class="help">Rights as PostgreSQL evaluates them. Created by db/duckdb/roles.sql and roles_chatbot.sql; logins that do not exist are not listed.</p>${dataTable(d.databaseRoles.rows.map(r => ({ Login: r.name + (r.is_app_login ? ' (this website)' : ''), Superuser: r.superuser ? 'yes' : 'no', 'Tables readable': r.tables_readable, 'Some columns only': r.tables_partly_readable, 'Views readable': r.views_readable, 'Tables writable': r.tables_writable, 'Reads password hashes': r.reads_password_hash ? 'yes' : 'no', 'Reads email or phone': r.reads_contacts ? 'yes' : 'no' })))}` : '<div class="empty">Not available. The database is not connected or does not let this login read the grants.</div>'; }],
+    ['settings', 'Settings', box => { box.innerHTML = `<p class="help">Whether something is set, never its value. Groups smaller than ${d.minGroupSize} are hidden from users.</p><ul class="checks">${d.settings.map(s => `<li class="setting">${badge(s.tone, s.on ? 'Yes' : 'No')}<div><b>${esc(s.label)}</b><small>${esc(s.help)}</small></div></li>`).join('')}</ul>`; }],
+  ]);
+}
 
 // ── NL2SQL ─────────────────────────────────────────────────────────────────
 // A refusal for privacy reasons is a normal answer, not a fault, so it is not shown in red.
@@ -584,13 +875,13 @@ function renderAbout(el) {
   el.innerHTML = hero('About', 'How this explorer works', false) + `<div class="prose panel">
     <p>This site is a read-only window onto the Job Portal database that was designed in DuckDB and now runs on PostgreSQL.</p>
     <h3>Pages</h3>
-    <p><b>Dashboard</b> shows live KPIs and charts from the saved queries. <b>Entities</b> groups the tables into domains and draws each ERD straight from the database catalog, so it always matches the real schema. <b>SQL Playground</b> runs the ${'ready-made'} analytical queries (aggregates, joins, CTEs, window functions, set operations). <b>NL2SQL Assistant</b> turns a question into a read-only SELECT using your LLM, runs it, and explains the result.</p>
+    <p>${isAdmin() ? `<b>Dashboard</b> shows the hiring funnel, waiting applications, time to hire, sources, skills, companies and recruiter workload, with filters. <b>Entities</b> groups the tables into domains and draws each ERD from the database catalog, so it always matches the real schema. <b>Performance Lab</b> runs approved queries through EXPLAIN ANALYZE. <b>Data Quality</b> compares the data with the documented rules. <b>Security &amp; Audit</b> shows the access rules in force, the audit log and refused requests. ` : `<b>Market Insights</b> shows published jobs, requested skills and advertised salaries as totals. `}<b>SQL Playground</b> runs ready-made analytical queries. <b>NL2SQL Assistant</b> turns a question into a read-only SELECT using an LLM, runs it and explains the result. <b>Smart SQL Reports</b> builds a report from approved measures and shows the SQL it ran.</p>
     <h3>Safety</h3>
-    <p>The assistant only accepts a single SELECT/WITH statement, blocks write keywords, wraps it in a row limit, and every query has an 8-second timeout.</p>
-    <h3>Configuration</h3>
-    <p><code>DATABASE_URL</code> or <code>POSTGRES_HOST/PORT/DB/USER/PASSWORD</code>, <code>POSTGRES_SSL</code>, <code>LLM_API_KEY</code>, <code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, optional <code>POWER_BI_EMBED_URL</code>.</p>
+    <p>Everything runs in read-only transactions with a time limit. The assistant accepts one SELECT, checked with PostgreSQL's own parser against a list of permitted tables and columns. Reports are put together on the server from fixed building blocks; what you choose is sent as values, never as SQL. Figures always come from the connected database. If it is not reachable, pages say so instead of showing sample numbers.</p>
+    ${isAdmin() ? `<h3>Configuration</h3>
+    <p><code>DATABASE_URL</code> or <code>POSTGRES_HOST/PORT/DB/USER/PASSWORD</code>, <code>POSTGRES_SSL</code>, <code>LLM_API_KEY</code>, <code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, optional <code>POWER_BI_EMBED_URL</code>, <code>CHATBOT_DATABASE_URL</code>, <code>REPORTING_DATABASE_URL</code>, <code>ADMIN_AUDIT_USER_ID</code>, <code>PUBLIC_MIN_GROUP_SIZE</code>.</p>` : ''}
     <h3>Access</h3>
-    <p>Two roles are available. <b>Admin</b> signs in with the credentials configured on the server and can use every page. <b>User</b> enters with a name only and can use the SQL Playground, the NL2SQL Assistant and this page. Permissions are checked by the server on every page load and API request.</p>
+    <p>Two roles are available. <b>Admin</b> signs in with the credentials configured on the server and can use every admin page. <b>User</b> enters with a name only. That name is not an account: user sessions are anonymous and read-only, and never show a person's name, contact details or pay. Permissions are checked by the server on every page load and API request.</p>
     <p class="muted">Signed in as ${esc(session.name)} (${esc(ROLE_LABEL[session.role])}) · database ${config.dbConnected ? 'connected' : 'not connected'} · LLM ${config.llmEnabled ? 'enabled' : 'not configured'}.</p></div>`;
 }
 

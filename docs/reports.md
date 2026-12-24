@@ -190,7 +190,7 @@ FROM Application app
 JOIN Job_Posting jp ON jp.job_id = app.job_id
 JOIN Candidate ca ON ca.candidate_id = app.candidate_id
 JOIN Application_Status ast ON ast.status_id = app.status_id
-WHERE ast.status_id NOT IN (6, 7, 8)
+WHERE ast.name NOT IN ('Hired', 'Rejected', 'Withdrawn')
 ORDER BY days_aging DESC;
 ```
 
@@ -199,7 +199,7 @@ ORDER BY days_aging DESC;
 ```
 π application_id, title, candidate, applied, days_aging, status, age_rank (
   W DENSE_RANK() OVER (ORDER BY (CURRENT_DATE - applied_at) DESC) AS age_rank (
-    σ status_id ∉ {6,7,8}
+    σ status ∉ {Hired, Rejected, Withdrawn}
       (Application ⋈ Job_Posting ⋈ Candidate ⋈ Application_Status)
   )
 )
@@ -334,3 +334,20 @@ ORDER BY el.level_id;
       (Experience_Level ⋈ Job_Posting))
 )
 ```
+
+---
+
+## Reports built in the application
+
+The queries above are fixed. **Smart SQL Reports** builds further ones from approved parts in `server/report-builder.js` and shows the exact SQL with each result. They read the views in `db/duckdb/intelligence_views.sql`:
+
+| Report | For | Source |
+|---|---|---|
+| Job demand, Advertised salaries | everyone | `v_job_facts` |
+| Requested skills | everyone | `v_job_skill_facts`, `v_job_facts` |
+| Hiring funnel, Source effectiveness, Time to hire, Pipeline aging | admin | `v_application_facts`, `v_job_facts` |
+| Recruiter workload | admin | `v_job_funnel`, `v_job_facts` |
+| Skill demand and supply | admin | `v_skill_demand_supply` |
+| Company engagement | admin | `v_company_activity` |
+
+Reports 4 and 10 average salaries across currencies, so their amounts are not comparable when a group contains more than one currency. The application's own salary report and the playground query "Advertised Salary by Currency" keep currencies apart.

@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node --env-file=.env server/index.js",
     "dev": "node --watch --env-file=.env server/index.js",
-    "test": "node --test tests/chatbot-security.test.js"
+    "views": "node --env-file=.env db/install_views.js",
+    "test": "node --test"
   },
   "dependencies": {
     "express": "^4.21.0",

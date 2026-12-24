@@ -28,7 +28,7 @@ const NODES = words(`SelectStmt ResTarget ColumnRef A_Star A_Const String Intege
   SortBy WindowDef GroupingSet GroupingFunc
   RangeVar RangeSubselect RangeFunction JoinExpr CommonTableExpr`);
 
-const FUNCTIONS = words(`count sum avg min max stddev stddev_pop stddev_samp variance var_pop var_samp corr
+export const FUNCTIONS = words(`count sum avg min max stddev stddev_pop stddev_samp variance var_pop var_samp corr
   percentile_cont percentile_disc mode string_agg array_agg bool_and bool_or every
   round ceil ceiling floor abs mod power sqrt trunc sign
   lower upper initcap btrim ltrim rtrim length char_length character_length substring substr left right

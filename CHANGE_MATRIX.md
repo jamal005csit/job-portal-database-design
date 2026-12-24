@@ -112,3 +112,33 @@ Before: one required parent, many possible children. After: one required parent,
 ## Execution evidence
 
 The test cluster listened on a private Unix socket. A single transaction inserted root roles, industries, both category types, a company and department; a recruiter without mentor or supervisor; an addressless candidate; an original branchless posting; a keyword-only alert; an initial application; online and phone interviews without branches; a standalone message; a top-level article comment; an unassigned ticket; an unreviewed job report; and a verification awaiting a verifier. The test queried the stored NULLs, exercised the reports, then demonstrated the Interview exception. The transaction was rolled back and the test company was absent afterward. This was a schema and report smoke test, not an application or production-data test.
+
+## Platform features (2026-12-23)
+
+Starting commit `fbb64f8`. This section records the dashboard, reports, Performance Lab, Data Quality and Security additions. The audit above is unchanged.
+
+### Schema preservation
+
+No base table, column, key or constraint was added, changed or removed. `schema.sql`, the seed, the DBML and Mermaid sources, the diagram images, the workbook and `Job_Portal_ERD_Entities.docx` are untouched. The only new database objects are six views (`intelligence_views.sql`), two optional indexes (`performance_indexes.sql`) and logins (`roles.sql`). Columns and constraints of all 84 tables were listed before and after the scripts ran, and the lists were identical.
+
+### Files
+
+| File | Change |
+|---|---|
+| `db/duckdb/intelligence_views.sql` | New. One row per job and per application, children counted before joining |
+| `db/duckdb/performance_indexes.sql` | New, optional. Two indexes with their measurements |
+| `db/duckdb/roles.sql` | Fixed passwords and role drops removed; the website login loses `password_hash`; new view-only login `jobportal_insights` |
+| `db/duckdb/setup_postgres.ps1` | Could not start (`$Host` is reserved in PowerShell) and pointed to files that do not exist. Fixed, with the current row counts |
+| `server/analytics.js`, `report-builder.js`, `performance-lab.js`, `data-quality.js`, `audit-store.js`, `security-center.js`, `filters.js`, `platform-routes.js` | New. One module per feature, shared filter checks, routes |
+| `server/auth.js` | New pages in `PAGE_ACCESS`; users start on Market Insights |
+| `server/queries.js` | Roles per query, admin-only by default; three public queries added; status names instead of ids in query 6 |
+| `server/db.js` | Read-only transactions, audit inserts, optional reporting login; password hashes are no longer read; a PostgreSQL restart no longer stops the server |
+| `server/index.js`, `server/chatbot-security.js`, `server/chatbot-sql-validator.js` | Mount the routes; record refused requests; export the function allowlist |
+| `public/app.js`, `public/styles.css`, `public/login.html` | The new pages and role descriptions |
+| `tests/*` | Six new test files and shared helpers. In `chatbot-security.test.js` one test is stricter: users can no longer run query 6 at all, before only the name column was removed |
+
+Data quality checks live in `server/data-quality.js` only. The optional `data_quality_checks.sql` was not created, because a second copy of the rules could drift.
+
+### Validation
+
+`node --test`: 119 of 119 passed, with PostgreSQL 17.12 and Node.js 26. The setup script was run with PowerShell 7.4 on Linux against an empty server; it was not run on Windows. The assistant was tested with a scripted LLM, not a real provider.

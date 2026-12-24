@@ -251,12 +251,12 @@ test('end to end', { skip: !DB && 'set TEST_DATABASE_URL to run' }, async t => {
     assert.deepEqual(Object.keys(JSON.parse(r.text)), ['error']);
   });
 
-  await t.test('saved query hides candidate names from users only', async () => {
-    const run = async cookie => (await fetch(`${base}/api/queries/time-in-pipeline/run`, { headers: { cookie } })).json();
+  await t.test('saved query with candidate names is for admins only', async () => {
+    const run = cookie => fetch(`${base}/api/queries/time-in-pipeline/run`, { headers: { cookie } });
     const [u, a] = [await run(user), await run(admin)];
-    assert.equal(u.rows.length, 1);
-    assert.ok(!('candidate' in u.rows[0]));
-    assert.equal(a.rows[0].candidate, 'Synthia Testcase');
+    assert.equal(u.status, 404);
+    assert.ok(!(await u.text()).includes('Synthia'));
+    assert.equal((await a.json()).rows[0].candidate, 'Synthia Testcase');
   });
 
   await t.test('admin table samples mask the password hash', async () => {

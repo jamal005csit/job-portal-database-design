@@ -1,5 +1,6 @@
 // Last line of defence for the assistant: strips contact details that people typed
 // into free text (a job description, a question), and writes the audit log.
+import { recordEvent } from './audit-store.js';
 
 export const RESTRICTED_MESSAGE =
   'The assistant cannot share personal or private information such as phone numbers, email addresses or other contact details.';
@@ -24,4 +25,6 @@ export function audit(req, session, outcome, details = {}) {
   console.log('[chatbot-audit]', JSON.stringify({
     at: new Date().toISOString(), session: session.id, role: session.role, ip: req.ip, outcome, ...details,
   }));
+  if (outcome !== 'answered')
+    recordEvent({ role: session.role, action: `chatbot_${outcome}`, resource: 'nl2sql', reason: details.reason, persist: outcome === 'denied' });
 }
