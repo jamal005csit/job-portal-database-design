@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1984" height="820" viewBox="0 0 1984 820" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A5E"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="big" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A5F"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1F3A5F">Job Portal Normalization  ·  Module J: Billing</text>
+<text x="30" y="72" font-size="14" fill="#64748B">5 relations  ·  1NF 5/5  ·  2NF 5/5  ·  3NF 5/5</text>
+<line x1="30" y1="84" x2="1954" y2="84" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="70.0" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">SUBSCRIPTION_PLAN</text>
+<rect x="224.9" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="242.9" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="264.9" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="282.9" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="304.9" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="322.9" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="124.0" width="66.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="103.0" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">plan_id</text>
+<line x1="82.0" y1="146.5" x2="124.0" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="136.0" y="124.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="163.0" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="190.0" y="124.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="215.0" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">price</text>
+<rect x="240.0" y="124.0" width="99.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="289.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">duration_days</text>
+<rect x="339.4" y="124.0" width="104.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="391.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">max_job_posts</text>
+<text x="64.0" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="103.0" y1="168.0" x2="391.7" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="103.0" y1="154.0" x2="103.0" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="163.0" y1="168.0" x2="163.0" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="215.0" y1="168.0" x2="215.0" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="289.7" y1="168.0" x2="289.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="391.7" y1="168.0" x2="391.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Subscription_Plan-->
+<text x="520.1" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">COMPANY_SUBSCRIPTION</text>
+<rect x="705.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="723.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="745.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="763.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="785.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="803.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="520.1" y="124.0" width="113.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="576.8" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">subscription_id</text>
+<line x1="532.1" y1="146.5" x2="621.4" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="633.4" y="124.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="672.1" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="710.8" y="124.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="747.8" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<rect x="784.8" y="124.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="812.8" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="840.8" y="124.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="885.1" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="929.5" y="124.0" width="62.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="960.8" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">plan_id</text>
+<text x="514.1" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="576.8" y1="168.0" x2="960.8" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="576.8" y1="154.0" x2="576.8" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="672.1" y1="168.0" x2="672.1" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="747.8" y1="168.0" x2="747.8" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="812.8" y1="168.0" x2="812.8" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="885.1" y1="168.0" x2="885.1" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="960.8" y1="168.0" x2="960.8" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Company_Subscription-->
+<text x="1068.2" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">PAYMENT</text>
+<rect x="1143.6" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1161.6" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1183.6" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1201.6" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1223.6" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1241.6" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="1068.2" y="124.0" width="90.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1113.5" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">payment_id</text>
+<line x1="1080.2" y1="146.5" x2="1146.9" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1158.9" y="124.0" width="64.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1190.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">amount</text>
+<rect x="1222.9" y="124.0" width="64.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1254.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">method</text>
+<rect x="1286.9" y="124.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1318.6" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">paid_at</text>
+<rect x="1350.2" y="124.0" width="103.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1401.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">transaction_ref</text>
+<rect x="1453.6" y="124.0" width="104.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1505.6" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">subscription_id</text>
+<text x="1062.2" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="1113.5" y1="168.0" x2="1505.6" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="1113.5" y1="154.0" x2="1113.5" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1190.9" y1="168.0" x2="1190.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1254.9" y1="168.0" x2="1254.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1318.6" y1="168.0" x2="1318.6" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1401.9" y1="168.0" x2="1401.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1505.6" y1="168.0" x2="1505.6" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Payment-->
+<text x="70.0" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">INVOICE</text>
+<rect x="137.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="155.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="177.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="195.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="217.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="235.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="242.0" width="82.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="111.3" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">invoice_id</text>
+<line x1="82.0" y1="264.5" x2="140.7" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="152.7" y="242.0" width="108.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="207.0" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">invoice_number</text>
+<rect x="261.4" y="242.0" width="75.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="299.1" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">issued_at</text>
+<rect x="336.7" y="242.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="380.1" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">tax_amount</text>
+<rect x="423.4" y="242.0" width="86.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="466.4" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">payment_id</text>
+<text x="64.0" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="111.3" y1="286.0" x2="466.4" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="111.3" y1="272.0" x2="111.3" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="207.0" y1="286.0" x2="207.0" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="299.1" y1="286.0" x2="299.1" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="380.1" y1="286.0" x2="380.1" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="466.4" y1="286.0" x2="466.4" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Invoice-->
+<text x="585.5" y="234.0" font-size="13" font-weight="700" fill="#9A4A0B">SUBSCRIPTION_PLAN_CURRENCY</text>
+<rect x="821.2" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="839.2" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="861.2" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="879.2" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="901.2" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="919.2" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="585.5" y="242.0" width="66.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="618.4" y="261.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">plan_id</text>
+<line x1="597.5" y1="264.5" x2="639.4" y2="264.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="651.4" y="242.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="694.5" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">currency_id</text>
+<text x="579.5" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="618.4" y1="286.0" x2="694.5" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="618.4" y1="272.0" x2="618.4" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="694.5" y1="286.0" x2="694.5" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Subscription_Plan_Currency-->
+<g transform="translate(1614,100)">
+<rect width="350" height="628" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="18" y="32" font-size="16" font-weight="700" fill="#1F3A5F">Legend</text>
+<text x="18" y="66" font-size="12" font-weight="700" fill="#64748B">TABLE COLOURS (SAME AS THE ERD AND MAPPING)</text>
+<g transform="translate(18,80)"><rect x="0" y="4" width="46" height="22" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#1F3A5F" stroke-width="1.3"/></g><text x="124" y="95" font-size="12.5" fill="#1E293B">Table from an entity</text>
+<text x="124" y="110" font-size="10.5" fill="#64748B">strong or weak entity</text>
+<g transform="translate(18,122)"><rect x="0" y="4" width="46" height="22" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#D9771E" stroke-width="1.3"/></g><text x="124" y="137" font-size="12.5" fill="#1E293B">Table from a relationship</text>
+<text x="124" y="152" font-size="10.5" fill="#64748B">1:N (optional N side), M:N, ternary, unary M:N</text>
+<g transform="translate(18,164)"><rect x="0" y="4" width="46" height="22" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/></g><text x="124" y="179" font-size="12.5" fill="#1E293B">Table from an attribute</text>
+<text x="124" y="194" font-size="10.5" fill="#64748B">multivalued / complex attribute</text>
+<text x="18" y="214" font-size="12" font-weight="700" fill="#64748B">COLUMNS</text>
+<g transform="translate(18,228)"><rect x="0" y="4" width="92" height="22" fill="#E4ECF6" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" font-weight="700" text-anchor="middle">ssn</text><line x1="38" y1="21" x2="54" y2="21" stroke="#1E293B" stroke-width="1.2"/></g><text x="124" y="243" font-size="12.5" fill="#1E293B">Primary key</text>
+<text x="124" y="258" font-size="10.5" fill="#64748B">underlined; its columns are prime attributes</text>
+<g transform="translate(18,270)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" text-anchor="middle" fill="#B42318">dnumber</text></g><text x="124" y="285" font-size="12.5" fill="#1E293B">Foreign key</text>
+<text x="124" y="300" font-size="10.5" fill="#64748B">in red, as in the mapping</text>
+<text x="18" y="320" font-size="12" font-weight="700" fill="#64748B">FUNCTIONAL DEPENDENCIES</text>
+<g transform="translate(18,334)"><rect x="0" y="0" width="92" height="16" fill="#fff" stroke="#1F3A5F"/><line x1="18" y1="16" x2="18" y2="30" stroke="#3B4A5E" stroke-width="3.2"/><line x1="18" y1="30" x2="74" y2="30" stroke="#3B4A5E" stroke-width="1.4"/><line x1="74" y1="30" x2="74" y2="18" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/></g><text x="124" y="349" font-size="12.5" fill="#1E293B">Full FD   X → Y</text>
+<text x="124" y="364" font-size="10.5" fill="#64748B">line from X (thick at the key), arrow up to Y</text>
+<g transform="translate(18,380)"><rect x="0" y="0" width="92" height="16" fill="#fff" stroke="#1F3A5F"/><line x1="18" y1="16" x2="18" y2="30" stroke="#B42318" stroke-width="1.4"/><line x1="18" y1="30" x2="74" y2="30" stroke="#B42318" stroke-width="1.4" stroke-dasharray="5,3"/><line x1="74" y1="30" x2="74" y2="18" stroke="#B42318" stroke-width="1.3" marker-end="url(#ar)"/></g><text x="124" y="395" font-size="12.5" fill="#1E293B">Partial dependency</text>
+<text x="124" y="410" font-size="10.5" fill="#64748B">non-key column depends on part of the key</text>
+<g transform="translate(18,426)"><rect x="2" y="6" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F"/><text x="20" y="17.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text><rect x="46" y="6" width="36" height="16" rx="8" fill="#FEE4E2" stroke="#B42318"/><text x="64" y="17.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B42318">2NF ✗</text></g><text x="124" y="441" font-size="12.5" fill="#1E293B">Normal form test</text>
+<text x="124" y="456" font-size="10.5" fill="#64748B">passed / failed</text>
+<text x="18" y="476" font-size="12" font-weight="700" fill="#64748B">NORMAL FORMS</text>
+<rect x="18" y="490" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="503" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">1NF</text>
+<text x="66" y="503" font-size="11.5" fill="#1E293B">only atomic values: no composite,</text>
+<text x="66" y="518" font-size="11.5" fill="#1E293B">multivalued or nested attributes</text>
+<rect x="18" y="534" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="547" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">2NF</text>
+<text x="66" y="547" font-size="11.5" fill="#1E293B">1NF + every non-key attribute fully</text>
+<text x="66" y="562" font-size="11.5" fill="#1E293B">depends on the whole primary key</text>
+<rect x="18" y="578" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="591" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">3NF</text>
+<text x="66" y="591" font-size="11.5" fill="#1E293B">2NF + no transitive dependency X → Y → Z</text>
+<text x="66" y="606" font-size="11.5" fill="#1E293B">between non-key attributes</text>
+</g>
+</svg>

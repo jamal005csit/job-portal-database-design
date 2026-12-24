@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1946" height="820" viewBox="0 0 1946 820" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A5E"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="big" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A5F"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1F3A5F">Job Portal Normalization  ·  Module I: Communication, Content &amp; Support</text>
+<text x="30" y="72" font-size="14" fill="#64748B">9 relations  ·  1NF 9/9  ·  2NF 9/9  ·  3NF 9/9</text>
+<line x1="30" y1="84" x2="1916" y2="84" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="70.0" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">MESSAGE</text>
+<rect x="149.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="167.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="189.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="207.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="229.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="247.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="124.0" width="92.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="116.3" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">message_id</text>
+<line x1="82.0" y1="146.5" x2="150.7" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="162.7" y="124.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="187.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="212.7" y="124.0" width="63.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="244.4" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">sent_at</text>
+<rect x="276.0" y="124.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="307.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">is_read</text>
+<rect x="339.4" y="124.0" width="76.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="377.8" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">sender_id</text>
+<rect x="416.1" y="124.0" width="82.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="457.5" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">receiver_id</text>
+<rect x="498.8" y="124.0" width="129.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="563.5" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">parent_message_id</text>
+<text x="64.0" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="116.3" y1="168.0" x2="563.5" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="116.3" y1="154.0" x2="116.3" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="187.7" y1="168.0" x2="187.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="244.4" y1="168.0" x2="244.4" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="307.7" y1="168.0" x2="307.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="377.8" y1="168.0" x2="377.8" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="457.5" y1="168.0" x2="457.5" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="563.5" y1="168.0" x2="563.5" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Message-->
+<text x="704.2" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">EMAIL_TEMPLATE</text>
+<rect x="835.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="853.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="875.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="893.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="915.0" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="933.0" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="704.2" y="124.0" width="90.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="749.5" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">template_id</text>
+<line x1="716.2" y1="146.5" x2="782.9" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="794.9" y="124.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="821.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="848.9" y="124.0" width="62.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="879.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">subject</text>
+<rect x="910.9" y="124.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="935.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="960.9" y="124.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1005.3" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<text x="698.2" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="749.5" y1="168.0" x2="1005.3" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="749.5" y1="154.0" x2="749.5" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="821.9" y1="168.0" x2="821.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="879.9" y1="168.0" x2="879.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="935.9" y1="168.0" x2="935.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1005.3" y1="168.0" x2="1005.3" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Email_Template-->
+<text x="1125.6" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">SUPPORT_TICKET</text>
+<rect x="1256.6" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1274.6" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1296.6" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1314.6" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1336.6" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1354.6" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="1125.6" y="124.0" width="72.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1162.0" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">ticket_id</text>
+<line x1="1137.6" y1="146.5" x2="1186.3" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1198.3" y="124.0" width="62.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1229.3" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">subject</text>
+<rect x="1260.3" y="124.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1288.3" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="1316.3" y="124.0" width="60.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1346.3" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">priority</text>
+<rect x="1376.3" y="124.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1416.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="1457.0" y="124.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1488.7" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<text x="1119.6" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="1162.0" y1="168.0" x2="1488.7" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="1162.0" y1="154.0" x2="1162.0" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1229.3" y1="168.0" x2="1229.3" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1288.3" y1="168.0" x2="1288.3" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1346.3" y1="168.0" x2="1346.3" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1416.7" y1="168.0" x2="1416.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1488.7" y1="168.0" x2="1488.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Support_Ticket-->
+<text x="70.0" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">CAREER_ARTICLE</text>
+<rect x="202.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="220.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="242.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="260.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="282.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="300.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="242.0" width="76.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="108.3" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">article_id</text>
+<line x1="82.0" y1="264.5" x2="134.7" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="146.7" y="242.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="169.7" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="192.7" y="242.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="217.7" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="242.7" y="242.0" width="70.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="277.7" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">category</text>
+<rect x="312.7" y="242.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="358.7" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">published_at</text>
+<rect x="404.8" y="242.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="441.8" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">author_id</text>
+<text x="64.0" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="108.3" y1="286.0" x2="441.8" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="108.3" y1="272.0" x2="108.3" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="169.7" y1="286.0" x2="169.7" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="217.7" y1="286.0" x2="217.7" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="277.7" y1="286.0" x2="277.7" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="358.7" y1="286.0" x2="358.7" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="441.8" y1="286.0" x2="441.8" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Career_Article-->
+<text x="554.8" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">ARTICLE_COMMENT</text>
+<rect x="699.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="717.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="739.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="757.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="779.5" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="797.5" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="554.8" y="242.0" width="94.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="602.1" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">comment_id</text>
+<line x1="566.8" y1="264.5" x2="637.5" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="649.5" y="242.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="674.5" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="699.5" y="242.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="739.8" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="780.2" y="242.0" width="72.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="816.2" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">article_id</text>
+<rect x="852.2" y="242.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="883.9" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="915.5" y="242.0" width="130.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="980.6" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">parent_comment_id</text>
+<text x="548.8" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="602.1" y1="286.0" x2="980.6" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="602.1" y1="272.0" x2="602.1" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="674.5" y1="286.0" x2="674.5" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="739.8" y1="286.0" x2="739.8" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="816.2" y1="286.0" x2="816.2" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="883.9" y1="286.0" x2="883.9" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="980.6" y1="286.0" x2="980.6" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Article_Comment-->
+<text x="1121.6" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">TICKET_REPLY</text>
+<rect x="1231.9" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1249.9" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1271.9" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1289.9" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1311.9" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1329.9" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="1121.6" y="242.0" width="70.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1156.6" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">reply_id</text>
+<line x1="1133.6" y1="264.5" x2="1179.6" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1191.6" y="242.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1216.6" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="1241.6" y="242.0" width="63.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1273.3" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">sent_at</text>
+<rect x="1305.0" y="242.0" width="72.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1341.3" y="261.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">ticket_id</text>
+<line x1="1317.0" y1="264.5" x2="1365.6" y2="264.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1377.6" y="242.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1409.3" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<text x="1115.6" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="1156.6" y1="286.0" x2="1409.3" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="1156.6" y1="272.0" x2="1156.6" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1341.3" y1="272.0" x2="1341.3" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1216.6" y1="286.0" x2="1216.6" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1273.3" y1="286.0" x2="1273.3" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1409.3" y1="286.0" x2="1409.3" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable weak:Ticket_Reply-->
+<text x="70.0" y="352.0" font-size="13" font-weight="700" fill="#475569">MESSAGE_ATTACHMENT</text>
+<rect x="244.6" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="262.6" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="284.6" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="302.6" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="324.6" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="342.6" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="360.0" width="92.7" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="116.3" y="379.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">message_id</text>
+<line x1="82.0" y1="382.5" x2="150.7" y2="382.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="162.7" y="360.0" width="73.3" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="199.4" y="379.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">file_path</text>
+<line x1="174.7" y1="382.5" x2="224.0" y2="382.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="236.0" y="360.0" width="72.7" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="272.4" y="379.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">file_type</text>
+<line x1="248.0" y1="382.5" x2="296.7" y2="382.5" stroke="#1E293B" stroke-width="1.2"/>
+<text x="70.0" y="405.0" font-size="10.5" fill="#64748B">all columns are key: no non-key attribute, no FD to break</text>
+<!--ntable attribute:Message_Attachment-->
+<text x="460.6" y="352.0" font-size="13" font-weight="700" fill="#9A4A0B">MESSAGE_APPLICATION</text>
+<rect x="634.0" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="652.0" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="674.0" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="692.0" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="714.0" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="732.0" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="460.6" y="360.0" width="92.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="506.9" y="379.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">message_id</text>
+<line x1="472.6" y1="382.5" x2="541.3" y2="382.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="553.3" y="360.0" width="97.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="602.0" y="379.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<text x="454.6" y="408.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="506.9" y1="404.0" x2="602.0" y2="404.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="506.9" y1="390.0" x2="506.9" y2="404.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="602.0" y1="404.0" x2="602.0" y2="392.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Message_Application-->
+<text x="850.0" y="352.0" font-size="13" font-weight="700" fill="#9A4A0B">SUPPORT_TICKET_ADMIN</text>
+<rect x="1030.8" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1048.8" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1070.8" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1088.8" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1110.8" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1128.8" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="850.0" y="360.0" width="72.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="886.3" y="379.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">ticket_id</text>
+<line x1="862.0" y1="382.5" x2="910.6" y2="382.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="922.6" y="360.0" width="127.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="986.3" y="379.5" font-size="12" text-anchor="middle" fill="#B42318">assigned_admin_id</text>
+<text x="844.0" y="408.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="886.3" y1="404.0" x2="986.3" y2="404.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="886.3" y1="390.0" x2="886.3" y2="404.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="986.3" y1="404.0" x2="986.3" y2="392.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Support_Ticket_Admin-->
+<g transform="translate(1576,100)">
+<rect width="350" height="628" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="18" y="32" font-size="16" font-weight="700" fill="#1F3A5F">Legend</text>
+<text x="18" y="66" font-size="12" font-weight="700" fill="#64748B">TABLE COLOURS (SAME AS THE ERD AND MAPPING)</text>
+<g transform="translate(18,80)"><rect x="0" y="4" width="46" height="22" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#1F3A5F" stroke-width="1.3"/></g><text x="124" y="95" font-size="12.5" fill="#1E293B">Table from an entity</text>
+<text x="124" y="110" font-size="10.5" fill="#64748B">strong or weak entity</text>
+<g transform="translate(18,122)"><rect x="0" y="4" width="46" height="22" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#D9771E" stroke-width="1.3"/></g><text x="124" y="137" font-size="12.5" fill="#1E293B">Table from a relationship</text>
+<text x="124" y="152" font-size="10.5" fill="#64748B">1:N (optional N side), M:N, ternary, unary M:N</text>
+<g transform="translate(18,164)"><rect x="0" y="4" width="46" height="22" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/></g><text x="124" y="179" font-size="12.5" fill="#1E293B">Table from an attribute</text>
+<text x="124" y="194" font-size="10.5" fill="#64748B">multivalued / complex attribute</text>
+<text x="18" y="214" font-size="12" font-weight="700" fill="#64748B">COLUMNS</text>
+<g transform="translate(18,228)"><rect x="0" y="4" width="92" height="22" fill="#E4ECF6" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" font-weight="700" text-anchor="middle">ssn</text><line x1="38" y1="21" x2="54" y2="21" stroke="#1E293B" stroke-width="1.2"/></g><text x="124" y="243" font-size="12.5" fill="#1E293B">Primary key</text>
+<text x="124" y="258" font-size="10.5" fill="#64748B">underlined; its columns are prime attributes</text>
+<g transform="translate(18,270)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" text-anchor="middle" fill="#B42318">dnumber</text></g><text x="124" y="285" font-size="12.5" fill="#1E293B">Foreign key</text>
+<text x="124" y="300" font-size="10.5" fill="#64748B">in red, as in the mapping</text>
+<text x="18" y="320" font-size="12" font-weight="700" fill="#64748B">FUNCTIONAL DEPENDENCIES</text>
+<g transform="translate(18,334)"><rect x="0" y="0" width="92" height="16" fill="#fff" stroke="#1F3A5F"/><line x1="18" y1="16" x2="18" y2="30" stroke="#3B4A5E" stroke-width="3.2"/><line x1="18" y1="30" x2="74" y2="30" stroke="#3B4A5E" stroke-width="1.4"/><line x1="74" y1="30" x2="74" y2="18" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/></g><text x="124" y="349" font-size="12.5" fill="#1E293B">Full FD   X → Y</text>
+<text x="124" y="364" font-size="10.5" fill="#64748B">line from X (thick at the key), arrow up to Y</text>
+<g transform="translate(18,380)"><rect x="0" y="0" width="92" height="16" fill="#fff" stroke="#1F3A5F"/><line x1="18" y1="16" x2="18" y2="30" stroke="#B42318" stroke-width="1.4"/><line x1="18" y1="30" x2="74" y2="30" stroke="#B42318" stroke-width="1.4" stroke-dasharray="5,3"/><line x1="74" y1="30" x2="74" y2="18" stroke="#B42318" stroke-width="1.3" marker-end="url(#ar)"/></g><text x="124" y="395" font-size="12.5" fill="#1E293B">Partial dependency</text>
+<text x="124" y="410" font-size="10.5" fill="#64748B">non-key column depends on part of the key</text>
+<g transform="translate(18,426)"><rect x="2" y="6" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F"/><text x="20" y="17.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text><rect x="46" y="6" width="36" height="16" rx="8" fill="#FEE4E2" stroke="#B42318"/><text x="64" y="17.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B42318">2NF ✗</text></g><text x="124" y="441" font-size="12.5" fill="#1E293B">Normal form test</text>
+<text x="124" y="456" font-size="10.5" fill="#64748B">passed / failed</text>
+<text x="18" y="476" font-size="12" font-weight="700" fill="#64748B">NORMAL FORMS</text>
+<rect x="18" y="490" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="503" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">1NF</text>
+<text x="66" y="503" font-size="11.5" fill="#1E293B">only atomic values: no composite,</text>
+<text x="66" y="518" font-size="11.5" fill="#1E293B">multivalued or nested attributes</text>
+<rect x="18" y="534" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="547" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">2NF</text>
+<text x="66" y="547" font-size="11.5" fill="#1E293B">1NF + every non-key attribute fully</text>
+<text x="66" y="562" font-size="11.5" fill="#1E293B">depends on the whole primary key</text>
+<rect x="18" y="578" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="591" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">3NF</text>
+<text x="66" y="591" font-size="11.5" fill="#1E293B">2NF + no transitive dependency X → Y → Z</text>
+<text x="66" y="606" font-size="11.5" fill="#1E293B">between non-key attributes</text>
+</g>
+</svg>

@@ -1,0 +1,1547 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="11798" height="4007" viewBox="0 0 11798 4007" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A5E"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1F3A5F">Job Portal Database  ·  ER-to-Relational Mapping</text>
+<text x="30" y="72" font-size="14" fill="#64748B">114 relations  ·  173 foreign keys  ·  mapped from the ERD in 7 steps  ·  grouped by module</text>
+<line x1="30" y1="84" x2="11768" y2="84" stroke="#E2E8F0" stroke-width="1.5"/>
+<g transform="translate(0,96)">
+<rect x="30.0" y="30.0" width="964.9" height="854.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="52.0" y="70.0" font-size="22" font-weight="700" fill="#1F3A5F">A. Users &amp; Access</text>
+<rect x="94.0" y="1146.0" width="900.9" height="627.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="116.0" y="1186.0" font-size="22" font-weight="700" fill="#1F3A5F">B. Reference Data &amp; Location</text>
+<rect x="3049.2" y="789.0" width="1852.3" height="1987.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="3071.2" y="829.0" font-size="22" font-weight="700" fill="#1F3A5F">C. Candidate Profile</text>
+<rect x="1214.9" y="1415.0" width="1578.4" height="1410.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1236.9" y="1455.0" font-size="22" font-weight="700" fill="#1F3A5F">D. Company &amp; Employer</text>
+<rect x="5099.4" y="1484.0" width="1640.2" height="1556.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="5121.4" y="1524.0" font-size="22" font-weight="700" fill="#1F3A5F">E. Jobs</text>
+<rect x="6859.6" y="1200.0" width="1933.2" height="1064.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="6881.6" y="1240.0" font-size="22" font-weight="700" fill="#1F3A5F">F. Applications &amp; Hiring Pipeline</text>
+<rect x="8962.8" y="3349.0" width="2405.7" height="512.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="8984.8" y="3389.0" font-size="22" font-weight="700" fill="#1F3A5F">G. Assessment</text>
+<rect x="8962.8" y="2470.0" width="1805.6" height="833.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="8984.8" y="2510.0" font-size="22" font-weight="700" fill="#1F3A5F">H. Interviews &amp; Offers</text>
+<rect x="8962.8" y="299.0" width="1145.0" height="788.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="8984.8" y="339.0" font-size="22" font-weight="700" fill="#1F3A5F">I. Communication, Content &amp; Support</text>
+<rect x="3033.3" y="2888.0" width="1891.1" height="470.0" rx="14" fill="#F6F8FB" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="3055.3" y="2928.0" font-size="22" font-weight="700" fill="#1F3A5F">J. Billing</text>
+<path d="M135.0,235.0 L135.0,245.0 L108.7,245.0 L108.7,169.0 L368.9,169.0 L368.9,179.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M62.7,470.0 L62.7,480.0 L489.5,480.0 L489.5,330.0 L913.4,330.0 L913.4,340.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M66.8,470.0 L66.8,717.0 L855.7,717.0 L855.7,738.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M71.0,470.0 L71.0,490.0 L915.7,490.0 L915.7,500.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M151.0,1274.0 L151.0,1284.0 L599.7,1284.0 L599.7,1294.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M459.5,1350.0 L459.5,1360.0 L918.4,1360.0 L918.4,1370.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M700.2,1555.0 L700.2,1565.0 L660.2,1565.0 L660.2,1489.0 L874.7,1489.0 L874.7,1499.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M75.2,470.0 L75.2,727.0 L1189.9,727.0 L1189.9,949.0 L3868.2,949.0 L3868.2,959.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3383.2,2663.0 L3383.2,2673.0 L3342.3,2673.0 L3342.3,2597.0 L3561.5,2597.0 L3561.5,2607.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3082.1,1015.0 L3082.1,1025.0 L4479.4,1025.0 L4479.4,1035.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3086.5,1015.0 L3086.5,1111.0 L4366.7,1111.0 L4366.7,1121.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1259.7,1836.0 L1259.7,1846.0 L1242.9,1846.0 L1242.9,1770.0 L1802.9,1770.0 L1802.9,1780.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1265.9,1836.0 L1265.9,1856.0 L1877.1,1856.0 L1877.1,1566.0 L2235.7,1566.0 L2235.7,1576.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M688.5,1426.0 L688.5,1479.0 L2321.4,1479.0 L2321.4,1576.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1272.2,1836.0 L1272.2,2625.0 L2164.0,2625.0 L2164.0,2645.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1994.5,2701.0 L1994.5,2711.0 L1948.4,2711.0 L1948.4,2635.0 L2279.0,2635.0 L2279.0,2645.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M79.3,470.0 L79.3,706.0 L1099.9,706.0 L1099.9,2218.0 L2104.6,2218.0 L2104.6,2248.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1278.5,1836.0 L1278.5,2208.0 L2180.7,2208.0 L2180.7,2248.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1925.1,2304.0 L1925.1,2314.0 L1907.1,2314.0 L1907.1,2238.0 L2263.7,2238.0 L2263.7,2248.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1932.6,2304.0 L1932.6,2324.0 L1897.1,2324.0 L1897.1,2228.0 L2350.1,2228.0 L2350.1,2248.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1284.7,1836.0 L1284.7,1866.0 L1887.1,1866.0 L1887.1,1685.0 L2274.7,1685.0 L2274.7,1695.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3090.9,1015.0 L3090.9,1946.0 L4944.4,1946.0 L4944.4,773.0 L1169.9,773.0 L1169.9,1663.0 L2365.0,1663.0 L2365.0,1695.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1291.0,1836.0 L1291.0,2122.0 L2328.0,2122.0 L2328.0,2132.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1297.3,1836.0 L1297.3,1951.0 L2255.7,1951.0 L2255.7,1961.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5457.8,2798.0 L5457.8,2808.0 L5424.5,2808.0 L5424.5,2732.0 L5643.7,2732.0 L5643.7,2742.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1303.5,1836.0 L1303.5,2592.0 L2898.3,2592.0 L2898.3,2811.0 L5034.4,2811.0 L5034.4,1644.0 L5829.7,1644.0 L5829.7,1664.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5141.4,1720.0 L5141.4,1730.0 L5127.4,1730.0 L5127.4,1654.0 L5944.1,1654.0 L5944.1,1664.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5144.9,1720.0 L5144.9,2286.0 L6324.8,2286.0 L6324.8,2306.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3095.4,1015.0 L3095.4,1957.0 L5074.4,1957.0 L5074.4,2828.0 L6053.6,2828.0 L6053.6,2296.0 L6398.9,2296.0 L6398.9,2306.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5148.3,1720.0 L5148.3,2466.0 L6353.5,2466.0 L6353.5,2476.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M83.5,470.0 L83.5,598.0 L1149.9,598.0 L1149.9,2851.0 L2878.3,2851.0 L2878.3,2841.0 L4964.4,2841.0 L4964.4,2839.0 L6063.6,2839.0 L6063.6,2456.0 L6422.5,2456.0 L6422.5,2476.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5151.8,1720.0 L5151.8,1740.0 L6814.6,1740.0 L6814.6,1679.0 L7653.6,1679.0 L7653.6,1699.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3099.8,1015.0 L3099.8,1775.0 L5014.4,1775.0 L5014.4,765.0 L6784.6,765.0 L6784.6,1668.0 L7727.7,1668.0 L7727.7,1699.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7027.4,1446.0 L7027.4,1658.0 L7809.7,1658.0 L7809.7,1699.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7363.0,1755.0 L7363.0,1765.0 L7344.4,1765.0 L7344.4,1689.0 L7920.4,1689.0 L7920.4,1699.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7371.0,1755.0 L7371.0,1775.0 L8024.6,1775.0 L8024.6,1562.0 L8336.2,1562.0 L8336.2,1572.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7379.1,1755.0 L7379.1,1785.0 L8004.6,1785.0 L8004.6,1381.0 L8320.9,1381.0 L8320.9,1391.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1940.1,2304.0 L1940.1,2334.0 L2958.3,2334.0 L2958.3,725.0 L6834.6,725.0 L6834.6,1274.0 L8411.6,1274.0 L8411.6,1391.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7387.1,1755.0 L7387.1,2149.0 L8421.2,2149.0 L8421.2,2159.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3104.2,1015.0 L3104.2,1968.0 L5004.4,1968.0 L5004.4,755.0 L6794.6,755.0 L6794.6,1306.0 L7147.2,1306.0 L7147.2,1316.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3108.6,1015.0 L3108.6,1979.0 L4994.4,1979.0 L4994.4,745.0 L6814.6,745.0 L6814.6,1296.0 L7227.9,1296.0 L7227.9,1316.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5155.3,1720.0 L5155.3,2115.0 L6804.6,2115.0 L6804.6,1264.0 L7296.9,1264.0 L7296.9,1316.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1309.8,1836.0 L1309.8,2796.0 L2818.3,2796.0 L2818.3,3424.0 L9795.9,3424.0 L9795.9,3434.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9018.8,3490.0 L9018.8,3500.0 L10414.5,3500.0 L10414.5,3510.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7395.2,1755.0 L7395.2,2235.0 L8857.8,2235.0 L8857.8,3413.0 L10515.2,3413.0 L10515.2,3510.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9922.0,3566.0 L9922.0,3576.0 L11121.3,3576.0 L11121.3,3586.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7403.2,1755.0 L7403.2,1805.0 L8877.8,1805.0 L8877.8,2620.0 L9944.6,2620.0 L9944.6,2640.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9161.9,2589.0 L9161.9,2599.0 L10028.7,2599.0 L10028.7,2640.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9524.5,2696.0 L9524.5,2706.0 L9495.3,2706.0 L9495.3,2630.0 L10133.7,2630.0 L10133.7,2640.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7411.3,1755.0 L7411.3,2063.0 L8867.8,2063.0 L8867.8,2898.0 L9427.1,2898.0 L9427.1,2908.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9008.3,2964.0 L9008.3,3135.0 L10055.7,3135.0 L10055.7,3145.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M87.7,470.0 L87.7,824.0 L1109.9,824.0 L1109.9,566.0 L8937.8,566.0 L8937.8,470.0 L9309.0,470.0 L9309.0,490.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M91.8,470.0 L91.8,565.0 L1019.9,565.0 L1019.9,556.0 L8827.8,556.0 L8827.8,460.0 L9388.7,460.0 L9388.7,490.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9024.4,546.0 L9024.4,556.0 L8990.8,556.0 L8990.8,480.0 L9494.8,480.0 L9494.8,490.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1316.1,1836.0 L1316.1,2463.0 L2828.3,2463.0 L2828.3,685.0 L8917.8,685.0 L8917.8,758.0 L9403.7,758.0 L9403.7,768.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M96.0,470.0 L96.0,695.0 L8907.8,695.0 L8907.8,833.0 L9441.1,833.0 L9441.1,843.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M585.3,794.0 L585.3,835.0 L1029.9,835.0 L1029.9,546.0 L8817.8,546.0 L8817.8,374.0 L9442.7,374.0 L9442.7,384.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9109.3,440.0 L9109.3,450.0 L9840.9,450.0 L9840.9,596.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M100.2,470.0 L100.2,576.0 L9908.6,576.0 L9908.6,596.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9626.8,652.0 L9626.8,662.0 L10079.8,662.0 L10079.8,586.0 L10005.3,586.0 L10005.3,596.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1322.3,1836.0 L1322.3,2603.0 L2868.3,2603.0 L2868.3,3113.0 L3820.9,3113.0 L3820.9,3123.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3083.8,3018.0 L3083.8,3103.0 L3896.6,3103.0 L3896.6,3123.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3512.5,3179.0 L3512.5,3189.0 L4385.4,3189.0 L4385.4,3199.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3993.3,3255.0 L3993.3,3265.0 L4853.9,3265.0 L4853.9,3275.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M104.3,470.0 L104.3,620.0 L868.4,620.0 L868.4,630.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3113.1,1015.0 L3113.1,1936.0 L4392.0,1936.0 L4392.0,2021.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3421.9,2396.0 L3421.9,2406.0 L3929.4,2406.0 L3929.4,2011.0 L4486.0,2011.0 L4486.0,2021.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3461.8,2246.0 L3461.8,2256.0 L3919.4,2256.0 L3919.4,2001.0 L4585.7,2001.0 L4585.7,2021.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3117.5,1015.0 L3117.5,1786.0 L4551.1,1786.0 L4551.1,1796.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3121.9,1015.0 L3121.9,1861.0 L4498.4,1861.0 L4498.4,1871.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3126.3,1015.0 L3126.3,1614.0 L4467.4,1614.0 L4467.4,1624.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5158.8,1720.0 L5158.8,1826.0 L6482.5,1826.0 L6482.5,1836.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7419.3,1755.0 L7419.3,1795.0 L8014.6,1795.0 L8014.6,1466.0 L8324.2,1466.0 L8324.2,1476.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7052.9,1446.0 L7052.9,1456.0 L8412.5,1456.0 L8412.5,1476.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7427.3,1755.0 L7427.3,1913.0 L8267.5,1913.0 L8267.5,1923.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M6129.8,1892.0 L6129.8,1924.0 L6814.6,1924.0 L6814.6,1891.0 L8362.5,1891.0 L8362.5,1923.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M6482.5,1892.0 L6482.5,1902.0 L8433.2,1902.0 L8433.2,1923.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9046.3,3490.0 L9046.3,3661.0 L10542.5,3661.0 L10542.5,3671.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9950.2,3566.0 L9950.2,3651.0 L11109.3,3651.0 L11109.3,3757.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9905.9,3727.0 L9905.9,3747.0 L11194.3,3747.0 L11194.3,3757.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M10542.5,3727.0 L10542.5,3737.0 L11289.0,3737.0 L11289.0,3757.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9543.2,2696.0 L9543.2,2877.0 L10610.2,2877.0 L10610.2,3220.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1947.6,2304.0 L1947.6,2474.0 L2838.3,2474.0 L2838.3,3414.0 L8847.8,3414.0 L8847.8,3210.0 L10698.9,3210.0 L10698.9,3220.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9102.2,899.0 L9102.2,909.0 L9889.9,909.0 L9889.9,919.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M108.5,470.0 L108.5,587.0 L1159.9,587.0 L1159.9,675.0 L8937.8,675.0 L8937.8,747.0 L9957.9,747.0 L9957.9,919.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M4194.0,1177.0 L4194.0,1187.0 L4709.3,1187.0 L4709.3,1197.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9047.6,546.0 L9047.6,672.0 L9756.9,672.0 L9756.9,682.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M112.7,470.0 L112.7,555.0 L499.5,555.0 L499.5,415.0 L698.7,415.0 L698.7,425.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M150.8,235.0 L150.8,405.0 L762.0,405.0 L762.0,425.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3130.8,1015.0 L3130.8,1252.0 L3909.4,1252.0 L3909.4,863.0 L4252.6,863.0 L4252.6,873.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M717.6,1426.0 L717.6,1436.0 L956.9,1436.0 L956.9,1340.0 L1179.9,1340.0 L1179.9,853.0 L4342.6,853.0 L4342.6,873.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3135.2,1015.0 L3135.2,1539.0 L4248.0,1539.0 L4248.0,1549.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M179.4,1274.0 L179.4,1446.0 L1029.9,1446.0 L1029.9,1369.0 L2988.3,1369.0 L2988.3,1528.0 L4343.7,1528.0 L4343.7,1549.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3455.0,2396.0 L3455.0,2427.0 L4266.0,2427.0 L4266.0,2447.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M475.0,1350.0 L475.0,1457.0 L1109.9,1457.0 L1109.9,1379.0 L2968.3,1379.0 L2968.3,2416.0 L4344.7,2416.0 L4344.7,2447.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3445.6,2492.0 L3445.6,2577.0 L4235.2,2577.0 L4235.2,2693.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3413.7,2663.0 L3413.7,2683.0 L4310.5,2683.0 L4310.5,2693.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5162.3,1720.0 L5162.3,2201.0 L6226.7,2201.0 L6226.7,2221.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1955.1,2304.0 L1955.1,2485.0 L2908.3,2485.0 L2908.3,2831.0 L5064.4,2831.0 L5064.4,2211.0 L6298.3,2211.0 L6298.3,2221.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5165.8,1720.0 L5165.8,2552.0 L6232.8,2552.0 L6232.8,2572.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1973.0,1632.0 L1973.0,1642.0 L2918.3,1642.0 L2918.3,2851.0 L4964.4,2851.0 L4964.4,2850.0 L6073.6,2850.0 L6073.6,2562.0 L6300.8,2562.0 L6300.8,2572.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5169.3,1720.0 L5169.3,2105.0 L6211.9,2105.0 L6211.9,2136.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5480.6,2798.0 L5480.6,2818.0 L6043.6,2818.0 L6043.6,2126.0 L6284.5,2126.0 L6284.5,2136.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5172.8,1720.0 L5172.8,1893.0 L6023.6,1893.0 L6023.6,1558.0 L6197.9,1558.0 L6197.9,1568.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M749.1,1265.0 L749.1,1275.0 L1139.9,1275.0 L1139.9,763.0 L4964.4,763.0 L4964.4,1548.0 L6258.9,1548.0 L6258.9,1568.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5176.3,1720.0 L5176.3,2637.0 L6200.3,2637.0 L6200.3,2871.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M695.3,1640.0 L695.3,1650.0 L1049.9,1650.0 L1049.9,2861.0 L6262.3,2861.0 L6262.3,2871.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5179.7,1720.0 L5179.7,2020.0 L6226.7,2020.0 L6226.7,2040.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M697.3,1715.0 L697.3,1725.0 L956.9,1725.0 L956.9,1640.0 L1059.9,1640.0 L1059.9,2841.0 L2828.3,2841.0 L2828.3,2821.0 L5054.4,2821.0 L5054.4,2030.0 L6299.3,2030.0 L6299.3,2040.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M4210.6,1177.0 L4210.6,1262.0 L4693.4,1262.0 L4693.4,1282.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5503.5,2798.0 L5503.5,3011.0 L6774.6,3011.0 L6774.6,784.0 L4974.4,784.0 L4974.4,754.0 L2988.3,754.0 L2988.3,1272.0 L4769.8,1272.0 L4769.8,1282.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M4227.3,1177.0 L4227.3,1347.0 L4724.5,1347.0 L4724.5,2522.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M490.5,1350.0 L490.5,1468.0 L1159.9,1468.0 L1159.9,1389.0 L2948.3,1389.0 L2948.3,2512.0 L4786.8,2512.0 L4786.8,2522.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1328.6,1836.0 L1328.6,2517.0 L2112.5,2517.0 L2112.5,2527.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M729.8,1555.0 L729.8,1575.0 L1069.9,1575.0 L1069.9,2506.0 L2200.5,2506.0 L2200.5,2527.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1962.6,2304.0 L1962.6,2496.0 L2555.1,2496.0 L2555.1,2731.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M2030.1,2701.0 L2030.1,2721.0 L2650.5,2721.0 L2650.5,2731.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1988.9,2188.0 L1988.9,2198.0 L2539.0,2198.0 L2539.0,2355.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M600.6,794.0 L600.6,804.0 L956.9,804.0 L956.9,717.0 L1089.9,717.0 L1089.9,2441.0 L2440.6,2441.0 L2440.6,2345.0 L2632.6,2345.0 L2632.6,2355.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M2030.8,2017.0 L2030.8,2112.0 L2543.2,2112.0 L2543.2,2133.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1970.1,2304.0 L1970.1,2400.0 L2420.6,2400.0 L2420.6,2123.0 L2618.2,2123.0 L2618.2,2133.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M6170.8,2532.0 L6170.8,2542.0 L6570.2,2542.0 L6570.2,2946.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M616.0,794.0 L616.0,845.0 L1079.9,845.0 L1079.9,2871.0 L4964.4,2871.0 L4964.4,2936.0 L6653.9,2936.0 L6653.9,2946.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7435.4,1755.0 L7435.4,2053.0 L8210.5,2053.0 L8210.5,2084.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M4106.6,1091.0 L4106.6,1101.0 L4954.4,1101.0 L4954.4,3374.0 L6824.6,3374.0 L6824.6,2074.0 L8302.9,2074.0 L8302.9,2084.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7443.4,1755.0 L7443.4,1816.0 L8174.8,1816.0 L8174.8,1826.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7619.3,1638.0 L7619.3,1648.0 L8265.1,1648.0 L8265.1,1826.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M8097.2,1532.0 L8097.2,1542.0 L8530.6,1542.0 L8530.6,1573.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M8324.2,1532.0 L8324.2,1552.0 L8623.6,1552.0 L8623.6,1573.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M116.8,470.0 L116.8,855.0 L1129.9,855.0 L1129.9,735.0 L6824.6,735.0 L6824.6,1285.0 L8720.6,1285.0 L8720.6,1573.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M8160.5,1628.0 L8160.5,1638.0 L8549.4,1638.0 L8549.4,1998.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1977.6,2304.0 L1977.6,2420.0 L2888.3,2420.0 L2888.3,3374.0 L4944.4,3374.0 L4944.4,3364.0 L6814.6,3364.0 L6814.6,1988.0 L8632.8,1988.0 L8632.8,1998.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9073.8,3490.0 L9073.8,3768.0 L10165.8,3768.0 L10165.8,3778.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M121.0,470.0 L121.0,609.0 L1019.9,609.0 L1019.9,3434.0 L8817.8,3434.0 L8817.8,3757.0 L10262.5,3757.0 L10262.5,3778.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9561.8,2696.0 L9561.8,2716.0 L10443.8,2716.0 L10443.8,2726.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M2000.1,1632.0 L2000.1,1653.0 L2818.3,1653.0 L2818.3,715.0 L8887.8,715.0 L8887.8,2609.0 L10528.8,2609.0 L10528.8,2726.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9025.3,2964.0 L9025.3,2974.0 L9805.9,2974.0 L9805.9,2984.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M720.4,1715.0 L720.4,1745.0 L1029.9,1745.0 L1029.9,3394.0 L8827.8,3394.0 L8827.8,2887.0 L9883.0,2887.0 L9883.0,2984.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9042.3,2964.0 L9042.3,3060.0 L9805.9,3060.0 L9805.9,3070.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1985.1,2304.0 L1985.1,2431.0 L2858.3,2431.0 L2858.3,3404.0 L8837.8,3404.0 L8837.8,3049.0 L9879.0,3049.0 L9879.0,3070.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9070.8,546.0 L9070.8,566.0 L9569.0,566.0 L9569.0,375.0 L9779.8,375.0 L9779.8,385.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M7451.5,1755.0 L7451.5,2224.0 L8927.8,2224.0 L8927.8,363.0 L9874.8,363.0 L9874.8,385.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9126.4,899.0 L9126.4,984.0 L9765.2,984.0 L9765.2,1004.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M631.3,794.0 L631.3,814.0 L1119.9,814.0 L1119.9,705.0 L8897.8,705.0 L8897.8,994.0 L9865.2,994.0 L9865.2,1004.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3105.8,3018.0 L3105.8,3028.0 L3605.7,3028.0 L3605.7,3038.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M743.4,1715.0 L743.4,1735.0 L1039.9,1735.0 L1039.9,2952.0 L3681.7,2952.0 L3681.7,3038.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M166.7,235.0 L166.7,255.0 L635.3,255.0 L635.3,265.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M201.2,149.0 L201.2,159.0 L719.7,159.0 L719.7,265.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3139.6,1015.0 L3139.6,2171.0 L4154.3,2171.0 L4154.3,2351.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3461.8,2492.0 L3461.8,2502.0 L3939.4,2502.0 L3939.4,2341.0 L4235.3,2341.0 L4235.3,2351.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3144.0,1015.0 L3144.0,2181.0 L3909.4,2181.0 L3909.4,2086.0 L4108.3,2086.0 L4108.3,2106.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3395.1,2321.0 L3395.1,2331.0 L3939.4,2331.0 L3939.4,2096.0 L4211.6,2096.0 L4211.6,2106.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3148.4,1015.0 L3148.4,1453.0 L4191.7,1453.0 L4191.7,1463.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M740.4,1340.0 L740.4,1350.0 L3008.3,1350.0 L3008.3,1442.0 L4287.3,1442.0 L4287.3,1463.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3152.9,1015.0 L3152.9,1367.0 L4137.0,1367.0 L4137.0,1377.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3157.3,1015.0 L3157.3,1357.0 L4267.7,1357.0 L4267.7,1377.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3161.7,1015.0 L3161.7,1700.0 L4229.0,1700.0 L4229.0,1710.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5183.2,1720.0 L5183.2,1913.0 L6764.6,1913.0 L6764.6,775.0 L4984.4,775.0 L4984.4,745.0 L2978.3,745.0 L2978.3,1689.0 L4307.3,1689.0 L4307.3,1710.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3166.1,1015.0 L3166.1,1262.0 L3919.4,1262.0 L3919.4,950.0 L4205.7,950.0 L4205.7,960.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1334.9,1836.0 L1334.9,2614.0 L2998.3,2614.0 L2998.3,938.0 L4301.3,938.0 L4301.3,960.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1341.1,1836.0 L1341.1,1876.0 L2114.0,1876.0 L2114.0,1886.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1474.0,1545.0 L1474.0,1760.0 L2201.3,1760.0 L2201.3,1886.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M2053.1,2017.0 L2053.1,2027.0 L2484.4,2027.0 L2484.4,2047.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3170.6,1015.0 L3170.6,1990.0 L4944.4,1990.0 L4944.4,2792.0 L2938.3,2792.0 L2938.3,1399.0 L1189.9,1399.0 L1189.9,1674.0 L2566.4,1674.0 L2566.4,2047.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1992.6,2304.0 L1992.6,2410.0 L2430.6,2410.0 L2430.6,2037.0 L2653.4,2037.0 L2653.4,2047.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5186.7,1720.0 L5186.7,1945.0 L6170.5,1945.0 L6170.5,1955.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M3478.0,2492.0 L3478.0,2587.0 L5044.4,2587.0 L5044.4,1934.0 L6232.5,1934.0 L6232.5,1955.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5190.2,1720.0 L5190.2,1903.0 L6033.6,1903.0 L6033.6,1751.0 L6257.8,1751.0 L6257.8,1761.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M1500.9,1545.0 L1500.9,1555.0 L2928.3,1555.0 L2928.3,2801.0 L5024.4,2801.0 L5024.4,1633.0 L6327.8,1633.0 L6327.8,1761.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5193.7,1720.0 L5193.7,2647.0 L6023.6,2647.0 L6023.6,2381.0 L6268.5,2381.0 L6268.5,2391.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M5544.0,2712.0 L5544.0,2722.0 L6033.6,2722.0 L6033.6,2371.0 L6327.8,2371.0 L6327.8,2391.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M9580.5,2696.0 L9580.5,2802.0 L10397.1,2802.0 L10397.1,2812.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M2000.1,2304.0 L2000.1,2452.0 L2848.3,2452.0 L2848.3,3384.0 L8817.8,3384.0 L8817.8,2791.0 L10488.8,2791.0 L10488.8,2812.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<text x="58.0" y="431.0" font-size="13" font-weight="700" fill="#1F3A5F">USER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="58.0" y="439.0" width="66.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="91.3" y="458.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">user_id</text>
+<line x1="70.0" y1="461.5" x2="112.7" y2="461.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="124.7" y="439.0" width="52.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="151.0" y="458.5" font-size="12" text-anchor="middle" fill="#1E293B">email</text>
+<rect x="177.4" y="439.0" width="108.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="231.4" y="458.5" font-size="12" text-anchor="middle" fill="#1E293B">password_hash</text>
+<rect x="285.4" y="439.0" width="57.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="314.1" y="458.5" font-size="12" text-anchor="middle" fill="#1E293B">phone</text>
+<rect x="342.8" y="439.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="370.8" y="458.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="398.8" y="439.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="439.1" y="458.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<!--table entity:User-->
+<text x="118.7" y="196.0" font-size="13" font-weight="700" fill="#1F3A5F">ROLE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="118.7" y="204.0" width="63.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="150.3" y="223.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">role_id</text>
+<line x1="130.7" y1="226.5" x2="170.0" y2="226.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="182.0" y="204.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="209.0" y="223.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="236.0" y="204.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="277.0" y="223.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="318.1" y="204.0" width="100.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="368.4" y="223.5" font-size="12" text-anchor="middle" fill="#B42318">parent_role_id</text>
+<!--table entity:Role-->
+<text x="148.0" y="110.0" font-size="13" font-weight="700" fill="#1F3A5F">PERMISSION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="148.0" y="118.0" width="105.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="200.7" y="137.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">permission_id</text>
+<line x1="160.0" y1="140.5" x2="241.4" y2="140.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="253.4" y="118.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="280.4" y="137.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="307.4" y="118.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="348.4" y="137.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<!--table entity:Permission-->
+<text x="511.8" y="357.0" font-size="13" font-weight="700" fill="#1F3A5F">NOTIFICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="511.8" y="365.0" width="106.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="564.8" y="384.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">notification_id</text>
+<line x1="523.8" y1="387.5" x2="605.8" y2="387.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="617.8" y="365.0" width="46.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="641.1" y="384.5" font-size="12" text-anchor="middle" fill="#1E293B">type</text>
+<rect x="664.5" y="365.0" width="72.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="700.8" y="384.5" font-size="12" text-anchor="middle" fill="#1E293B">message</text>
+<rect x="737.1" y="365.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="768.8" y="384.5" font-size="12" text-anchor="middle" fill="#1E293B">is_read</text>
+<rect x="800.5" y="365.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="840.8" y="384.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="881.2" y="365.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="912.9" y="384.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Notification-->
+<text x="569.5" y="755.0" font-size="13" font-weight="700" fill="#1F3A5F">ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="569.5" y="763.0" width="76.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="607.8" y="782.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">admin_id</text>
+<line x1="581.5" y1="785.5" x2="634.1" y2="785.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="646.1" y="763.0" width="84.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="688.5" y="782.5" font-size="12" text-anchor="middle" fill="#1E293B">department</text>
+<rect x="730.8" y="763.0" width="92.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="777.2" y="782.5" font-size="12" text-anchor="middle" fill="#1E293B">access_level</text>
+<rect x="823.5" y="763.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="855.2" y="782.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Admin-->
+<text x="509.5" y="517.0" font-size="13" font-weight="700" fill="#1F3A5F">AUDIT_LOG<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="509.5" y="525.0" width="70.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="544.4" y="544.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">audit_id</text>
+<line x1="521.5" y1="547.5" x2="567.4" y2="547.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="579.4" y="525.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="607.4" y="544.5" font-size="12" text-anchor="middle" fill="#1E293B">action</text>
+<rect x="635.5" y="525.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="678.8" y="544.5" font-size="12" text-anchor="middle" fill="#1E293B">table_name</text>
+<rect x="722.2" y="525.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="759.2" y="544.5" font-size="12" text-anchor="middle" fill="#1E293B">record_id</text>
+<rect x="796.2" y="525.0" width="87.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="839.9" y="544.5" font-size="12" text-anchor="middle" fill="#1E293B">occurred_at</text>
+<rect x="883.5" y="525.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="915.2" y="544.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Audit_Log-->
+<text x="122.0" y="1235.0" font-size="13" font-weight="700" fill="#1F3A5F">COUNTRY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="122.0" y="1243.0" width="85.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="164.7" y="1262.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">country_id</text>
+<line x1="134.0" y1="1265.5" x2="195.4" y2="1265.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="207.4" y="1243.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="234.4" y="1262.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="261.4" y="1243.0" width="72.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="297.4" y="1262.5" font-size="12" text-anchor="middle" fill="#1E293B">iso_code</text>
+<rect x="333.4" y="1243.0" width="90.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="378.4" y="1262.5" font-size="12" text-anchor="middle" fill="#1E293B">phone_code</text>
+<!--table entity:Country-->
+<text x="443.5" y="1311.0" font-size="13" font-weight="700" fill="#1F3A5F">CITY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="443.5" y="1319.0" width="62.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="474.5" y="1338.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">city_id</text>
+<line x1="455.5" y1="1341.5" x2="493.5" y2="1341.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="505.5" y="1319.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="532.5" y="1338.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="559.5" y="1319.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="599.2" y="1338.5" font-size="12" text-anchor="middle" fill="#B42318">country_id</text>
+<!--table entity:City-->
+<text x="658.8" y="1387.0" font-size="13" font-weight="700" fill="#1F3A5F">ADDRESS<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="658.8" y="1395.0" width="87.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="702.5" y="1414.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">address_id</text>
+<line x1="670.8" y1="1417.5" x2="734.2" y2="1417.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="746.2" y="1395.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="773.2" y="1414.5" font-size="12" text-anchor="middle" fill="#1E293B">street</text>
+<rect x="800.2" y="1395.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="844.5" y="1414.5" font-size="12" text-anchor="middle" fill="#1E293B">postal_code</text>
+<rect x="888.9" y="1395.0" width="58.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="917.9" y="1414.5" font-size="12" text-anchor="middle" fill="#B42318">city_id</text>
+<!--table entity:Address-->
+<text x="673.8" y="1676.0" font-size="13" font-weight="700" fill="#1F3A5F">CURRENCY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="673.8" y="1684.0" width="92.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="719.9" y="1703.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">currency_id</text>
+<line x1="685.8" y1="1706.5" x2="753.9" y2="1706.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="765.9" y="1684.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="790.9" y="1703.5" font-size="12" text-anchor="middle" fill="#1E293B">code</text>
+<rect x="815.9" y="1684.0" width="62.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="846.9" y="1703.5" font-size="12" text-anchor="middle" fill="#1E293B">symbol</text>
+<rect x="877.9" y="1684.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="904.9" y="1703.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--table entity:Currency-->
+<text x="692.9" y="1301.0" font-size="13" font-weight="700" fill="#1F3A5F">LANGUAGE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="692.9" y="1309.0" width="94.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="739.9" y="1328.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">language_id</text>
+<line x1="704.9" y1="1331.5" x2="774.8" y2="1331.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="786.8" y="1309.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="813.9" y="1328.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="840.9" y="1309.0" width="72.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="876.9" y="1328.5" font-size="12" text-anchor="middle" fill="#1E293B">iso_code</text>
+<!--table entity:Language-->
+<text x="670.2" y="1516.0" font-size="13" font-weight="700" fill="#1F3A5F">INDUSTRY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="670.2" y="1524.0" width="88.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="714.5" y="1543.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">industry_id</text>
+<line x1="682.2" y1="1546.5" x2="746.8" y2="1546.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="758.8" y="1524.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="785.8" y="1543.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="812.9" y="1524.0" width="122.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="874.2" y="1543.5" font-size="12" text-anchor="middle" fill="#B42318">parent_industry_id</text>
+<!--table entity:Industry-->
+<text x="715.6" y="1226.0" font-size="13" font-weight="700" fill="#1F3A5F">EMPLOYMENT_TYPE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="715.6" y="1234.0" width="66.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="748.6" y="1253.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">type_id</text>
+<line x1="727.6" y1="1256.5" x2="769.6" y2="1256.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="781.6" y="1234.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="808.6" y="1253.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--table entity:Employment_Type-->
+<text x="660.8" y="1601.0" font-size="13" font-weight="700" fill="#1F3A5F">EXPERIENCE_LEVEL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="660.8" y="1609.0" width="68.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="694.8" y="1628.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">level_id</text>
+<line x1="672.8" y1="1631.5" x2="716.8" y2="1631.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="728.8" y="1609.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="755.9" y="1628.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="782.9" y="1609.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="822.5" y="1628.5" font-size="12" text-anchor="middle" fill="#1E293B">min_years</text>
+<rect x="862.2" y="1609.0" width="82.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="903.6" y="1628.5" font-size="12" text-anchor="middle" fill="#1E293B">max_years</text>
+<!--table entity:Experience_Level-->
+<text x="3077.2" y="976.0" font-size="13" font-weight="700" fill="#1F3A5F">CANDIDATE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3077.2" y="984.0" width="97.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3125.8" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">candidate_id</text>
+<line x1="3089.2" y1="1006.5" x2="3162.5" y2="1006.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3174.5" y="984.0" width="80.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3214.5" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">first_name</text>
+<rect x="3254.5" y="984.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3294.2" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">last_name</text>
+<rect x="3333.9" y="984.0" width="77.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3372.5" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">birth_date</text>
+<rect x="3411.2" y="984.0" width="61.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3441.9" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">gender</text>
+<rect x="3472.6" y="984.0" width="69.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3507.3" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">headline</text>
+<rect x="3542.0" y="984.0" width="73.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3578.6" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">summary</text>
+<rect x="3615.3" y="984.0" width="111.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3671.0" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">expected_salary</text>
+<rect x="3726.7" y="984.0" width="109.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3781.4" y="1003.5" font-size="12" text-anchor="middle" fill="#1E293B">availability_date</text>
+<rect x="3836.1" y="984.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3867.7" y="1003.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Candidate-->
+<text x="3388.3" y="2357.0" font-size="13" font-weight="700" fill="#1F3A5F">INSTITUTION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3388.3" y="2365.0" width="99.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3438.0" y="2384.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">institution_id</text>
+<line x1="3400.3" y1="2387.5" x2="3475.6" y2="2387.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3487.6" y="2365.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3514.6" y="2384.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="3541.6" y="2365.0" width="46.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3565.0" y="2384.5" font-size="12" text-anchor="middle" fill="#1E293B">type</text>
+<!--table entity:Institution-->
+<text x="3404.3" y="2207.0" font-size="13" font-weight="700" fill="#1F3A5F">DEGREE_LEVEL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3404.3" y="2215.0" width="114.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3461.3" y="2234.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">degree_level_id</text>
+<line x1="3416.3" y1="2237.5" x2="3506.3" y2="2237.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3518.3" y="2215.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3545.3" y="2234.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--table entity:Degree_Level-->
+<text x="3352.3" y="2624.0" font-size="13" font-weight="700" fill="#1F3A5F">SKILL_CATEGORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3352.3" y="2632.0" width="91.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3397.9" y="2651.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">category_id</text>
+<line x1="3364.3" y1="2654.5" x2="3431.6" y2="2654.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3443.6" y="2632.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3470.6" y="2651.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="3497.6" y="2632.0" width="126.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3561.0" y="2651.5" font-size="12" text-anchor="middle" fill="#B42318">parent_category_id</text>
+<!--table entity:Skill_Category-->
+<text x="3429.0" y="2453.0" font-size="13" font-weight="700" fill="#1F3A5F">SKILL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3429.0" y="2461.0" width="64.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3461.3" y="2480.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">skill_id</text>
+<line x1="3441.0" y1="2483.5" x2="3481.6" y2="2483.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3493.6" y="2461.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3520.6" y="2480.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--table entity:Skill-->
+<text x="3339.9" y="2282.0" font-size="13" font-weight="700" fill="#1F3A5F">CERTIFICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3339.9" y="2290.0" width="109.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3394.6" y="2309.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">certification_id</text>
+<line x1="3351.9" y1="2312.5" x2="3437.2" y2="2312.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3449.2" y="2290.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3476.3" y="2309.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="3503.3" y="2290.0" width="133.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3570.0" y="2309.5" font-size="12" text-anchor="middle" fill="#1E293B">issuing_organization</text>
+<!--table entity:Certification-->
+<text x="4064.1" y="1052.0" font-size="13" font-weight="700" fill="#1F3A5F">RESUME<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="4064.1" y="1060.0" width="84.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4106.1" y="1079.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">resume_id</text>
+<line x1="4076.1" y1="1082.5" x2="4136.1" y2="1082.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4148.1" y="1060.0" width="69.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4182.8" y="1079.5" font-size="12" text-anchor="middle" fill="#1E293B">file_path</text>
+<rect x="4217.5" y="1060.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4240.5" y="1079.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="4263.5" y="1060.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4303.1" y="1079.5" font-size="12" text-anchor="middle" fill="#1E293B">is_primary</text>
+<rect x="4342.8" y="1060.0" width="90.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4387.9" y="1079.5" font-size="12" text-anchor="middle" fill="#1E293B">uploaded_at</text>
+<rect x="4432.9" y="1060.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4478.9" y="1079.5" font-size="12" text-anchor="middle" fill="#B42318">candidate_id</text>
+<!--table entity:Resume-->
+<text x="4176.8" y="1138.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_ALERT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="4176.8" y="1146.0" width="66.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4210.1" y="1165.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">alert_id</text>
+<line x1="4188.8" y1="1168.5" x2="4231.5" y2="1168.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4243.5" y="1146.0" width="76.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4281.8" y="1165.5" font-size="12" text-anchor="middle" fill="#1E293B">frequency</text>
+<rect x="4320.2" y="1146.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4366.2" y="1165.5" font-size="12" text-anchor="middle" fill="#B42318">candidate_id</text>
+<!--table entity:Job_Alert-->
+<text x="1252.9" y="1797.0" font-size="13" font-weight="700" fill="#1F3A5F">COMPANY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1252.9" y="1805.0" width="94.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1299.9" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">company_id</text>
+<line x1="1264.9" y1="1827.5" x2="1334.9" y2="1827.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1346.9" y="1805.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1373.9" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="1400.9" y="1805.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1423.9" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B">size</text>
+<rect x="1446.9" y="1805.0" width="64.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1479.3" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B">website</text>
+<rect x="1511.6" y="1805.0" width="46.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1535.0" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B">logo</text>
+<rect x="1558.3" y="1805.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1599.3" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="1640.3" y="1805.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1689.0" y="1824.5" font-size="12" text-anchor="middle" fill="#1E293B">founded_year</text>
+<rect x="1737.7" y="1805.0" width="129.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1802.4" y="1824.5" font-size="12" text-anchor="middle" fill="#B42318">parent_company_id</text>
+<!--table entity:Company-->
+<text x="1945.4" y="1593.0" font-size="13" font-weight="700" fill="#1F3A5F">BRANCH<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1945.4" y="1601.0" width="81.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1986.1" y="1620.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">branch_id</text>
+<line x1="1957.4" y1="1623.5" x2="2014.8" y2="1623.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="2026.8" y="1601.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2053.8" y="1620.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="2080.8" y="1601.0" width="110.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2135.8" y="1620.5" font-size="12" text-anchor="middle" fill="#1E293B">is_headquarters</text>
+<rect x="2190.8" y="1601.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2235.2" y="1620.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="2279.5" y="1601.0" width="82.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2320.9" y="1620.5" font-size="12" text-anchor="middle" fill="#B42318">address_id</text>
+<!--table entity:Branch-->
+<text x="1958.4" y="2662.0" font-size="13" font-weight="700" fill="#1F3A5F">DEPARTMENT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1958.4" y="2670.0" width="106.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2011.8" y="2689.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">department_id</text>
+<line x1="1970.4" y1="2692.5" x2="2053.1" y2="2692.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="2065.1" y="2670.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2092.1" y="2689.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="2119.1" y="2670.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2163.5" y="2689.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="2207.8" y="2670.0" width="141.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2278.5" y="2689.5" font-size="12" text-anchor="middle" fill="#B42318">parent_department_id</text>
+<!--table entity:Department-->
+<text x="1917.1" y="2265.0" font-size="13" font-weight="700" fill="#1F3A5F">RECRUITER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1917.1" y="2273.0" width="90.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1962.1" y="2292.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">recruiter_id</text>
+<line x1="1929.1" y1="2295.5" x2="1995.1" y2="2295.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="2007.1" y="2273.0" width="65.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2039.8" y="2292.5" font-size="12" text-anchor="middle" fill="#1E293B">job_title</text>
+<rect x="2072.5" y="2273.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2104.1" y="2292.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="2135.8" y="2273.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2180.2" y="2292.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="2224.5" y="2273.0" width="77.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2263.2" y="2292.5" font-size="12" text-anchor="middle" fill="#B42318">mentor_id</text>
+<rect x="2301.9" y="2273.0" width="95.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2349.6" y="2292.5" font-size="12" text-anchor="middle" fill="#B42318">supervisor_id</text>
+<!--table entity:Recruiter-->
+<text x="1446.6" y="1506.0" font-size="13" font-weight="700" fill="#1F3A5F">BENEFIT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1446.6" y="1514.0" width="80.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1487.0" y="1533.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">benefit_id</text>
+<line x1="1458.6" y1="1536.5" x2="1515.3" y2="1536.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1527.3" y="1514.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1554.3" y="1533.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="1581.3" y="1514.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1622.3" y="1533.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<!--table entity:Benefit-->
+<text x="1897.1" y="1712.0" font-size="13" font-weight="700" fill="#1F3A5F">COMPANY_REVIEW<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1897.1" y="1720.0" width="78.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1936.4" y="1739.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">review_id</text>
+<line x1="1909.1" y1="1742.5" x2="1963.8" y2="1742.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1975.8" y="1720.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2002.8" y="1739.5" font-size="12" text-anchor="middle" fill="#1E293B">rating</text>
+<rect x="2029.8" y="1720.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2052.8" y="1739.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="2075.8" y="1720.0" width="73.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2112.5" y="1739.5" font-size="12" text-anchor="middle" fill="#1E293B">comment</text>
+<rect x="2149.1" y="1720.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2189.5" y="1739.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="2229.8" y="1720.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2274.2" y="1739.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="2318.5" y="1720.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2364.5" y="1739.5" font-size="12" text-anchor="middle" fill="#B42318">candidate_id</text>
+<!--table entity:Company_Review-->
+<text x="1935.8" y="2149.0" font-size="13" font-weight="700" fill="#1F3A5F">COMPANY_VERIFICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="1935.8" y="2157.0" width="105.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1988.4" y="2176.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">verification_id</text>
+<line x1="1947.8" y1="2179.5" x2="2029.1" y2="2179.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="2041.1" y="2157.0" width="106.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2094.5" y="2176.5" font-size="12" text-anchor="middle" fill="#1E293B">document_path</text>
+<rect x="2147.8" y="2157.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2175.8" y="2176.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="2203.8" y="2157.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2243.5" y="2176.5" font-size="12" text-anchor="middle" fill="#1E293B">verified_at</text>
+<rect x="2283.2" y="2157.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2327.5" y="2176.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<!--table entity:Company_Verification-->
+<text x="2008.1" y="1978.0" font-size="13" font-weight="700" fill="#1F3A5F">TALENT_POOL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="2008.1" y="1986.0" width="66.6" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2041.5" y="2005.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">pool_id</text>
+<line x1="2020.1" y1="2008.5" x2="2062.8" y2="2008.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="2074.8" y="1986.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2101.8" y="2005.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="2128.8" y="1986.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2169.8" y="2005.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="2210.8" y="1986.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="2255.2" y="2005.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<!--table entity:Talent_Pool-->
+<text x="5434.5" y="2759.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_CATEGORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="5434.5" y="2767.0" width="91.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5480.1" y="2786.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">category_id</text>
+<line x1="5446.5" y1="2789.5" x2="5513.8" y2="2789.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="5525.8" y="2767.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5552.8" y="2786.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="5579.8" y="2767.0" width="126.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5643.2" y="2786.5" font-size="12" text-anchor="middle" fill="#B42318">parent_category_id</text>
+<!--table entity:Job_Category-->
+<text x="5137.4" y="1681.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_POSTING<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="5137.4" y="1689.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5167.0" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">job_id</text>
+<line x1="5149.4" y1="1711.5" x2="5184.7" y2="1711.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="5196.7" y="1689.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5219.7" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="5242.7" y="1689.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5283.7" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="5324.7" y="1689.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5365.7" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">salary_min</text>
+<rect x="5406.8" y="1689.0" width="85.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5449.4" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">salary_max</text>
+<rect x="5492.1" y="1689.0" width="77.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5530.8" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">vacancies</text>
+<rect x="5569.5" y="1689.0" width="90.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5614.5" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">posted_date</text>
+<rect x="5659.5" y="1689.0" width="69.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5694.2" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">deadline</text>
+<rect x="5728.9" y="1689.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5756.9" y="1708.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="5784.9" y="1689.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5829.2" y="1708.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="5873.6" y="1689.0" width="140.1" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5943.6" y="1708.5" font-size="12" text-anchor="middle" fill="#B42318">reposted_from_job_id</text>
+<!--table entity:Job_Posting-->
+<text x="5513.8" y="2673.0" font-size="13" font-weight="700" fill="#1F3A5F">TAG<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="5513.8" y="2681.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5543.5" y="2700.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">tag_id</text>
+<line x1="5525.8" y1="2703.5" x2="5561.2" y2="2703.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="5573.2" y="2681.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="5600.2" y="2700.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--table entity:Tag-->
+<text x="6151.0" y="2323.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_VIEW<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="6151.0" y="2331.0" width="67.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6184.6" y="2350.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">view_id</text>
+<line x1="6163.0" y1="2353.5" x2="6206.3" y2="2353.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="6218.3" y="2331.0" width="78.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6257.3" y="2350.5" font-size="12" text-anchor="middle" fill="#1E293B">viewed_at</text>
+<rect x="6296.3" y="2331.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6324.3" y="2350.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<rect x="6352.3" y="2331.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6398.4" y="2350.5" font-size="12" text-anchor="middle" fill="#B42318">candidate_id</text>
+<!--table entity:Job_View-->
+<text x="6132.3" y="2493.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_REPORT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="6132.3" y="2501.0" width="76.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6170.3" y="2520.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">report_id</text>
+<line x1="6144.3" y1="2523.5" x2="6196.3" y2="2523.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="6208.3" y="2501.0" width="60.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6238.6" y="2520.5" font-size="12" text-anchor="middle" fill="#1E293B">reason</text>
+<rect x="6269.0" y="2501.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6297.0" y="2520.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="6325.0" y="2501.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6353.0" y="2520.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<rect x="6381.0" y="2501.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6422.0" y="2520.5" font-size="12" text-anchor="middle" fill="#B42318">reporter_id</text>
+<!--table entity:Job_Report-->
+<text x="7354.4" y="1716.0" font-size="13" font-weight="700" fill="#1F3A5F">APPLICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="7354.4" y="1724.0" width="104.6" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7406.7" y="1743.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">application_id</text>
+<line x1="7366.4" y1="1746.5" x2="7447.0" y2="1746.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="7459.0" y="1724.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7502.4" y="1743.5" font-size="12" text-anchor="middle" fill="#1E293B">cover_letter</text>
+<rect x="7545.7" y="1724.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7585.4" y="1743.5" font-size="12" text-anchor="middle" fill="#1E293B">applied_at</text>
+<rect x="7625.1" y="1724.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7653.1" y="1743.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<rect x="7681.1" y="1724.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7727.2" y="1743.5" font-size="12" text-anchor="middle" fill="#B42318">candidate_id</text>
+<rect x="7773.2" y="1724.0" width="72.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7809.2" y="1743.5" font-size="12" text-anchor="middle" fill="#B42318">status_id</text>
+<rect x="7845.2" y="1724.0" width="149.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7919.9" y="1743.5" font-size="12" text-anchor="middle" fill="#B42318">previous_application_id</text>
+<!--table entity:Application-->
+<text x="7001.3" y="1407.0" font-size="13" font-weight="700" fill="#1F3A5F">APPLICATION_STATUS<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="7001.3" y="1415.0" width="76.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7039.7" y="1434.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">status_id</text>
+<line x1="7013.3" y1="1437.5" x2="7066.0" y2="1437.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="7078.0" y="1415.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7105.0" y="1434.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="7132.0" y="1415.0" width="78.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7171.4" y="1434.5" font-size="12" text-anchor="middle" fill="#1E293B">sort_order</text>
+<!--table entity:Application_Status-->
+<text x="7578.5" y="1599.0" font-size="13" font-weight="700" fill="#1F3A5F">APPLICATION_SOURCE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="7578.5" y="1607.0" width="80.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7618.8" y="1626.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">source_id</text>
+<line x1="7590.5" y1="1629.5" x2="7647.1" y2="1629.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="7659.1" y="1607.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7686.2" y="1626.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--table entity:Application_Source-->
+<text x="8119.6" y="1589.0" font-size="13" font-weight="700" fill="#1F3A5F">REJECTION_REASON<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="8119.6" y="1597.0" width="80.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8160.0" y="1616.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">reason_id</text>
+<line x1="8131.6" y1="1619.5" x2="8188.3" y2="1619.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="8200.3" y="1597.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8243.7" y="1616.5" font-size="12" text-anchor="middle" fill="#1E293B">reason_text</text>
+<rect x="8287.0" y="1597.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8335.7" y="1616.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<!--table entity:Rejection_Reason-->
+<text x="8051.0" y="1408.0" font-size="13" font-weight="700" fill="#1F3A5F">RECRUITER_NOTE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="8051.0" y="1416.0" width="66.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8084.3" y="1435.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">note_id</text>
+<line x1="8063.0" y1="1438.5" x2="8105.6" y2="1438.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="8117.6" y="1416.0" width="73.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8154.3" y="1435.5" font-size="12" text-anchor="middle" fill="#1E293B">note_text</text>
+<rect x="8191.0" y="1416.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8231.3" y="1435.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="8271.7" y="1416.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8320.4" y="1435.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<rect x="8369.0" y="1416.0" width="84.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8411.1" y="1435.5" font-size="12" text-anchor="middle" fill="#B42318">recruiter_id</text>
+<!--table entity:Recruiter_Note-->
+<text x="8034.6" y="2176.0" font-size="13" font-weight="700" fill="#1F3A5F">BACKGROUND_CHECK<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="8034.6" y="2184.0" width="75.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8072.3" y="2203.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">check_id</text>
+<line x1="8046.6" y1="2206.5" x2="8098.0" y2="2206.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="8110.0" y="2184.0" width="67.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8143.6" y="2203.5" font-size="12" text-anchor="middle" fill="#1E293B">provider</text>
+<rect x="8177.3" y="2184.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8205.3" y="2203.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="8233.3" y="2184.0" width="53.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8260.0" y="2203.5" font-size="12" text-anchor="middle" fill="#1E293B">result</text>
+<rect x="8286.7" y="2184.0" width="85.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8329.4" y="2203.5" font-size="12" text-anchor="middle" fill="#1E293B">checked_at</text>
+<rect x="8372.0" y="2184.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8420.7" y="2203.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<!--table entity:Background_Check-->
+<text x="6887.6" y="1333.0" font-size="13" font-weight="700" fill="#1F3A5F">REFERRAL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="6887.6" y="1341.0" width="82.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6929.0" y="1360.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">referral_id</text>
+<line x1="6899.6" y1="1363.5" x2="6958.3" y2="1363.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="6970.3" y="1341.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6998.3" y="1360.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="7026.3" y="1341.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7066.6" y="1360.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="7107.0" y="1341.0" width="79.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7146.7" y="1360.5" font-size="12" text-anchor="middle" fill="#B42318">referrer_id</text>
+<rect x="7186.3" y="1341.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7227.4" y="1360.5" font-size="12" text-anchor="middle" fill="#B42318">referred_id</text>
+<rect x="7268.4" y="1341.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="7296.4" y="1360.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<!--table entity:Referral-->
+<text x="8990.8" y="3451.0" font-size="13" font-weight="700" fill="#1F3A5F">ASSESSMENT_TEMPLATE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="8990.8" y="3459.0" width="110.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9045.8" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">assessment_id</text>
+<line x1="9002.8" y1="3481.5" x2="9088.8" y2="3481.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9100.8" y="3459.0" width="113.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9157.5" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">assessment_title</text>
+<rect x="9214.2" y="3459.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9255.2" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="9296.2" y="3459.0" width="116.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9354.2" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">duration_minutes</text>
+<rect x="9412.2" y="3459.0" width="86.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9455.2" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">total_marks</text>
+<rect x="9498.2" y="3459.0" width="101.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9548.9" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">passing_score</text>
+<rect x="9599.6" y="3459.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9640.0" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="9680.3" y="3459.0" width="70.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9715.7" y="3478.5" font-size="12" text-anchor="middle" fill="#1E293B">is_active</text>
+<rect x="9751.0" y="3459.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9795.4" y="3478.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<!--table entity:Assessment_Template-->
+<text x="9893.3" y="3527.0" font-size="13" font-weight="700" fill="#1F3A5F">CANDIDATE_ASSESSMENT_ATTEMPT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9893.3" y="3535.0" width="84.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9935.6" y="3554.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">attempt_id</text>
+<line x1="9905.3" y1="3557.5" x2="9965.9" y2="3557.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9977.9" y="3535.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10016.6" y="3554.5" font-size="12" text-anchor="middle" fill="#1E293B">started_at</text>
+<rect x="10055.3" y="3535.0" width="92.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10101.6" y="3554.5" font-size="12" text-anchor="middle" fill="#1E293B">submitted_at</text>
+<rect x="10148.0" y="3535.0" width="102.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10199.3" y="3554.5" font-size="12" text-anchor="middle" fill="#1E293B">attempt_status</text>
+<rect x="10250.6" y="3535.0" width="111.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10306.3" y="3554.5" font-size="12" text-anchor="middle" fill="#1E293B">attempt_number</text>
+<rect x="10362.0" y="3535.0" width="104.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10414.0" y="3554.5" font-size="12" text-anchor="middle" fill="#B42318">assessment_id</text>
+<rect x="10466.0" y="3535.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10514.7" y="3554.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<!--table entity:Candidate_Assessment_Attempt-->
+<text x="10796.7" y="3603.0" font-size="13" font-weight="700" fill="#1F3A5F">ASSESSMENT_RESULT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="10796.7" y="3611.0" width="74.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10833.7" y="3630.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">result_id</text>
+<line x1="10808.7" y1="3633.5" x2="10858.7" y2="3633.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="10870.7" y="3611.0" width="92.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10917.0" y="3630.5" font-size="12" text-anchor="middle" fill="#1E293B">evaluated_at</text>
+<rect x="10963.4" y="3611.0" width="117.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="11022.1" y="3630.5" font-size="12" text-anchor="middle" fill="#1E293B">evaluation_status</text>
+<rect x="11080.8" y="3611.0" width="80.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="11120.8" y="3630.5" font-size="12" text-anchor="middle" fill="#B42318">attempt_id</text>
+<!--table entity:Assessment_Result-->
+<text x="9123.7" y="2550.0" font-size="13" font-weight="700" fill="#1F3A5F">INTERVIEW_ROUND<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9123.7" y="2558.0" width="75.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9161.4" y="2577.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">round_id</text>
+<line x1="9135.7" y1="2580.5" x2="9187.0" y2="2580.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9199.0" y="2558.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9226.0" y="2577.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="9253.0" y="2558.0" width="89.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9297.7" y="2577.5" font-size="12" text-anchor="middle" fill="#1E293B">round_order</text>
+<!--table entity:Interview_Round-->
+<text x="9505.3" y="2657.0" font-size="13" font-weight="700" fill="#1F3A5F">INTERVIEW<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9505.3" y="2665.0" width="93.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9552.0" y="2684.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">interview_id</text>
+<line x1="9517.3" y1="2687.5" x2="9586.7" y2="2687.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9598.7" y="2665.0" width="95.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9646.4" y="2684.5" font-size="12" text-anchor="middle" fill="#1E293B">scheduled_at</text>
+<rect x="9694.0" y="2665.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9721.1" y="2684.5" font-size="12" text-anchor="middle" fill="#1E293B">mode</text>
+<rect x="9748.1" y="2665.0" width="91.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9793.8" y="2684.5" font-size="12" text-anchor="middle" fill="#1E293B">meeting_link</text>
+<rect x="9839.4" y="2665.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9867.4" y="2684.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="9895.4" y="2665.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9944.1" y="2684.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<rect x="9992.8" y="2665.0" width="70.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10028.2" y="2684.5" font-size="12" text-anchor="middle" fill="#B42318">round_id</text>
+<rect x="10063.5" y="2665.0" width="139.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10133.2" y="2684.5" font-size="12" text-anchor="middle" fill="#B42318">previous_interview_id</text>
+<!--table entity:Interview-->
+<text x="8990.8" y="2925.0" font-size="13" font-weight="700" fill="#1F3A5F">OFFER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="8990.8" y="2933.0" width="68.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9024.8" y="2952.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">offer_id</text>
+<line x1="9002.8" y1="2955.5" x2="9046.8" y2="2955.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9058.8" y="2933.0" width="99.8" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9108.7" y="2952.5" font-size="12" text-anchor="middle" fill="#1E293B">offered_salary</text>
+<rect x="9158.6" y="2933.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9197.2" y="2952.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="9235.9" y="2933.0" width="86.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9278.9" y="2952.5" font-size="12" text-anchor="middle" fill="#1E293B">expiry_date</text>
+<rect x="9322.0" y="2933.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9350.0" y="2952.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="9378.0" y="2933.0" width="97.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9426.6" y="2952.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<!--table entity:Offer-->
+<text x="9611.2" y="3162.0" font-size="13" font-weight="700" fill="#1F3A5F">EMPLOYMENT_CONTRACT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9611.2" y="3170.0" width="88.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9655.5" y="3189.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">contract_id</text>
+<line x1="9623.2" y1="3192.5" x2="9687.9" y2="3192.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9699.9" y="3170.0" width="96.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9747.9" y="3189.5" font-size="12" text-anchor="middle" fill="#1E293B">contract_type</text>
+<rect x="9795.9" y="3170.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9834.6" y="3189.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="9873.2" y="3170.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9910.2" y="3189.5" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<rect x="9947.3" y="3170.0" width="76.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9985.3" y="3189.5" font-size="12" text-anchor="middle" fill="#1E293B">signed_at</text>
+<rect x="10023.3" y="3170.0" width="63.8" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10055.2" y="3189.5" font-size="12" text-anchor="middle" fill="#B42318">offer_id</text>
+<!--table entity:Employment_Contract-->
+<text x="9000.8" y="507.0" font-size="13" font-weight="700" fill="#1F3A5F">MESSAGE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9000.8" y="515.0" width="92.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9047.1" y="534.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">message_id</text>
+<line x1="9012.8" y1="537.5" x2="9081.5" y2="537.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9093.5" y="515.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9118.5" y="534.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="9143.5" y="515.0" width="63.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9175.1" y="534.5" font-size="12" text-anchor="middle" fill="#1E293B">sent_at</text>
+<rect x="9206.8" y="515.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9238.5" y="534.5" font-size="12" text-anchor="middle" fill="#1E293B">is_read</text>
+<rect x="9270.2" y="515.0" width="76.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9308.5" y="534.5" font-size="12" text-anchor="middle" fill="#B42318">sender_id</text>
+<rect x="9346.9" y="515.0" width="82.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9388.2" y="534.5" font-size="12" text-anchor="middle" fill="#B42318">receiver_id</text>
+<rect x="9429.6" y="515.0" width="129.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9494.3" y="534.5" font-size="12" text-anchor="middle" fill="#B42318">parent_message_id</text>
+<!--table entity:Message-->
+<text x="9102.2" y="785.0" font-size="13" font-weight="700" fill="#1F3A5F">EMAIL_TEMPLATE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9102.2" y="793.0" width="90.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9147.5" y="812.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">template_id</text>
+<line x1="9114.2" y1="815.5" x2="9180.8" y2="815.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9192.8" y="793.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9219.8" y="812.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="9246.8" y="793.0" width="62.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9277.9" y="812.5" font-size="12" text-anchor="middle" fill="#1E293B">subject</text>
+<rect x="9308.9" y="793.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9333.9" y="812.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="9358.9" y="793.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9403.2" y="812.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<!--table entity:Email_Template-->
+<text x="9077.5" y="860.0" font-size="13" font-weight="700" fill="#1F3A5F">SUPPORT_TICKET<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9077.5" y="868.0" width="72.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9113.8" y="887.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">ticket_id</text>
+<line x1="9089.5" y1="890.5" x2="9138.2" y2="890.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9150.2" y="868.0" width="62.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9181.2" y="887.5" font-size="12" text-anchor="middle" fill="#1E293B">subject</text>
+<rect x="9212.2" y="868.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9240.2" y="887.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="9268.2" y="868.0" width="60.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9298.2" y="887.5" font-size="12" text-anchor="middle" fill="#1E293B">priority</text>
+<rect x="9328.2" y="868.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9368.5" y="887.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="9408.9" y="868.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9440.6" y="887.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Support_Ticket-->
+<text x="9070.5" y="401.0" font-size="13" font-weight="700" fill="#1F3A5F">CAREER_ARTICLE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9070.5" y="409.0" width="76.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9108.8" y="428.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">article_id</text>
+<line x1="9082.5" y1="431.5" x2="9135.1" y2="431.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9147.1" y="409.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9170.1" y="428.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="9193.1" y="409.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9218.2" y="428.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="9243.2" y="409.0" width="70.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9278.2" y="428.5" font-size="12" text-anchor="middle" fill="#1E293B">category</text>
+<rect x="9313.2" y="409.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9359.2" y="428.5" font-size="12" text-anchor="middle" fill="#1E293B">published_at</text>
+<rect x="9405.2" y="409.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9442.2" y="428.5" font-size="12" text-anchor="middle" fill="#B42318">author_id</text>
+<!--table entity:Career_Article-->
+<text x="9579.0" y="613.0" font-size="13" font-weight="700" fill="#1F3A5F">ARTICLE_COMMENT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9579.0" y="621.0" width="94.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9626.3" y="640.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">comment_id</text>
+<line x1="9591.0" y1="643.5" x2="9661.6" y2="643.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9673.6" y="621.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9698.6" y="640.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="9723.7" y="621.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9764.0" y="640.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="9804.3" y="621.0" width="72.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9840.4" y="640.5" font-size="12" text-anchor="middle" fill="#B42318">article_id</text>
+<rect x="9876.4" y="621.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9908.1" y="640.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="9939.7" y="621.0" width="130.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10004.8" y="640.5" font-size="12" text-anchor="middle" fill="#B42318">parent_comment_id</text>
+<!--table entity:Article_Comment-->
+<text x="3061.3" y="2979.0" font-size="13" font-weight="700" fill="#1F3A5F">SUBSCRIPTION_PLAN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3061.3" y="2987.0" width="66.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3094.3" y="3006.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">plan_id</text>
+<line x1="3073.3" y1="3009.5" x2="3115.2" y2="3009.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3127.2" y="2987.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3154.3" y="3006.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="3181.3" y="2987.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3206.3" y="3006.5" font-size="12" text-anchor="middle" fill="#1E293B">price</text>
+<rect x="3231.3" y="2987.0" width="99.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3281.0" y="3006.5" font-size="12" text-anchor="middle" fill="#1E293B">duration_days</text>
+<rect x="3330.7" y="2987.0" width="104.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3383.0" y="3006.5" font-size="12" text-anchor="middle" fill="#1E293B">max_job_posts</text>
+<!--table entity:Subscription_Plan-->
+<text x="3455.4" y="3140.0" font-size="13" font-weight="700" fill="#1F3A5F">COMPANY_SUBSCRIPTION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3455.4" y="3148.0" width="113.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3512.0" y="3167.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">subscription_id</text>
+<line x1="3467.4" y1="3170.5" x2="3556.7" y2="3170.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="3568.7" y="3148.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3607.3" y="3167.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="3646.0" y="3148.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3683.0" y="3167.5" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<rect x="3720.0" y="3148.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3748.0" y="3167.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="3776.0" y="3148.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3820.4" y="3167.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="3864.8" y="3148.0" width="62.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3896.1" y="3167.5" font-size="12" text-anchor="middle" fill="#B42318">plan_id</text>
+<!--table entity:Company_Subscription-->
+<text x="3947.5" y="3216.0" font-size="13" font-weight="700" fill="#1F3A5F">PAYMENT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="3947.5" y="3224.0" width="90.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3992.8" y="3243.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">payment_id</text>
+<line x1="3959.5" y1="3246.5" x2="4026.1" y2="3246.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4038.1" y="3224.0" width="64.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4070.1" y="3243.5" font-size="12" text-anchor="middle" fill="#1E293B">amount</text>
+<rect x="4102.1" y="3224.0" width="64.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4134.1" y="3243.5" font-size="12" text-anchor="middle" fill="#1E293B">method</text>
+<rect x="4166.2" y="3224.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4197.8" y="3243.5" font-size="12" text-anchor="middle" fill="#1E293B">paid_at</text>
+<rect x="4229.5" y="3224.0" width="103.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4281.2" y="3243.5" font-size="12" text-anchor="middle" fill="#1E293B">transaction_ref</text>
+<rect x="4332.9" y="3224.0" width="104.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4384.9" y="3243.5" font-size="12" text-anchor="middle" fill="#B42318">subscription_id</text>
+<!--table entity:Payment-->
+<text x="4456.9" y="3292.0" font-size="13" font-weight="700" fill="#1F3A5F">INVOICE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="4456.9" y="3300.0" width="82.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4498.2" y="3319.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">invoice_id</text>
+<line x1="4468.9" y1="3322.5" x2="4527.6" y2="3322.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4539.6" y="3300.0" width="108.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4593.9" y="3319.5" font-size="12" text-anchor="middle" fill="#1E293B">invoice_number</text>
+<rect x="4648.3" y="3300.0" width="75.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4686.0" y="3319.5" font-size="12" text-anchor="middle" fill="#1E293B">issued_at</text>
+<rect x="4723.7" y="3300.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4767.0" y="3319.5" font-size="12" text-anchor="middle" fill="#1E293B">tax_amount</text>
+<rect x="4810.3" y="3300.0" width="86.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4853.4" y="3319.5" font-size="12" text-anchor="middle" fill="#B42318">payment_id</text>
+<!--table entity:Invoice-->
+<text x="555.1" y="647.0" font-size="13" font-weight="700" fill="#1F3A5F">LOGIN_HISTORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="555.1" y="655.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="584.8" y="674.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">log_id</text>
+<line x1="567.1" y1="677.5" x2="602.5" y2="677.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="614.5" y="655.0" width="82.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="655.8" y="674.5" font-size="12" text-anchor="middle" fill="#1E293B">ip_address</text>
+<rect x="697.2" y="655.0" width="58.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="726.5" y="674.5" font-size="12" text-anchor="middle" fill="#1E293B">device</text>
+<rect x="755.8" y="655.0" width="78.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="795.2" y="674.5" font-size="12" text-anchor="middle" fill="#1E293B">login_time</text>
+<rect x="834.5" y="655.0" width="66.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="867.9" y="674.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">user_id</text>
+<line x1="846.5" y1="677.5" x2="889.2" y2="677.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Login_History-->
+<text x="3949.4" y="2038.0" font-size="13" font-weight="700" fill="#1F3A5F">EDUCATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="3949.4" y="2046.0" width="98.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="3998.4" y="2065.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">education_id</text>
+<line x1="3961.4" y1="2068.5" x2="4035.4" y2="2068.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4047.4" y="2046.0" width="98.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4096.4" y="2065.5" font-size="12" text-anchor="middle" fill="#1E293B">field_of_study</text>
+<rect x="4145.4" y="2046.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4184.1" y="2065.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="4222.8" y="2046.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4259.8" y="2065.5" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<rect x="4296.8" y="2046.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4319.8" y="2065.5" font-size="12" text-anchor="middle" fill="#1E293B">gpa</text>
+<rect x="4342.8" y="2046.0" width="97.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4391.5" y="2065.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4354.8" y1="2068.5" x2="4428.1" y2="2068.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4440.1" y="2046.0" width="90.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4485.5" y="2065.5" font-size="12" text-anchor="middle" fill="#B42318">institution_id</text>
+<rect x="4530.9" y="2046.0" width="108.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4585.2" y="2065.5" font-size="12" text-anchor="middle" fill="#B42318">degree_level_id</text>
+<!--table weak:Education-->
+<text x="3989.8" y="1813.0" font-size="13" font-weight="700" fill="#1F3A5F">WORK_EXPERIENCE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="3989.8" y="1821.0" width="104.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4041.8" y="1840.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">experience_id</text>
+<line x1="4001.8" y1="1843.5" x2="4081.8" y2="1843.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4093.8" y="1821.0" width="109.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4148.5" y="1840.5" font-size="12" text-anchor="middle" fill="#1E293B">company_name</text>
+<rect x="4203.2" y="1821.0" width="65.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4235.8" y="1840.5" font-size="12" text-anchor="middle" fill="#1E293B">job_title</text>
+<rect x="4268.5" y="1821.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4307.2" y="1840.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="4345.9" y="1821.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4382.9" y="1840.5" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<rect x="4419.9" y="1821.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4460.9" y="1840.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="4501.9" y="1821.0" width="97.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4550.6" y="1840.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4513.9" y1="1843.5" x2="4587.2" y2="1843.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Work_Experience-->
+<text x="4042.5" y="1888.0" font-size="13" font-weight="700" fill="#1F3A5F">PROJECT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="4042.5" y="1896.0" width="81.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4083.1" y="1915.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">project_id</text>
+<line x1="4054.5" y1="1918.5" x2="4111.8" y2="1918.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4123.8" y="1896.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4146.8" y="1915.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="4169.8" y="1896.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4210.8" y="1915.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="4251.8" y="1896.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4274.8" y="1915.5" font-size="12" text-anchor="middle" fill="#1E293B">url</text>
+<rect x="4297.8" y="1896.0" width="77.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4336.5" y="1915.5" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<rect x="4375.2" y="1896.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4412.2" y="1915.5" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<rect x="4449.2" y="1896.0" width="97.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4497.9" y="1915.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4461.2" y1="1918.5" x2="4534.5" y2="1918.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Project-->
+<text x="4073.4" y="1641.0" font-size="13" font-weight="700" fill="#1F3A5F">REFERENCE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="4073.4" y="1649.0" width="95.4" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4121.1" y="1668.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">reference_id</text>
+<line x1="4085.4" y1="1671.5" x2="4156.8" y2="1671.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="4168.8" y="1649.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4195.8" y="1668.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="4222.8" y="1649.0" width="85.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4265.5" y="1668.5" font-size="12" text-anchor="middle" fill="#1E293B">relationship</text>
+<rect x="4308.2" y="1649.0" width="52.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4334.5" y="1668.5" font-size="12" text-anchor="middle" fill="#1E293B">email</text>
+<rect x="4360.9" y="1649.0" width="57.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4389.6" y="1668.5" font-size="12" text-anchor="middle" fill="#1E293B">phone</text>
+<rect x="4418.2" y="1649.0" width="97.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="4466.9" y="1668.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4430.2" y1="1671.5" x2="4503.6" y2="1671.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Reference-->
+<text x="6083.6" y="1853.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_QUESTION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="6083.6" y="1861.0" width="91.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6129.3" y="1880.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">question_id</text>
+<line x1="6095.6" y1="1883.5" x2="6163.0" y2="1883.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="6175.0" y="1861.0" width="95.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6222.6" y="1880.5" font-size="12" text-anchor="middle" fill="#1E293B">question_text</text>
+<rect x="6270.3" y="1861.0" width="98.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6319.7" y="1880.5" font-size="12" text-anchor="middle" fill="#1E293B">question_type</text>
+<rect x="6369.0" y="1861.0" width="83.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6410.7" y="1880.5" font-size="12" text-anchor="middle" fill="#1E293B">is_required</text>
+<rect x="6452.4" y="1861.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="6482.0" y="1880.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6464.4" y1="1883.5" x2="6499.7" y2="1883.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Job_Question-->
+<text x="8056.0" y="1493.0" font-size="13" font-weight="700" fill="#1F3A5F">APPLICATION_STATUS_HISTORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="8056.0" y="1501.0" width="81.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8096.7" y="1520.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">history_id</text>
+<line x1="8068.0" y1="1523.5" x2="8125.3" y2="1523.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="8137.3" y="1501.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8180.7" y="1520.5" font-size="12" text-anchor="middle" fill="#1E293B">changed_at</text>
+<rect x="8224.0" y="1501.0" width="47.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8247.7" y="1520.5" font-size="12" text-anchor="middle" fill="#1E293B">note</text>
+<rect x="8271.4" y="1501.0" width="104.6" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8323.7" y="1520.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">application_id</text>
+<line x1="8283.4" y1="1523.5" x2="8364.0" y2="1523.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8376.0" y="1501.0" width="72.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8412.0" y="1520.5" font-size="12" text-anchor="middle" fill="#B42318">status_id</text>
+<!--table weak:Application_Status_History-->
+<text x="8043.3" y="1940.0" font-size="13" font-weight="700" fill="#1F3A5F">APPLICATION_ANSWER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="8043.3" y="1948.0" width="82.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8084.7" y="1967.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">answer_id</text>
+<line x1="8055.3" y1="1970.5" x2="8114.0" y2="1970.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="8126.0" y="1948.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8170.3" y="1967.5" font-size="12" text-anchor="middle" fill="#1E293B">answer_text</text>
+<rect x="8214.7" y="1948.0" width="104.6" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8267.0" y="1967.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">application_id</text>
+<line x1="8226.7" y1="1970.5" x2="8307.3" y2="1970.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8319.3" y="1948.0" width="85.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8362.0" y="1967.5" font-size="12" text-anchor="middle" fill="#B42318">question_id</text>
+<rect x="8404.7" y="1948.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="8432.7" y="1967.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<!--table weak:Application_Answer-->
+<text x="9859.7" y="3688.0" font-size="13" font-weight="700" fill="#1F3A5F">ASSESSMENT_QUESTION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="9859.7" y="3696.0" width="91.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9905.4" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">question_id</text>
+<line x1="9871.7" y1="3718.5" x2="9939.0" y2="3718.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9951.0" y="3696.0" width="95.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9998.7" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B">question_text</text>
+<rect x="10046.4" y="3696.0" width="98.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10095.7" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B">question_type</text>
+<rect x="10145.1" y="3696.0" width="98.5" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10194.3" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B">difficulty_level</text>
+<rect x="10243.6" y="3696.0" width="56.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10271.9" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B">marks</text>
+<rect x="10300.2" y="3696.0" width="106.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10353.2" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B">correct_answer</text>
+<rect x="10406.3" y="3696.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10446.6" y="3715.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="10487.0" y="3696.0" width="110.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10542.0" y="3715.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">assessment_id</text>
+<line x1="10499.0" y1="3718.5" x2="10585.0" y2="3718.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Assessment_Question-->
+<text x="10617.0" y="3774.0" font-size="13" font-weight="700" fill="#1F3A5F">ASSESSMENT_ANSWER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="10617.0" y="3782.0" width="82.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10658.3" y="3801.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">answer_id</text>
+<line x1="10629.0" y1="3804.5" x2="10687.7" y2="3804.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="10699.7" y="3782.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10744.0" y="3801.5" font-size="12" text-anchor="middle" fill="#1E293B">answer_text</text>
+<rect x="10788.3" y="3782.0" width="109.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10843.0" y="3801.5" font-size="12" text-anchor="middle" fill="#1E293B">marks_awarded</text>
+<rect x="10897.7" y="3782.0" width="76.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10935.7" y="3801.5" font-size="12" text-anchor="middle" fill="#1E293B">is_correct</text>
+<rect x="10973.7" y="3782.0" width="92.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="11020.1" y="3801.5" font-size="12" text-anchor="middle" fill="#1E293B">submitted_at</text>
+<rect x="11066.4" y="3782.0" width="84.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="11108.8" y="3801.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">attempt_id</text>
+<line x1="11078.4" y1="3804.5" x2="11139.1" y2="3804.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="11151.1" y="3782.0" width="85.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="11193.8" y="3801.5" font-size="12" text-anchor="middle" fill="#B42318">question_id</text>
+<rect x="11236.5" y="3782.0" width="104.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="11288.5" y="3801.5" font-size="12" text-anchor="middle" fill="#B42318">assessment_id</text>
+<!--table weak:Assessment_Answer-->
+<text x="10222.9" y="3237.0" font-size="13" font-weight="700" fill="#1F3A5F">INTERVIEW_FEEDBACK<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="10222.9" y="3245.0" width="93.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10269.6" y="3264.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">feedback_id</text>
+<line x1="10234.9" y1="3267.5" x2="10304.3" y2="3267.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="10316.3" y="3245.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10343.3" y="3264.5" font-size="12" text-anchor="middle" fill="#1E293B">rating</text>
+<rect x="10370.3" y="3245.0" width="79.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10410.0" y="3264.5" font-size="12" text-anchor="middle" fill="#1E293B">comments</text>
+<rect x="10449.6" y="3245.0" width="113.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10506.3" y="3264.5" font-size="12" text-anchor="middle" fill="#1E293B">recommendation</text>
+<rect x="10563.0" y="3245.0" width="93.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10609.7" y="3264.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">interview_id</text>
+<line x1="10575.0" y1="3267.5" x2="10644.3" y2="3267.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="10656.3" y="3245.0" width="84.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="10698.4" y="3264.5" font-size="12" text-anchor="middle" fill="#B42318">recruiter_id</text>
+<!--table weak:Interview_Feedback-->
+<text x="9669.7" y="936.0" font-size="13" font-weight="700" fill="#1F3A5F">TICKET_REPLY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="9669.7" y="944.0" width="70.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9704.7" y="963.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">reply_id</text>
+<line x1="9681.7" y1="966.5" x2="9727.7" y2="966.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9739.7" y="944.0" width="50.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9764.7" y="963.5" font-size="12" text-anchor="middle" fill="#1E293B">body</text>
+<rect x="9789.7" y="944.0" width="63.3" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9821.4" y="963.5" font-size="12" text-anchor="middle" fill="#1E293B">sent_at</text>
+<rect x="9853.0" y="944.0" width="72.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9889.4" y="963.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">ticket_id</text>
+<line x1="9865.0" y1="966.5" x2="9913.7" y2="966.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="9925.7" y="944.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="9957.4" y="963.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table weak:Ticket_Reply-->
+<text x="4675.5" y="1214.0" font-size="13" font-weight="700" fill="#475569">JOB_ALERT_KEYWORD<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="4675.5" y="1222.0" width="66.7" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="4708.8" y="1241.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">alert_id</text>
+<line x1="4687.5" y1="1244.5" x2="4730.2" y2="1244.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4742.2" y="1222.0" width="72.7" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="4778.5" y="1241.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">keyword</text>
+<line x1="4754.2" y1="1244.5" x2="4802.8" y2="1244.5" stroke="#1E293B" stroke-width="1.2"/>
+<!--table attribute:Job_Alert_Keyword-->
+<text x="9710.0" y="699.0" font-size="13" font-weight="700" fill="#475569">MESSAGE_ATTACHMENT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="9710.0" y="707.0" width="92.7" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="9756.4" y="726.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">message_id</text>
+<line x1="9722.0" y1="729.5" x2="9790.7" y2="729.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="9802.7" y="707.0" width="73.3" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="9839.4" y="726.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">file_path</text>
+<line x1="9814.7" y1="729.5" x2="9864.0" y2="729.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="9876.0" y="707.0" width="72.7" height="30" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/>
+<text x="9912.4" y="726.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">file_type</text>
+<line x1="9888.0" y1="729.5" x2="9936.7" y2="729.5" stroke="#1E293B" stroke-width="1.2"/>
+<!--table attribute:Message_Attachment-->
+<text x="664.8" y="442.0" font-size="13" font-weight="700" fill="#9A4A0B">USER_ROLE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="664.8" y="450.0" width="66.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="698.2" y="469.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">user_id</text>
+<line x1="676.8" y1="472.5" x2="719.5" y2="472.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="731.5" y="450.0" width="60.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="761.5" y="469.5" font-size="12" text-anchor="middle" fill="#B42318">role_id</text>
+<!--table relationship:User_Role-->
+<text x="4203.5" y="890.0" font-size="13" font-weight="700" fill="#9A4A0B">CANDIDATE_ADDRESS<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="4203.5" y="898.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4252.1" y="917.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4215.5" y1="920.5" x2="4288.8" y2="920.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4300.8" y="898.0" width="82.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4342.1" y="917.5" font-size="12" text-anchor="middle" fill="#B42318">address_id</text>
+<!--table relationship:Candidate_Address-->
+<text x="4198.8" y="1566.0" font-size="13" font-weight="700" fill="#9A4A0B">CANDIDATE_COUNTRY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="4198.8" y="1574.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4247.5" y="1593.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4210.8" y1="1596.5" x2="4284.1" y2="1596.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4296.1" y="1574.0" width="94.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4343.2" y="1593.5" font-size="12" text-anchor="middle" fill="#B42318">nationality_id</text>
+<!--table relationship:Candidate_Country-->
+<text x="4215.9" y="2464.0" font-size="13" font-weight="700" fill="#9A4A0B">INSTITUTION_CITY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="4215.9" y="2472.0" width="99.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4265.5" y="2491.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">institution_id</text>
+<line x1="4227.9" y1="2494.5" x2="4303.1" y2="2494.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4315.1" y="2472.0" width="58.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4344.2" y="2491.5" font-size="12" text-anchor="middle" fill="#B42318">city_id</text>
+<!--table relationship:Institution_City-->
+<text x="4202.4" y="2710.0" font-size="13" font-weight="700" fill="#9A4A0B">SKILL_SKILL_CATEGORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="4202.4" y="2718.0" width="64.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4234.7" y="2737.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">skill_id</text>
+<line x1="4214.4" y1="2740.5" x2="4255.0" y2="2740.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4267.0" y="2718.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4310.0" y="2737.5" font-size="12" text-anchor="middle" fill="#B42318">category_id</text>
+<!--table relationship:Skill_Skill_Category-->
+<text x="6196.5" y="2238.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_RECRUITER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6196.5" y="2246.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6226.2" y="2265.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6208.5" y1="2268.5" x2="6243.8" y2="2268.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6255.8" y="2246.0" width="84.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6297.8" y="2265.5" font-size="12" text-anchor="middle" fill="#B42318">recruiter_id</text>
+<!--table relationship:Job_Posting_Recruiter-->
+<text x="6202.7" y="2589.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_BRANCH<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6202.7" y="2597.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6232.3" y="2616.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6214.7" y1="2619.5" x2="6250.0" y2="2619.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6262.0" y="2597.0" width="76.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6300.3" y="2616.5" font-size="12" text-anchor="middle" fill="#B42318">branch_id</text>
+<!--table relationship:Job_Posting_Branch-->
+<text x="6181.7" y="2153.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_JOB_CATEGORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6181.7" y="2161.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6211.4" y="2180.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6193.7" y1="2183.5" x2="6229.0" y2="2183.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6241.0" y="2161.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6284.0" y="2180.5" font-size="12" text-anchor="middle" fill="#B42318">category_id</text>
+<!--table relationship:Job_Posting_Job_Category-->
+<text x="6167.7" y="1585.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_EMPLOYMENT_TYPE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6167.7" y="1593.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6197.4" y="1612.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6179.7" y1="1615.5" x2="6215.1" y2="1615.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6227.1" y="1593.0" width="62.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6258.4" y="1612.5" font-size="12" text-anchor="middle" fill="#B42318">type_id</text>
+<!--table relationship:Job_Posting_Employment_Type-->
+<text x="6170.1" y="2888.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_EXPERIENCE_LEVEL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6170.1" y="2896.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6199.8" y="2915.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6182.1" y1="2918.5" x2="6217.4" y2="2918.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6229.4" y="2896.0" width="64.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6261.8" y="2915.5" font-size="12" text-anchor="middle" fill="#B42318">level_id</text>
+<!--table relationship:Job_Posting_Experience_Level-->
+<text x="6196.5" y="2057.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_CURRENCY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6196.5" y="2065.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6226.2" y="2084.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6208.5" y1="2087.5" x2="6243.8" y2="2087.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6255.8" y="2065.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6298.8" y="2084.5" font-size="12" text-anchor="middle" fill="#B42318">currency_id</text>
+<!--table relationship:Job_Posting_Currency-->
+<text x="4659.6" y="1299.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_ALERT_JOB_CATEGORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="4659.6" y="1307.0" width="66.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4692.9" y="1326.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">alert_id</text>
+<line x1="4671.6" y1="1329.5" x2="4714.3" y2="1329.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4726.3" y="1307.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4769.3" y="1326.5" font-size="12" text-anchor="middle" fill="#B42318">category_id</text>
+<!--table relationship:Job_Alert_Job_Category-->
+<text x="4690.7" y="2539.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_ALERT_CITY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="4690.7" y="2547.0" width="66.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4724.0" y="2566.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">alert_id</text>
+<line x1="4702.7" y1="2569.5" x2="4745.3" y2="2569.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4757.3" y="2547.0" width="58.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4786.3" y="2566.5" font-size="12" text-anchor="middle" fill="#B42318">city_id</text>
+<!--table relationship:Job_Alert_City-->
+<text x="2065.0" y="2544.0" font-size="13" font-weight="700" fill="#9A4A0B">COMPANY_INDUSTRY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="2065.0" y="2552.0" width="94.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2112.0" y="2571.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">company_id</text>
+<line x1="2077.0" y1="2574.5" x2="2147.0" y2="2574.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2159.0" y="2552.0" width="82.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2200.0" y="2571.5" font-size="12" text-anchor="middle" fill="#B42318">industry_id</text>
+<!--table relationship:Company_Industry-->
+<text x="2509.6" y="2748.0" font-size="13" font-weight="700" fill="#9A4A0B">RECRUITER_DEPARTMENT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="2509.6" y="2756.0" width="90.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2554.6" y="2775.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">recruiter_id</text>
+<line x1="2521.6" y1="2778.5" x2="2587.6" y2="2778.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2599.6" y="2756.0" width="100.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2650.0" y="2775.5" font-size="12" text-anchor="middle" fill="#B42318">department_id</text>
+<!--table relationship:Recruiter_Department-->
+<text x="2485.8" y="2372.0" font-size="13" font-weight="700" fill="#9A4A0B">COMPANY_VERIFICATION_ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="2485.8" y="2380.0" width="105.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2538.5" y="2399.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">verification_id</text>
+<line x1="2497.8" y1="2402.5" x2="2579.1" y2="2402.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2591.1" y="2380.0" width="82.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2632.1" y="2399.5" font-size="12" text-anchor="middle" fill="#B42318">verified_by</text>
+<!--table relationship:Company_Verification_Admin-->
+<text x="2509.4" y="2150.0" font-size="13" font-weight="700" fill="#9A4A0B">TALENT_POOL_RECRUITER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="2509.4" y="2158.0" width="66.6" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2542.7" y="2177.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">pool_id</text>
+<line x1="2521.4" y1="2180.5" x2="2564.0" y2="2180.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2576.0" y="2158.0" width="83.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2617.7" y="2177.5" font-size="12" text-anchor="middle" fill="#B42318">created_by</text>
+<!--table relationship:Talent_Pool_Recruiter-->
+<text x="6531.7" y="2963.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_REPORT_ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="6531.7" y="2971.0" width="76.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6569.7" y="2990.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">report_id</text>
+<line x1="6543.7" y1="2993.5" x2="6595.7" y2="2993.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6607.7" y="2971.0" width="91.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6653.4" y="2990.5" font-size="12" text-anchor="middle" fill="#B42318">reviewed_by</text>
+<!--table relationship:Job_Report_Admin-->
+<text x="8157.7" y="2101.0" font-size="13" font-weight="700" fill="#9A4A0B">APPLICATION_RESUME<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="8157.7" y="2109.0" width="104.6" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8210.0" y="2128.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">application_id</text>
+<line x1="8169.7" y1="2131.5" x2="8250.4" y2="2131.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8262.4" y="2109.0" width="80.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8302.4" y="2128.5" font-size="12" text-anchor="middle" fill="#B42318">resume_id</text>
+<!--table relationship:Application_Resume-->
+<text x="8122.0" y="1843.0" font-size="13" font-weight="700" fill="#9A4A0B">APPLICATION_APPLICATION_SOURCE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="8122.0" y="1851.0" width="104.6" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8174.3" y="1870.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">application_id</text>
+<line x1="8134.0" y1="1873.5" x2="8214.6" y2="1873.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8226.6" y="1851.0" width="76.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8264.6" y="1870.5" font-size="12" text-anchor="middle" fill="#B42318">source_id</text>
+<!--table relationship:Application_Application_Source-->
+<text x="8489.4" y="1590.0" font-size="13" font-weight="700" fill="#9A4A0B">APPLICATION_STATUS_HISTORY_USER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="8489.4" y="1598.0" width="81.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8530.1" y="1617.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">history_id</text>
+<line x1="8501.4" y1="1620.5" x2="8558.8" y2="1620.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8570.8" y="1598.0" width="104.6" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8623.1" y="1617.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">application_id</text>
+<line x1="8582.8" y1="1620.5" x2="8663.4" y2="1620.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8675.4" y="1598.0" width="89.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8720.1" y="1617.5" font-size="12" text-anchor="middle" fill="#B42318">changed_by</text>
+<!--table relationship:Application_Status_History_User-->
+<text x="8508.6" y="2015.0" font-size="13" font-weight="700" fill="#9A4A0B">REJECTION_REASON_RECRUITER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="8508.6" y="2023.0" width="80.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8548.9" y="2042.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">reason_id</text>
+<line x1="8520.6" y1="2045.5" x2="8577.2" y2="2045.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="8589.2" y="2023.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="8632.3" y="2042.5" font-size="12" text-anchor="middle" fill="#B42318">rejected_by</text>
+<!--table relationship:Rejection_Reason_Recruiter-->
+<text x="10110.3" y="3795.0" font-size="13" font-weight="700" fill="#9A4A0B">ASSESSMENT_TEMPLATE_USER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="10110.3" y="3803.0" width="110.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10165.3" y="3822.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">assessment_id</text>
+<line x1="10122.3" y1="3825.5" x2="10208.3" y2="3825.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="10220.3" y="3803.0" width="83.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10262.0" y="3822.5" font-size="12" text-anchor="middle" fill="#B42318">created_by</text>
+<!--table relationship:Assessment_Template_User-->
+<text x="10396.6" y="2743.0" font-size="13" font-weight="700" fill="#9A4A0B">INTERVIEW_BRANCH<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="10396.6" y="2751.0" width="93.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10443.3" y="2770.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">interview_id</text>
+<line x1="10408.6" y1="2773.5" x2="10478.0" y2="2773.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="10490.0" y="2751.0" width="76.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10528.3" y="2770.5" font-size="12" text-anchor="middle" fill="#B42318">branch_id</text>
+<!--table relationship:Interview_Branch-->
+<text x="9771.4" y="3001.0" font-size="13" font-weight="700" fill="#9A4A0B">OFFER_CURRENCY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="9771.4" y="3009.0" width="68.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9805.4" y="3028.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">offer_id</text>
+<line x1="9783.4" y1="3031.5" x2="9827.4" y2="3031.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="9839.4" y="3009.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9882.5" y="3028.5" font-size="12" text-anchor="middle" fill="#B42318">currency_id</text>
+<!--table relationship:Offer_Currency-->
+<text x="9771.4" y="3087.0" font-size="13" font-weight="700" fill="#9A4A0B">OFFER_RECRUITER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="9771.4" y="3095.0" width="68.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9805.4" y="3114.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">offer_id</text>
+<line x1="9783.4" y1="3117.5" x2="9827.4" y2="3117.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="9839.4" y="3095.0" width="78.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9878.5" y="3114.5" font-size="12" text-anchor="middle" fill="#B42318">issued_by</text>
+<!--table relationship:Offer_Recruiter-->
+<text x="9732.9" y="402.0" font-size="13" font-weight="700" fill="#9A4A0B">MESSAGE_APPLICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="9732.9" y="410.0" width="92.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9779.2" y="429.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">message_id</text>
+<line x1="9744.9" y1="432.5" x2="9813.6" y2="432.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="9825.6" y="410.0" width="97.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9874.3" y="429.5" font-size="12" text-anchor="middle" fill="#B42318">application_id</text>
+<!--table relationship:Message_Application-->
+<text x="9728.3" y="1021.0" font-size="13" font-weight="700" fill="#9A4A0B">SUPPORT_TICKET_ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="9728.3" y="1029.0" width="72.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9764.7" y="1048.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">ticket_id</text>
+<line x1="9740.3" y1="1051.5" x2="9789.0" y2="1051.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="9801.0" y="1029.0" width="127.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="9864.7" y="1048.5" font-size="12" text-anchor="middle" fill="#B42318">assigned_admin_id</text>
+<!--table relationship:Support_Ticket_Admin-->
+<text x="3572.2" y="3055.0" font-size="13" font-weight="700" fill="#9A4A0B">SUBSCRIPTION_PLAN_CURRENCY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="3572.2" y="3063.0" width="66.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="3605.2" y="3082.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">plan_id</text>
+<line x1="3584.2" y1="3085.5" x2="3626.2" y2="3085.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="3638.2" y="3063.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="3681.2" y="3082.5" font-size="12" text-anchor="middle" fill="#B42318">currency_id</text>
+<!--table relationship:Subscription_Plan_Currency-->
+<text x="603.2" y="282.0" font-size="13" font-weight="700" fill="#9A4A0B">ROLE_PERMISSION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="603.2" y="290.0" width="63.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="634.8" y="309.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">role_id</text>
+<line x1="615.2" y1="312.5" x2="654.5" y2="312.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="666.5" y="290.0" width="105.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="719.2" y="309.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">permission_id</text>
+<line x1="678.5" y1="312.5" x2="759.8" y2="312.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="771.8" y="290.0" width="81.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="812.5" y="309.5" font-size="12" text-anchor="middle" fill="#1E293B">granted_at</text>
+<!--table relationship:Role_Permission-->
+<text x="4105.1" y="2368.0" font-size="13" font-weight="700" fill="#9A4A0B">CANDIDATE_SKILL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="4105.1" y="2376.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4153.8" y="2395.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4117.1" y1="2398.5" x2="4190.5" y2="2398.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4202.5" y="2376.0" width="64.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4234.8" y="2395.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">skill_id</text>
+<line x1="4214.5" y1="2398.5" x2="4255.1" y2="2398.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4267.1" y="2376.0" width="81.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4307.8" y="2395.5" font-size="12" text-anchor="middle" fill="#1E293B">proficiency</text>
+<rect x="4348.5" y="2376.0" width="135.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4416.2" y="2395.5" font-size="12" text-anchor="middle" fill="#1E293B">years_of_experience</text>
+<!--table relationship:Candidate_Skill-->
+<text x="4059.1" y="2123.0" font-size="13" font-weight="700" fill="#9A4A0B">CANDIDATE_CERTIFICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="4059.1" y="2131.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4107.8" y="2150.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4071.1" y1="2153.5" x2="4144.5" y2="2153.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4156.5" y="2131.0" width="109.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4211.1" y="2150.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">certification_id</text>
+<line x1="4168.5" y1="2153.5" x2="4253.8" y2="2153.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4265.8" y="2131.0" width="82.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4306.8" y="2150.5" font-size="12" text-anchor="middle" fill="#1E293B">issue_date</text>
+<rect x="4347.8" y="2131.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4390.8" y="2150.5" font-size="12" text-anchor="middle" fill="#1E293B">expiry_date</text>
+<rect x="4433.8" y="2131.0" width="96.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4481.9" y="2150.5" font-size="12" text-anchor="middle" fill="#1E293B">credential_url</text>
+<!--table relationship:Candidate_Certification-->
+<text x="4142.5" y="1480.0" font-size="13" font-weight="700" fill="#9A4A0B">CANDIDATE_LANGUAGE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="4142.5" y="1488.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4191.2" y="1507.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4154.5" y1="1510.5" x2="4227.8" y2="1510.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4239.8" y="1488.0" width="94.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4286.8" y="1507.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">language_id</text>
+<line x1="4251.8" y1="1510.5" x2="4321.8" y2="1510.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4333.8" y="1488.0" width="112.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4390.2" y="1507.5" font-size="12" text-anchor="middle" fill="#1E293B">proficiency_level</text>
+<!--table relationship:Candidate_Language-->
+<text x="4087.8" y="1394.0" font-size="13" font-weight="700" fill="#9A4A0B">CANDIDATE_CONNECTION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 7</tspan></text>
+<rect x="4087.8" y="1402.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4136.5" y="1421.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4099.8" y1="1424.5" x2="4173.2" y2="1424.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4185.2" y="1402.0" width="164.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4267.2" y="1421.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">connected_candidate_id</text>
+<line x1="4197.2" y1="1424.5" x2="4337.2" y2="1424.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4349.2" y="1402.0" width="56.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4377.2" y="1421.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="4405.2" y="1402.0" width="96.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4453.2" y="1421.5" font-size="12" text-anchor="middle" fill="#1E293B">connected_at</text>
+<!--table relationship:Candidate_Connection-->
+<text x="4179.8" y="1727.0" font-size="13" font-weight="700" fill="#9A4A0B">SAVED_JOB<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="4179.8" y="1735.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4228.5" y="1754.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4191.8" y1="1757.5" x2="4265.2" y2="1757.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4277.2" y="1735.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4306.8" y="1754.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="4289.2" y1="1757.5" x2="4324.5" y2="1757.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4336.5" y="1735.0" width="72.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4372.8" y="1754.5" font-size="12" text-anchor="middle" fill="#1E293B">saved_at</text>
+<!--table relationship:Saved_Job-->
+<text x="4156.5" y="977.0" font-size="13" font-weight="700" fill="#9A4A0B">FOLLOW_COMPANY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="4156.5" y="985.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4205.2" y="1004.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="4168.5" y1="1007.5" x2="4241.8" y2="1007.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4253.8" y="985.0" width="94.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4300.8" y="1004.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">company_id</text>
+<line x1="4265.8" y1="1007.5" x2="4335.8" y2="1007.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="4347.8" y="985.0" width="84.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="4390.2" y="1004.5" font-size="12" text-anchor="middle" fill="#1E293B">followed_at</text>
+<!--table relationship:Follow_Company-->
+<text x="2066.5" y="1903.0" font-size="13" font-weight="700" fill="#9A4A0B">COMPANY_BENEFIT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="2066.5" y="1911.0" width="94.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2113.5" y="1930.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">company_id</text>
+<line x1="2078.5" y1="1933.5" x2="2148.5" y2="1933.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2160.5" y="1911.0" width="80.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2200.8" y="1930.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">benefit_id</text>
+<line x1="2172.5" y1="1933.5" x2="2229.2" y2="1933.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table relationship:Company_Benefit-->
+<text x="2450.6" y="2064.0" font-size="13" font-weight="700" fill="#9A4A0B">TALENT_POOL_CANDIDATE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 6</tspan></text>
+<rect x="2450.6" y="2072.0" width="66.6" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2483.9" y="2091.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">pool_id</text>
+<line x1="2462.6" y1="2094.5" x2="2505.2" y2="2094.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2517.2" y="2072.0" width="97.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2565.9" y="2091.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">candidate_id</text>
+<line x1="2529.2" y1="2094.5" x2="2602.5" y2="2094.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="2614.5" y="2072.0" width="76.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2652.9" y="2091.5" font-size="12" text-anchor="middle" fill="#B42318">added_by</text>
+<rect x="2691.2" y="2072.0" width="74.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="2728.2" y="2091.5" font-size="12" text-anchor="middle" fill="#1E293B">added_at</text>
+<!--table relationship:Talent_Pool_Candidate-->
+<text x="6140.3" y="1972.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_SKILL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="6140.3" y="1980.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6170.0" y="1999.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6152.3" y1="2002.5" x2="6187.6" y2="2002.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6199.6" y="1980.0" width="64.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6232.0" y="1999.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">skill_id</text>
+<line x1="6211.6" y1="2002.5" x2="6252.3" y2="2002.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6264.3" y="1980.0" width="83.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6306.0" y="1999.5" font-size="12" text-anchor="middle" fill="#1E293B">is_required</text>
+<rect x="6347.7" y="1980.0" width="107.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6401.3" y="1999.5" font-size="12" text-anchor="middle" fill="#1E293B">min_proficiency</text>
+<!--table relationship:Job_Skill-->
+<text x="6227.7" y="1778.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_BENEFIT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="6227.7" y="1786.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6257.3" y="1805.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6239.7" y1="1808.5" x2="6275.0" y2="1808.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6287.0" y="1786.0" width="80.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6327.3" y="1805.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">benefit_id</text>
+<line x1="6299.0" y1="1808.5" x2="6355.7" y2="1808.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table relationship:Job_Benefit-->
+<text x="6238.4" y="2408.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_TAG<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="6238.4" y="2416.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6268.0" y="2435.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="6250.4" y1="2438.5" x2="6285.7" y2="2438.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="6297.7" y="2416.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="6327.3" y="2435.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">tag_id</text>
+<line x1="6309.7" y1="2438.5" x2="6345.0" y2="2438.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table relationship:Job_Tag-->
+<text x="10350.0" y="2829.0" font-size="13" font-weight="700" fill="#9A4A0B">INTERVIEW_PANEL<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="10350.0" y="2837.0" width="93.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10396.6" y="2856.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">interview_id</text>
+<line x1="10362.0" y1="2859.5" x2="10431.3" y2="2859.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="10443.3" y="2837.0" width="90.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10488.3" y="2856.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">recruiter_id</text>
+<line x1="10455.3" y1="2859.5" x2="10521.3" y2="2859.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="10533.3" y="2837.0" width="80.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="10573.3" y="2856.5" font-size="12" text-anchor="middle" fill="#1E293B">panel_role</text>
+<!--table relationship:Interview_Panel-->
+</g>
+<g transform="translate(11418,106)">
+<rect width="350" height="754" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="18" y="32" font-size="16" font-weight="700" fill="#1F3A5F">Legend</text>
+<text x="18" y="66" font-size="12" font-weight="700" fill="#64748B">TABLE COLOURS (SAME AS THE ERD)</text>
+<g transform="translate(18,80)"><rect x="0" y="4" width="46" height="22" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#1F3A5F" stroke-width="1.3"/></g>
+<text x="124" y="95" font-size="12.5" fill="#1E293B">Table from an entity</text>
+<text x="124" y="110" font-size="10.5" fill="#64748B">Step 1 regular entity, Step 2 weak entity</text>
+<g transform="translate(18,122)"><rect x="0" y="4" width="46" height="22" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#D9771E" stroke-width="1.3"/></g>
+<text x="124" y="137" font-size="12.5" fill="#1E293B">Table from a relationship</text>
+<text x="124" y="152" font-size="10.5" fill="#64748B">Steps 4 (optional N side), 5, 6, 7 (M:N)</text>
+<g transform="translate(18,164)"><rect x="0" y="4" width="46" height="22" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/></g>
+<text x="124" y="179" font-size="12.5" fill="#1E293B">Table from an attribute</text>
+<text x="124" y="194" font-size="10.5" fill="#64748B">Step 1 multivalued / complex attribute</text>
+<g transform="translate(18,206)"><rect x="0" y="4" width="46" height="22" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+<text x="124" y="221" font-size="12.5" fill="#1E293B">Table of another module</text>
+<text x="124" y="236" font-size="10.5" fill="#64748B">only its key and linked columns are shown</text>
+<text x="18" y="256" font-size="12" font-weight="700" fill="#64748B">COLUMNS AND KEYS</text>
+<g transform="translate(18,270)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" font-weight="700" text-anchor="middle">emp_id</text><line x1="27" y1="21" x2="65" y2="21" stroke="#1E293B" stroke-width="1.2"/></g>
+<text x="124" y="285" font-size="12.5" fill="#1E293B">Primary key (PK)</text><text x="124" y="300" font-size="10.5" fill="#64748B">underlined; several = composite PK</text>
+<g transform="translate(18,312)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" text-anchor="middle" fill="#B42318">dept_id</text></g>
+<text x="124" y="327" font-size="12.5" fill="#1E293B">Foreign key (FK)</text><text x="124" y="342" font-size="10.5" fill="#64748B">in red</text>
+<g transform="translate(18,354)"><path d="M8,26 V12 H84 V4" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#ah)"/></g>
+<text x="124" y="369" font-size="12.5" fill="#1E293B">Reference</text><text x="124" y="384" font-size="10.5" fill="#64748B">arrow from FK to the PK it refers to</text>
+<text x="18" y="408" font-size="12" font-weight="700" fill="#64748B">MAPPING STEPS</text>
+<circle cx="30" cy="430" r="10" fill="#1F3A5F"/><text x="30" y="434" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="50" y="434" font-size="11.5" fill="#1E293B">Regular entity → table; composite → its</text>
+<text x="50" y="449" font-size="11.5" fill="#1E293B">parts; multivalued / complex → new</text>
+<text x="50" y="464" font-size="11.5" fill="#1E293B">table; derived → not stored</text>
+<circle cx="30" cy="487" r="10" fill="#1F3A5F"/><text x="30" y="491" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="50" y="491" font-size="11.5" fill="#1E293B">Weak entity → table; PK = partial key +</text>
+<text x="50" y="506" font-size="11.5" fill="#1E293B">owner PK</text>
+<circle cx="30" cy="529" r="10" fill="#1F3A5F"/><text x="30" y="533" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="50" y="533" font-size="11.5" fill="#1E293B">1:1 → FK in the mandatory side (merge if</text>
+<text x="50" y="548" font-size="11.5" fill="#1E293B">both mandatory, 3rd table if both</text>
+<text x="50" y="563" font-size="11.5" fill="#1E293B">optional)</text>
+<circle cx="30" cy="586" r="10" fill="#1F3A5F"/><text x="30" y="590" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="50" y="590" font-size="11.5" fill="#1E293B">1:N → FK in the N side if mandatory; if</text>
+<text x="50" y="605" font-size="11.5" fill="#1E293B">optional → 3rd table, PK = N-side PK</text>
+<circle cx="30" cy="628" r="10" fill="#1F3A5F"/><text x="30" y="632" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="50" y="632" font-size="11.5" fill="#1E293B">M:N → new table, PK = PKx + PKy, +</text>
+<text x="50" y="647" font-size="11.5" fill="#1E293B">relationship attributes</text>
+<circle cx="30" cy="670" r="10" fill="#1F3A5F"/><text x="30" y="674" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="50" y="674" font-size="11.5" fill="#1E293B">N-ary → new table with FKs to all</text>
+<text x="50" y="689" font-size="11.5" fill="#1E293B">parents, + attributes</text>
+<circle cx="30" cy="712" r="10" fill="#1F3A5F"/><text x="30" y="716" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<text x="50" y="716" font-size="11.5" fill="#1E293B">Unary → recursive FK; unary M:N → new</text>
+<text x="50" y="731" font-size="11.5" fill="#1E293B">table</text>
+</g>
+</svg>

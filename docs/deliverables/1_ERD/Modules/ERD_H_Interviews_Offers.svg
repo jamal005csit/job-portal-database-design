@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2384" height="1276" viewBox="0 0 2384 1276" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1F3A5F">Job Portal ERD  ·  Module H: Interviews &amp; Offers</text>
+<text x="30" y="72" font-size="14" fill="#64748B">5 entities of this module  ·  11 relationships  ·  grey boxes are entities from other modules</text>
+<line x1="30" y1="84" x2="2354" y2="84" stroke="#E2E8F0" stroke-width="1.5"/>
+<g transform="translate(0,96)">
+<path d="M205.4,166.0 L206.4,166.0 L228.4,166.0 L228.4,199.0 L279.7,199.0 L280.7,198.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M364.7,198.0 L365.7,199.0 L412.9,199.0 L412.9,341.0 L438.9,341.0 L499.6,341.0" fill="none" stroke="#3B4A5E" stroke-width="4.8"/>
+<path d="M364.7,198.0 L365.7,199.0 L412.9,199.0 L412.9,341.0 L438.9,341.0 L499.6,341.0" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M190.1,377.0 L206.4,377.0 L228.4,377.0 L228.4,363.0 L279.7,363.0 L280.7,362.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M364.7,362.0 L365.7,363.0 L438.9,363.0 L499.6,363.0" fill="none" stroke="#3B4A5E" stroke-width="4.8"/>
+<path d="M364.7,362.0 L365.7,363.0 L438.9,363.0 L499.6,363.0" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M205.4,241.0 L206.4,241.0 L228.4,241.0 L228.4,281.0 L279.7,281.0 L280.7,280.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M364.7,280.0 L365.7,281.0 L402.9,281.0 L402.9,352.0 L438.9,352.0 L499.6,352.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M623.6,368.0 L684.3,368.0 L706.3,368.0 L706.3,486.0 L228.4,486.0 L228.4,445.0 L264.4,445.0 L265.4,444.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M379.9,444.0 L380.9,445.0 L402.9,445.0 L402.9,374.0 L438.9,374.0 L499.6,374.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M623.6,357.0 L684.3,357.0 L706.3,357.0 L706.3,362.0 L753.9,362.0 L754.9,361.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M853.0,361.0 L854.0,362.0 L1255.9,362.0 L1291.4,362.0" fill="none" stroke="#3B4A5E" stroke-width="4.8"/>
+<path d="M853.0,361.0 L854.0,362.0 L1255.9,362.0 L1291.4,362.0" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M1048.6,236.0 L1049.6,236.0 L1071.6,236.0 L1071.6,321.0 L1109.7,321.0 L1110.7,320.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M1194.7,320.0 L1195.7,321.0 L1219.9,321.0 L1219.9,351.0 L1255.9,351.0 L1291.4,351.0" fill="none" stroke="#3B4A5E" stroke-width="4.8"/>
+<path d="M1194.7,320.0 L1195.7,321.0 L1219.9,321.0 L1219.9,351.0 L1255.9,351.0 L1291.4,351.0" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M205.4,155.0 L206.4,155.0 L518.6,155.0 L519.6,154.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M603.6,154.0 L604.6,155.0 L1255.9,155.0 L1316.4,155.0" fill="none" stroke="#3B4A5E" stroke-width="4.8"/>
+<path d="M603.6,154.0 L604.6,155.0 L1255.9,155.0 L1316.4,155.0" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M1048.6,114.0 L1049.6,114.0 L1109.7,114.0 L1110.7,113.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M1194.7,113.0 L1195.7,114.0 L1219.9,114.0 L1219.9,144.0 L1255.9,144.0 L1316.4,144.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M1048.6,225.0 L1049.6,225.0 L1107.6,225.0 L1108.6,224.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M1196.9,224.0 L1197.9,225.0 L1219.9,225.0 L1219.9,166.0 L1255.9,166.0 L1316.4,166.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M1440.4,155.0 L1501.0,155.0 L1559.0,155.0 L1560.0,154.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M1644.0,154.0 L1645.0,155.0 L1703.0,155.0 L1753.3,155.0" fill="none" stroke="#3B4A5E" stroke-width="4.8"/>
+<path d="M1644.0,154.0 L1645.0,155.0 L1703.0,155.0 L1753.3,155.0" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M623.6,346.0 L684.3,346.0 L706.3,346.0 L706.3,230.0 L742.3,230.0 L743.3,229.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<path d="M864.6,229.0 L865.6,230.0 L923.6,230.0 L924.6,230.0" fill="none" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="117.7" y1="326.0" x2="117.7" y2="354.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="117.7" cy="312.0" rx="36.4" ry="14.0" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="117.7" y="316.2" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">round_id</text>
+<line x1="92.0" y1="318.8" x2="143.4" y2="318.8" stroke="#1E293B" stroke-width="1.1"/>
+<!--attr key:round_id-->
+<line x1="66.0" y1="428.0" x2="93.6" y2="400.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="66.0" cy="442.0" rx="28.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="66.0" y="446.2" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<!--attr simple:name-->
+<line x1="151.7" y1="428.0" x2="141.8" y2="400.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="151.7" cy="442.0" rx="45.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="151.7" y="446.2" font-size="12" text-anchor="middle" fill="#1E293B">round_order</text>
+<!--attr simple:round_order-->
+<rect x="45.3" y="354.0" width="144.9" height="46.0" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="117.7" y="382.0" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">Interview Round</text>
+<!--entity strong:Interview_Round-->
+<line x1="492.6" y1="291.0" x2="530.6" y2="319.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="492.6" cy="277.0" rx="44.7" ry="14.0" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="492.6" y="281.2" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">interview_id</text>
+<line x1="457.9" y1="283.8" x2="527.3" y2="283.8" stroke="#1E293B" stroke-width="1.1"/>
+<!--attr key:interview_id-->
+<line x1="577.3" y1="291.0" x2="561.6" y2="319.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="577.3" cy="277.0" rx="28.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="577.3" y="281.2" font-size="12" text-anchor="middle" fill="#1E293B">mode</text>
+<!--attr simple:mode-->
+<line x1="646.3" y1="291.0" x2="592.6" y2="319.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="646.3" cy="277.0" rx="29.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="646.3" y="281.2" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<!--attr simple:status-->
+<line x1="508.9" y1="423.0" x2="541.0" y2="395.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="508.9" cy="437.0" rx="48.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="508.9" y="441.2" font-size="12" text-anchor="middle" fill="#1E293B">scheduled_at</text>
+<!--attr simple:scheduled_at-->
+<line x1="616.3" y1="423.0" x2="582.3" y2="395.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="616.3" cy="437.0" rx="46.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="616.3" y="441.2" font-size="12" text-anchor="middle" fill="#1E293B">meeting_link</text>
+<!--attr simple:meeting_link-->
+<rect x="499.6" y="319.0" width="124.0" height="76.0" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="561.6" y="362.0" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">Interview</text>
+<!--entity strong:Interview-->
+<line x1="1310.2" y1="304.0" x2="1346.4" y2="332.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1310.2" cy="290.0" rx="45.4" ry="14.0" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1310.2" y="294.2" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">feedback_id</text>
+<line x1="1275.6" y1="296.8" x2="1344.9" y2="296.8" stroke="#1E293B" stroke-width="1.1" stroke-dasharray="4,2.5"/>
+<!--attr partial:feedback_id-->
+<line x1="1425.3" y1="304.0" x2="1401.4" y2="332.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1425.3" cy="290.0" rx="57.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1425.3" y="294.2" font-size="12" text-anchor="middle" fill="#1E293B">recommendation</text>
+<!--attr simple:recommendation-->
+<line x1="1327.2" y1="408.0" x2="1346.4" y2="380.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1327.2" cy="422.0" rx="28.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1327.2" y="426.2" font-size="12" text-anchor="middle" fill="#1E293B">rating</text>
+<!--attr simple:rating-->
+<line x1="1407.9" y1="408.0" x2="1401.4" y2="380.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1407.9" cy="422.0" rx="40.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1407.9" y="426.2" font-size="12" text-anchor="middle" fill="#1E293B">comments</text>
+<!--attr simple:comments-->
+<rect x="1291.4" y="332.0" width="165.1" height="48.0" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="1295.4" y="336.0" width="157.1" height="40.0" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1373.9" y="361.0" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">Interview Feedback</text>
+<!--entity weak:Interview_Feedback-->
+<line x1="1297.8" y1="96.0" x2="1347.4" y2="124.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1297.8" cy="82.0" rx="32.9" ry="14.0" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1297.8" y="86.2" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">offer_id</text>
+<line x1="1275.8" y1="88.8" x2="1319.8" y2="88.8" stroke="#1E293B" stroke-width="1.1"/>
+<!--attr key:offer_id-->
+<line x1="1382.3" y1="96.0" x2="1378.4" y2="124.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1382.3" cy="82.0" rx="39.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1382.3" y="86.2" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<!--attr simple:start_date-->
+<line x1="1463.0" y1="96.0" x2="1409.4" y2="124.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1463.0" cy="82.0" rx="29.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1463.0" y="86.2" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<!--attr simple:status-->
+<line x1="1328.4" y1="214.0" x2="1357.8" y2="186.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1328.4" cy="228.0" rx="50.9" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1328.4" y="232.2" font-size="12" text-anchor="middle" fill="#1E293B">offered_salary</text>
+<!--attr simple:offered_salary-->
+<line x1="1435.4" y1="214.0" x2="1399.1" y2="186.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1435.4" cy="228.0" rx="44.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1435.4" y="232.2" font-size="12" text-anchor="middle" fill="#1E293B">expiry_date</text>
+<!--attr simple:expiry_date-->
+<rect x="1316.4" y="124.0" width="124.0" height="62.0" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1378.4" y="160.0" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">Offer</text>
+<!--entity strong:Offer-->
+<line x1="1754.4" y1="104.0" x2="1813.8" y2="132.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1754.4" cy="90.0" rx="42.3" ry="14.0" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1754.4" y="94.2" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">contract_id</text>
+<line x1="1722.0" y1="96.8" x2="1786.7" y2="96.8" stroke="#1E293B" stroke-width="1.1"/>
+<!--attr key:contract_id-->
+<line x1="1892.4" y1="104.0" x2="1874.3" y2="132.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<line x1="1848.4" y1="58.0" x2="1892.4" y2="76.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1848.4" cy="44.0" rx="39.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1848.4" y="48.2" font-size="12" text-anchor="middle" fill="#1E293B">start_date</text>
+<!--attr simple:start_date-->
+<line x1="1938.1" y1="58.0" x2="1892.4" y2="76.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1938.1" cy="44.0" rx="38.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1938.1" y="48.2" font-size="12" text-anchor="middle" fill="#1E293B">end_date</text>
+<!--attr simple:end_date-->
+<ellipse cx="1892.4" cy="90.0" rx="29.7" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1892.4" y="94.2" font-size="12" text-anchor="middle" fill="#1E293B">period</text>
+<!--attr composite:period-->
+<line x1="1799.0" y1="206.0" x2="1813.8" y2="178.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1799.0" cy="220.0" rx="49.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1799.0" y="224.2" font-size="12" text-anchor="middle" fill="#1E293B">contract_type</text>
+<!--attr simple:contract_type-->
+<line x1="1899.1" y1="206.0" x2="1874.3" y2="178.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="1899.1" cy="220.0" rx="39.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="1899.1" y="224.2" font-size="12" text-anchor="middle" fill="#1E293B">signed_at</text>
+<!--attr simple:signed_at-->
+<rect x="1753.3" y="132.0" width="181.4" height="46.0" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1844.0" y="160.0" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">Employment Contract</text>
+<!--entity strong:Employment_Contract-->
+<rect x="81.4" y="136.0" width="124.0" height="48.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="143.4" y="159.0" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">Application</text>
+<text x="143.4" y="173.0" font-size="9.5" text-anchor="middle" fill="#64748B">module F</text>
+<!--entity strong:Application:ext-->
+<rect x="81.4" y="218.0" width="124.0" height="46.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="143.4" y="240.0" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">Branch</text>
+<text x="143.4" y="254.0" font-size="9.5" text-anchor="middle" fill="#64748B">module D</text>
+<!--entity strong:Branch:ext-->
+<rect x="924.6" y="206.0" width="124.0" height="48.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="986.6" y="229.0" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">Recruiter</text>
+<text x="986.6" y="243.0" font-size="9.5" text-anchor="middle" fill="#64748B">module D</text>
+<!--entity strong:Recruiter:ext-->
+<rect x="924.6" y="91.0" width="124.0" height="46.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="986.6" y="113.0" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">Currency</text>
+<text x="986.6" y="127.0" font-size="9.5" text-anchor="middle" fill="#64748B">module B</text>
+<!--entity strong:Currency:ext-->
+<polygon points="280.7,198.0 322.7,174.0 364.7,198.0 322.7,222.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="322.7" y="202.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<polygon points="280.7,362.0 322.7,338.0 364.7,362.0 322.7,386.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="322.7" y="366.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<polygon points="280.7,280.0 322.7,256.0 364.7,280.0 322.7,304.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="322.7" y="284.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<polygon points="265.4,444.0 322.7,420.0 379.9,444.0 322.7,468.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="322.7" y="448.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">followed by</text>
+<!--rel 2:normal:followed by-->
+<polygon points="754.9,361.0 804.0,337.0 853.0,361.0 804.0,385.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<polygon points="762.9,361.0 804.0,342.0 845.0,361.0 804.0,380.0" fill="none" stroke="#D9771E" stroke-width="1.3"/>
+<text x="804.0" y="365.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">receives</text>
+<!--rel 2:ident:receives-->
+<polygon points="1110.7,320.0 1152.7,296.0 1194.7,320.0 1152.7,344.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="1152.7" y="324.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<polygon points="519.6,154.0 561.6,130.0 603.6,154.0 561.6,178.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="561.6" y="158.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<polygon points="1110.7,113.0 1152.7,89.0 1194.7,113.0 1152.7,137.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="1152.7" y="117.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<polygon points="1108.6,224.0 1152.7,200.0 1196.9,224.0 1152.7,248.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="1152.7" y="228.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">issues</text>
+<!--rel 2:normal:issues-->
+<polygon points="1560.0,154.0 1602.0,130.0 1644.0,154.0 1602.0,178.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="1602.0" y="158.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">has</text>
+<!--rel 2:normal:has-->
+<line x1="804.0" y1="275.0" x2="804.0" y2="253.0" stroke="#A3AEBD" stroke-width="1.1"/>
+<ellipse cx="804.0" cy="289.0" rx="41.0" ry="14.0" fill="#FFFFFF" stroke="#7D8DA3" stroke-width="1.2"/>
+<text x="804.0" y="293.2" font-size="12" text-anchor="middle" fill="#1E293B">panel_role</text>
+<!--attr simple:panel_role-->
+<polygon points="743.3,229.0 804.0,205.0 864.6,229.0 804.0,253.0" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.7"/>
+<text x="804.0" y="233.0" font-size="11" font-weight="700" text-anchor="middle" fill="#7C3A06">sits on panel</text>
+<!--rel 2:normal:sits on panel-->
+<text x="287.7" y="213.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="371.7" y="213.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="287.7" y="377.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="371.7" y="377.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="287.7" y="295.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="371.7" y="295.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="272.4" y="459.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="386.9" y="459.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="761.9" y="376.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="860.0" y="376.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="1117.7" y="335.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="1201.7" y="335.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="526.6" y="169.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="610.6" y="169.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="1117.7" y="128.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="1201.7" y="128.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="1115.6" y="239.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="1203.9" y="239.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="1567.0" y="169.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="1651.0" y="169.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">1</text>
+<text x="750.3" y="244.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M</text>
+<text x="871.6" y="244.0" font-size="13" font-weight="700" text-anchor="start" fill="#B42318" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">N</text>
+</g>
+<g transform="translate(2034,106)">
+<rect width="320" height="1124" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="18" y="32" font-size="16" font-weight="700" fill="#1F3A5F">Legend</text>
+<text x="18" y="68" font-size="12" font-weight="700" fill="#64748B">ENTITIES</text>
+<g transform="translate(18,82)"><rect width="92" height="28" fill="#1F3A5F"/></g>
+<text x="124" y="97" font-size="12.5" fill="#1E293B">Strong entity</text>
+<text x="124" y="112" font-size="10.5" fill="#64748B">has a primary key</text>
+<g transform="translate(18,124)"><rect width="92" height="28" fill="#1F3A5F"/><rect x="4" y="4" width="84" height="20" fill="none" stroke="#fff" stroke-width="1.5"/></g>
+<text x="124" y="139" font-size="12.5" fill="#1E293B">Weak entity</text>
+<text x="124" y="154" font-size="10.5" fill="#64748B">double rectangle, no key of its own</text>
+<g transform="translate(18,166)"><rect width="92" height="28" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/></g>
+<text x="124" y="181" font-size="12.5" fill="#1E293B">Entity of another module</text>
+<text x="124" y="196" font-size="10.5" fill="#64748B">its attributes are in its own module</text>
+<text x="18" y="216" font-size="12" font-weight="700" fill="#64748B">ATTRIBUTES</text>
+<g transform="translate(18,230)"><ellipse cx="46" cy="14" rx="45" ry="13" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/><text x="46" y="18" font-size="11" text-anchor="middle">simple</text></g>
+<text x="124" y="245" font-size="12.5" fill="#1E293B">Simple attribute</text>
+<g transform="translate(18,272)"><ellipse cx="46" cy="14" rx="45" ry="13" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><line x1="36" y1="21" x2="57" y2="21" stroke="#1E293B"/><text x="46" y="18" font-size="11" text-anchor="middle" font-weight="700">key</text></g>
+<text x="124" y="287" font-size="12.5" fill="#1E293B">Key attribute</text>
+<text x="124" y="302" font-size="10.5" fill="#64748B">underlined</text>
+<g transform="translate(18,314)"><ellipse cx="46" cy="14" rx="45" ry="13" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><line x1="27" y1="21" x2="66" y2="21" stroke="#1E293B" stroke-dasharray="4,2.5"/><text x="46" y="18" font-size="11" text-anchor="middle" font-weight="700">partial</text></g>
+<text x="124" y="329" font-size="12.5" fill="#1E293B">Partial key (weak entity)</text>
+<text x="124" y="344" font-size="10.5" fill="#64748B">dashed underline</text>
+<g transform="translate(18,356)"><ellipse cx="46" cy="14" rx="45" ry="13" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/><ellipse cx="46" cy="14" rx="41.5" ry="9.5" fill="none" stroke="#7D8DA3"/><text x="46" y="18" font-size="11" text-anchor="middle">multi</text></g>
+<text x="124" y="371" font-size="12.5" fill="#1E293B">Multivalued attribute</text>
+<text x="124" y="386" font-size="10.5" fill="#64748B">double ellipse</text>
+<g transform="translate(18,398)"><ellipse cx="46" cy="14" rx="45" ry="13" fill="#fff" stroke="#7D8DA3" stroke-width="1.3" stroke-dasharray="4,3"/><text x="46" y="18" font-size="11" text-anchor="middle">derived</text></g>
+<text x="124" y="413" font-size="12.5" fill="#1E293B">Derived attribute</text>
+<text x="124" y="428" font-size="10.5" fill="#64748B">dashed ellipse</text>
+<g transform="translate(18,440)"><line x1="22" y1="14" x2="46" y2="40" stroke="#A3AEBD"/><line x1="70" y1="14" x2="46" y2="40" stroke="#A3AEBD"/><ellipse cx="22" cy="12" rx="21" ry="11" fill="#fff" stroke="#7D8DA3"/><ellipse cx="70" cy="12" rx="21" ry="11" fill="#fff" stroke="#7D8DA3"/><ellipse cx="46" cy="44" rx="30" ry="11" fill="#fff" stroke="#7D8DA3"/></g>
+<text x="124" y="455" font-size="12.5" fill="#1E293B">Composite attribute</text>
+<text x="124" y="470" font-size="10.5" fill="#64748B">made of component attributes</text>
+<g transform="translate(18,506)"><line x1="22" y1="14" x2="46" y2="40" stroke="#A3AEBD"/><line x1="70" y1="14" x2="46" y2="40" stroke="#A3AEBD"/><ellipse cx="22" cy="12" rx="21" ry="11" fill="#fff" stroke="#7D8DA3"/><ellipse cx="70" cy="12" rx="21" ry="11" fill="#fff" stroke="#7D8DA3"/><ellipse cx="46" cy="44" rx="30" ry="11" fill="#fff" stroke="#7D8DA3"/><ellipse cx="46" cy="44" rx="26.5" ry="7.5" fill="none" stroke="#7D8DA3"/></g>
+<text x="124" y="521" font-size="12.5" fill="#1E293B">Complex attribute</text>
+<text x="124" y="536" font-size="10.5" fill="#64748B">multivalued + composite</text>
+<text x="18" y="582" font-size="12" font-weight="700" fill="#64748B">RELATIONSHIPS</text>
+<g transform="translate(18,600)"><polygon points="0,14 46,0 92,14 46,28" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.6"/></g>
+<text x="124" y="615" font-size="12.5" fill="#1E293B">Relationship</text>
+<g transform="translate(18,642)"><polygon points="0,14 46,0 92,14 46,28" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.6"/><polygon points="9,14 46,4 83,14 46,24" fill="none" stroke="#D9771E" stroke-width="1.2"/></g>
+<text x="124" y="657" font-size="12.5" fill="#1E293B">Identifying (weak) relationship</text>
+<text x="124" y="672" font-size="10.5" fill="#64748B">links a weak entity to its owner</text>
+<g transform="translate(18,684)"><polygon points="0,14 46,0 92,14 46,28" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.6"/><line x1="46" y1="28" x2="46" y2="40" stroke="#A3AEBD"/><ellipse cx="46" cy="48" rx="26" ry="9" fill="#fff" stroke="#7D8DA3"/></g>
+<text x="124" y="699" font-size="12.5" fill="#1E293B">Relationship with an attribute</text>
+<g transform="translate(18,752)"><rect x="0" y="6" width="26" height="16" fill="#1F3A5F"/><line x1="26" y1="14" x2="40" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><polygon points="40,14 58,4 76,14 58,24" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.4"/><path d="M76,14 H86 V30 H13 V22" fill="none" stroke="#3B4A5E" stroke-width="1.4"/></g>
+<text x="124" y="767" font-size="12.5" fill="#1E293B">Unary (recursive)</text>
+<text x="124" y="782" font-size="10.5" fill="#64748B">one entity type, twice</text>
+<g transform="translate(18,794)"><rect x="0" y="6" width="22" height="16" fill="#1F3A5F"/><line x1="22" y1="14" x2="34" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><polygon points="34,14 46,6 58,14 46,22" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.4"/><line x1="58" y1="14" x2="70" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><rect x="70" y="6" width="22" height="16" fill="#1F3A5F"/></g>
+<text x="124" y="809" font-size="12.5" fill="#1E293B">Binary</text>
+<text x="124" y="824" font-size="10.5" fill="#64748B">two entity types</text>
+<g transform="translate(18,836)"><rect x="0" y="14" width="22" height="14" fill="#1F3A5F"/><line x1="22" y1="21" x2="34" y2="21" stroke="#3B4A5E" stroke-width="1.4"/><polygon points="34,21 46,13 58,21 46,29" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.4"/><line x1="58" y1="21" x2="70" y2="21" stroke="#3B4A5E" stroke-width="1.4"/><rect x="70" y="14" width="22" height="14" fill="#1F3A5F"/><line x1="46" y1="13" x2="46" y2="4" stroke="#3B4A5E" stroke-width="1.4"/><rect x="35" y="-6" width="22" height="10" fill="#1F3A5F"/></g>
+<text x="124" y="851" font-size="12.5" fill="#1E293B">Ternary</text>
+<text x="124" y="866" font-size="10.5" fill="#64748B">three entity types</text>
+<text x="18" y="892" font-size="12" font-weight="700" fill="#64748B">CARDINALITY AND PARTICIPATION</text>
+<g transform="translate(18,906)"><line x1="0" y1="14" x2="30" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><line x1="62" y1="14" x2="92" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><polygon points="30,14 46,5 62,14 46,23" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.4"/><text x="22" y="9" font-size="12" font-weight="700" fill="#B42318" text-anchor="end">1</text><text x="70" y="9" font-size="12" font-weight="700" fill="#B42318">1</text></g>
+<text x="124" y="921" font-size="12.5" fill="#1E293B">One-One relationship</text>
+<text x="124" y="936" font-size="10.5" fill="#64748B">1 : 1</text>
+<g transform="translate(18,948)"><line x1="0" y1="14" x2="30" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><line x1="62" y1="14" x2="92" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><polygon points="30,14 46,5 62,14 46,23" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.4"/><text x="22" y="9" font-size="12" font-weight="700" fill="#B42318" text-anchor="end">1</text><text x="70" y="9" font-size="12" font-weight="700" fill="#B42318">M</text></g>
+<text x="124" y="963" font-size="12.5" fill="#1E293B">One-Many relationship</text>
+<text x="124" y="978" font-size="10.5" fill="#64748B">1 : M</text>
+<g transform="translate(18,990)"><line x1="0" y1="14" x2="30" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><line x1="62" y1="14" x2="92" y2="14" stroke="#3B4A5E" stroke-width="1.4"/><polygon points="30,14 46,5 62,14 46,23" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.4"/><text x="22" y="9" font-size="12" font-weight="700" fill="#B42318" text-anchor="end">M</text><text x="70" y="9" font-size="12" font-weight="700" fill="#B42318">N</text></g>
+<text x="124" y="1005" font-size="12.5" fill="#1E293B">Many-Many relationship</text>
+<text x="124" y="1020" font-size="10.5" fill="#64748B">M : N</text>
+<g transform="translate(18,1032)"><line x1="0" y1="14" x2="92" y2="14" stroke="#3B4A5E" stroke-width="1.4"/></g>
+<text x="124" y="1047" font-size="12.5" fill="#1E293B">Partial participation</text>
+<text x="124" y="1062" font-size="10.5" fill="#64748B">may (optional)</text>
+<g transform="translate(18,1074)"><line x1="0" y1="14" x2="92" y2="14" stroke="#3B4A5E" stroke-width="4.8"/><line x1="0" y1="14" x2="92" y2="14" stroke="#fff" stroke-width="1.7"/></g>
+<text x="124" y="1089" font-size="12.5" fill="#1E293B">Total participation</text>
+<text x="124" y="1104" font-size="10.5" fill="#64748B">must (mandatory), double line</text>
+</g>
+</svg>

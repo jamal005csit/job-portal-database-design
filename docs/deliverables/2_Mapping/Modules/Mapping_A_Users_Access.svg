@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1703" height="2011" viewBox="0 0 1703 2011" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A5E"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1F3A5F">Job Portal Mapping  ·  Module A: Users &amp; Access</text>
+<text x="30" y="72" font-size="14" fill="#64748B">9 relations of this module  ·  9 foreign keys  ·  grey tables belong to other modules</text>
+<line x1="30" y1="84" x2="1673" y2="84" stroke="#E2E8F0" stroke-width="1.5"/>
+<g transform="translate(0,96)">
+<path d="M107.0,183.0 L107.0,193.0 L80.7,193.0 L80.7,117.0 L340.9,117.0 L340.9,127.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M34.7,367.0 L34.7,383.0 L471.5,383.0 L471.5,339.5 L491.5,339.5 L491.5,296.0 L925.4,296.0 L925.4,312.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M38.8,367.0 L38.8,1445.0 L867.7,1445.0 L867.7,1461.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M43.0,367.0 L43.0,479.0 L927.7,479.0 L927.7,495.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M47.2,367.0 L47.2,1184.0 L766.3,1184.0 L766.3,1200.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M51.3,367.0 L51.3,566.0 L762.7,566.0 L762.7,582.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M55.5,367.0 L55.5,1358.0 L755.7,1358.0 L755.7,1374.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M59.7,367.0 L59.7,1097.0 L722.7,1097.0 L722.7,1113.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M63.8,367.0 L63.8,1088.0 L802.4,1088.0 L802.4,1113.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M68.0,367.0 L68.0,1271.0 L754.0,1271.0 L754.0,1287.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M597.3,1517.0 L597.3,1794.0 L1166.9,1794.0 L1166.9,1810.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M72.2,367.0 L72.2,914.0 L765.0,914.0 L765.0,930.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M76.3,367.0 L76.3,653.0 L880.4,653.0 L880.4,669.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M80.5,367.0 L80.5,1001.0 L789.0,1001.0 L789.0,1017.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M84.7,367.0 L84.7,392.0 L710.7,392.0 L710.7,408.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M122.8,183.0 L122.8,296.0 L481.5,296.0 L481.5,383.0 L774.0,383.0 L774.0,408.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M612.6,1517.0 L612.6,1533.0 L1175.8,1533.0 L1175.8,1549.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M628.0,1517.0 L628.0,1620.0 L1183.2,1620.0 L1183.2,1636.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M88.8,367.0 L88.8,740.0 L833.7,740.0 L833.7,756.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M93.0,367.0 L93.0,827.0 L774.3,827.0 L774.3,843.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M643.3,1517.0 L643.3,1707.0 L1186.9,1707.0 L1186.9,1723.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M138.7,183.0 L138.7,209.0 L647.3,209.0 L647.3,225.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<path d="M173.2,85.0 L173.2,101.0 L731.7,101.0 L731.7,225.0" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-start="url(#ah)"/>
+<text x="30.0" y="328.0" font-size="13" font-weight="700" fill="#1F3A5F">USER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="30.0" y="336.0" width="66.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="63.3" y="355.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">user_id</text>
+<line x1="42.0" y1="358.5" x2="84.7" y2="358.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="96.7" y="336.0" width="52.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="123.0" y="355.5" font-size="12" text-anchor="middle" fill="#1E293B">email</text>
+<rect x="149.4" y="336.0" width="108.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="203.4" y="355.5" font-size="12" text-anchor="middle" fill="#1E293B">password_hash</text>
+<rect x="257.4" y="336.0" width="57.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="286.1" y="355.5" font-size="12" text-anchor="middle" fill="#1E293B">phone</text>
+<rect x="314.8" y="336.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="342.8" y="355.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="370.8" y="336.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="411.1" y="355.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<!--table entity:User-->
+<text x="90.7" y="144.0" font-size="13" font-weight="700" fill="#1F3A5F">ROLE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="90.7" y="152.0" width="63.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="122.3" y="171.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">role_id</text>
+<line x1="102.7" y1="174.5" x2="142.0" y2="174.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="154.0" y="152.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="181.0" y="171.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="208.0" y="152.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="249.0" y="171.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="290.1" y="152.0" width="100.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="340.4" y="171.5" font-size="12" text-anchor="middle" fill="#B42318">parent_role_id</text>
+<!--table entity:Role-->
+<text x="120.0" y="46.0" font-size="13" font-weight="700" fill="#1F3A5F">PERMISSION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="120.0" y="54.0" width="105.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="172.7" y="73.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">permission_id</text>
+<line x1="132.0" y1="76.5" x2="213.4" y2="76.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="225.4" y="54.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="252.4" y="73.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="279.4" y="54.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="320.4" y="73.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<!--table entity:Permission-->
+<text x="523.8" y="329.0" font-size="13" font-weight="700" fill="#1F3A5F">NOTIFICATION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="523.8" y="337.0" width="106.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="576.8" y="356.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">notification_id</text>
+<line x1="535.8" y1="359.5" x2="617.8" y2="359.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="629.8" y="337.0" width="46.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="653.1" y="356.5" font-size="12" text-anchor="middle" fill="#1E293B">type</text>
+<rect x="676.5" y="337.0" width="72.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="712.8" y="356.5" font-size="12" text-anchor="middle" fill="#1E293B">message</text>
+<rect x="749.1" y="337.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="780.8" y="356.5" font-size="12" text-anchor="middle" fill="#1E293B">is_read</text>
+<rect x="812.5" y="337.0" width="80.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="852.8" y="356.5" font-size="12" text-anchor="middle" fill="#1E293B">created_at</text>
+<rect x="893.2" y="337.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="924.9" y="356.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Notification-->
+<text x="581.5" y="1478.0" font-size="13" font-weight="700" fill="#1F3A5F">ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="581.5" y="1486.0" width="76.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="619.8" y="1505.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">admin_id</text>
+<line x1="593.5" y1="1508.5" x2="646.1" y2="1508.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="658.1" y="1486.0" width="84.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="700.5" y="1505.5" font-size="12" text-anchor="middle" fill="#1E293B">department</text>
+<rect x="742.8" y="1486.0" width="92.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="789.2" y="1505.5" font-size="12" text-anchor="middle" fill="#1E293B">access_level</text>
+<rect x="835.5" y="1486.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="867.2" y="1505.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Admin-->
+<text x="521.5" y="512.0" font-size="13" font-weight="700" fill="#1F3A5F">AUDIT_LOG<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 1</tspan></text>
+<rect x="521.5" y="520.0" width="70.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="556.4" y="539.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">audit_id</text>
+<line x1="533.5" y1="542.5" x2="579.4" y2="542.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="591.4" y="520.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="619.4" y="539.5" font-size="12" text-anchor="middle" fill="#1E293B">action</text>
+<rect x="647.5" y="520.0" width="86.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="690.8" y="539.5" font-size="12" text-anchor="middle" fill="#1E293B">table_name</text>
+<rect x="734.2" y="520.0" width="74.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="771.2" y="539.5" font-size="12" text-anchor="middle" fill="#1E293B">record_id</text>
+<rect x="808.2" y="520.0" width="87.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="851.9" y="539.5" font-size="12" text-anchor="middle" fill="#1E293B">occurred_at</text>
+<rect x="895.5" y="520.0" width="63.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="927.2" y="539.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<!--table entity:Audit_Log-->
+<text x="567.1" y="686.0" font-size="13" font-weight="700" fill="#1F3A5F">LOGIN_HISTORY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 2</tspan></text>
+<rect x="567.1" y="694.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="596.8" y="713.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">log_id</text>
+<line x1="579.1" y1="716.5" x2="614.5" y2="716.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="626.5" y="694.0" width="82.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="667.8" y="713.5" font-size="12" text-anchor="middle" fill="#1E293B">ip_address</text>
+<rect x="709.2" y="694.0" width="58.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="738.5" y="713.5" font-size="12" text-anchor="middle" fill="#1E293B">device</text>
+<rect x="767.8" y="694.0" width="78.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="807.2" y="713.5" font-size="12" text-anchor="middle" fill="#1E293B">login_time</text>
+<rect x="846.5" y="694.0" width="66.7" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="879.9" y="713.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">user_id</text>
+<line x1="858.5" y1="716.5" x2="901.2" y2="716.5" stroke="#B42318" stroke-width="1.2"/>
+<!--table weak:Login_History-->
+<text x="676.8" y="425.0" font-size="13" font-weight="700" fill="#9A4A0B">USER_ROLE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 4</tspan></text>
+<rect x="676.8" y="433.0" width="66.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="710.2" y="452.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">user_id</text>
+<line x1="688.8" y1="455.5" x2="731.5" y2="455.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="743.5" y="433.0" width="60.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="773.5" y="452.5" font-size="12" text-anchor="middle" fill="#B42318">role_id</text>
+<!--table relationship:User_Role-->
+<text x="615.2" y="242.0" font-size="13" font-weight="700" fill="#9A4A0B">ROLE_PERMISSION<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">Step 5</tspan></text>
+<rect x="615.2" y="250.0" width="63.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="646.8" y="269.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">role_id</text>
+<line x1="627.2" y1="272.5" x2="666.5" y2="272.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="678.5" y="250.0" width="105.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="731.2" y="269.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">permission_id</text>
+<line x1="690.5" y1="272.5" x2="771.8" y2="272.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="783.8" y="250.0" width="81.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="824.5" y="269.5" font-size="12" text-anchor="middle" fill="#1E293B">granted_at</text>
+<!--table relationship:Role_Permission-->
+<text x="636.8" y="1217.0" font-size="13" font-weight="700" fill="#475569">CANDIDATE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module C</tspan></text>
+<rect x="636.8" y="1225.0" width="97.3" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="685.5" y="1244.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">candidate_id</text>
+<line x1="648.8" y1="1247.5" x2="722.2" y2="1247.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="734.2" y="1225.0" width="63.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="765.8" y="1244.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="797.5" y="1225.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="820.5" y="1244.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Candidate:ext-->
+<text x="640.5" y="599.0" font-size="13" font-weight="700" fill="#475569">RECRUITER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module D</tspan></text>
+<rect x="640.5" y="607.0" width="90.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="685.5" y="626.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">recruiter_id</text>
+<line x1="652.5" y1="629.5" x2="718.5" y2="629.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="730.5" y="607.0" width="63.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="762.2" y="626.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="793.9" y="607.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="816.9" y="626.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Recruiter:ext-->
+<text x="638.2" y="1391.0" font-size="13" font-weight="700" fill="#475569">JOB_REPORT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module E</tspan></text>
+<rect x="638.2" y="1399.0" width="76.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="676.2" y="1418.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">report_id</text>
+<line x1="650.2" y1="1421.5" x2="702.2" y2="1421.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="714.2" y="1399.0" width="82.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="755.2" y="1418.5" font-size="12" text-anchor="middle" fill="#B42318">reporter_id</text>
+<rect x="796.2" y="1399.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="819.2" y="1418.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Job_Report:ext-->
+<text x="591.1" y="1130.0" font-size="13" font-weight="700" fill="#475569">MESSAGE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module I</tspan></text>
+<rect x="591.1" y="1138.0" width="92.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="637.5" y="1157.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">message_id</text>
+<line x1="603.1" y1="1160.5" x2="671.8" y2="1160.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="683.8" y="1138.0" width="76.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="722.2" y="1157.5" font-size="12" text-anchor="middle" fill="#B42318">sender_id</text>
+<rect x="760.5" y="1138.0" width="82.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="801.9" y="1157.5" font-size="12" text-anchor="middle" fill="#B42318">receiver_id</text>
+<rect x="843.2" y="1138.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="866.2" y="1157.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Message:ext-->
+<text x="649.2" y="1304.0" font-size="13" font-weight="700" fill="#475569">SUPPORT_TICKET<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module I</tspan></text>
+<rect x="649.2" y="1312.0" width="72.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="685.5" y="1331.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">ticket_id</text>
+<line x1="661.2" y1="1334.5" x2="709.8" y2="1334.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="721.8" y="1312.0" width="63.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="753.5" y="1331.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="785.2" y="1312.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="808.2" y="1331.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Support_Ticket:ext-->
+<text x="1052.7" y="1827.0" font-size="13" font-weight="700" fill="#475569">CAREER_ARTICLE<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module I</tspan></text>
+<rect x="1052.7" y="1835.0" width="76.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1091.0" y="1854.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">article_id</text>
+<line x1="1064.7" y1="1857.5" x2="1117.3" y2="1857.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1129.3" y="1835.0" width="74.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1166.4" y="1854.5" font-size="12" text-anchor="middle" fill="#B42318">author_id</text>
+<rect x="1203.4" y="1835.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1226.4" y="1854.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Career_Article:ext-->
+<text x="638.2" y="947.0" font-size="13" font-weight="700" fill="#475569">ARTICLE_COMMENT<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module I</tspan></text>
+<rect x="638.2" y="955.0" width="94.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="685.5" y="974.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">comment_id</text>
+<line x1="650.2" y1="977.5" x2="720.8" y2="977.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="732.8" y="955.0" width="63.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="764.5" y="974.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="796.2" y="955.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="819.2" y="974.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table entity:Article_Comment:ext-->
+<text x="614.2" y="1034.0" font-size="13" font-weight="700" fill="#475569">TICKET_REPLY<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module I</tspan></text>
+<rect x="614.2" y="1042.0" width="70.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="649.2" y="1061.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">reply_id</text>
+<line x1="626.2" y1="1064.5" x2="672.2" y2="1064.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="684.2" y="1042.0" width="72.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="720.5" y="1061.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">ticket_id</text>
+<line x1="696.2" y1="1064.5" x2="744.8" y2="1064.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="756.8" y="1042.0" width="63.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="788.5" y="1061.5" font-size="12" text-anchor="middle" fill="#B42318">user_id</text>
+<rect x="820.2" y="1042.0" width="46.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="843.2" y="1061.5" font-size="12" text-anchor="middle" fill="#1E293B">…</text>
+<!--table weak:Ticket_Reply:ext-->
+<text x="1028.9" y="1566.0" font-size="13" font-weight="700" fill="#475569">COMPANY_VERIFICATION_ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module D</tspan></text>
+<rect x="1028.9" y="1574.0" width="105.3" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1081.6" y="1593.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">verification_id</text>
+<line x1="1040.9" y1="1596.5" x2="1122.2" y2="1596.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1134.2" y="1574.0" width="82.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1175.2" y="1593.5" font-size="12" text-anchor="middle" fill="#B42318">verified_by</text>
+<!--table relationship:Company_Verification_Admin:ext-->
+<text x="1061.1" y="1653.0" font-size="13" font-weight="700" fill="#475569">JOB_REPORT_ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module E</tspan></text>
+<rect x="1061.1" y="1661.0" width="76.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1099.1" y="1680.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">report_id</text>
+<line x1="1073.1" y1="1683.5" x2="1125.1" y2="1683.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1137.1" y="1661.0" width="91.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1182.8" y="1680.5" font-size="12" text-anchor="middle" fill="#B42318">reviewed_by</text>
+<!--table relationship:Job_Report_Admin:ext-->
+<text x="602.5" y="773.0" font-size="13" font-weight="700" fill="#475569">APPLICATION_STATUS_HISTORY_USER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module F</tspan></text>
+<rect x="602.5" y="781.0" width="81.3" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="643.2" y="800.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">history_id</text>
+<line x1="614.5" y1="803.5" x2="671.8" y2="803.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="683.8" y="781.0" width="104.6" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="736.2" y="800.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">application_id</text>
+<line x1="695.8" y1="803.5" x2="776.5" y2="803.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="788.5" y="781.0" width="89.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="833.2" y="800.5" font-size="12" text-anchor="middle" fill="#B42318">changed_by</text>
+<!--table relationship:Application_Status_History_User:ext-->
+<text x="622.1" y="860.0" font-size="13" font-weight="700" fill="#475569">ASSESSMENT_TEMPLATE_USER<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module G</tspan></text>
+<rect x="622.1" y="868.0" width="110.0" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="677.1" y="887.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">assessment_id</text>
+<line x1="634.1" y1="890.5" x2="720.1" y2="890.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="732.1" y="868.0" width="83.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="773.8" y="887.5" font-size="12" text-anchor="middle" fill="#B42318">created_by</text>
+<!--table relationship:Assessment_Template_User:ext-->
+<text x="1050.0" y="1740.0" font-size="13" font-weight="700" fill="#475569">SUPPORT_TICKET_ADMIN<tspan dx="8" font-size="10" font-weight="400" fill="#64748B">module I</tspan></text>
+<rect x="1050.0" y="1748.0" width="72.7" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1086.3" y="1767.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">ticket_id</text>
+<line x1="1062.0" y1="1770.5" x2="1110.7" y2="1770.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1122.7" y="1748.0" width="127.4" height="30" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1186.4" y="1767.5" font-size="12" text-anchor="middle" fill="#B42318">assigned_admin_id</text>
+<!--table relationship:Support_Ticket_Admin:ext-->
+</g>
+<g transform="translate(1323,106)">
+<rect width="350" height="754" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="18" y="32" font-size="16" font-weight="700" fill="#1F3A5F">Legend</text>
+<text x="18" y="66" font-size="12" font-weight="700" fill="#64748B">TABLE COLOURS (SAME AS THE ERD)</text>
+<g transform="translate(18,80)"><rect x="0" y="4" width="46" height="22" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#1F3A5F" stroke-width="1.3"/></g>
+<text x="124" y="95" font-size="12.5" fill="#1E293B">Table from an entity</text>
+<text x="124" y="110" font-size="10.5" fill="#64748B">Step 1 regular entity, Step 2 weak entity</text>
+<g transform="translate(18,122)"><rect x="0" y="4" width="46" height="22" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#D9771E" stroke-width="1.3"/></g>
+<text x="124" y="137" font-size="12.5" fill="#1E293B">Table from a relationship</text>
+<text x="124" y="152" font-size="10.5" fill="#64748B">Steps 4 (optional N side), 5, 6, 7 (M:N)</text>
+<g transform="translate(18,164)"><rect x="0" y="4" width="46" height="22" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/></g>
+<text x="124" y="179" font-size="12.5" fill="#1E293B">Table from an attribute</text>
+<text x="124" y="194" font-size="10.5" fill="#64748B">Step 1 multivalued / complex attribute</text>
+<g transform="translate(18,206)"><rect x="0" y="4" width="46" height="22" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+<text x="124" y="221" font-size="12.5" fill="#1E293B">Table of another module</text>
+<text x="124" y="236" font-size="10.5" fill="#64748B">only its key and linked columns are shown</text>
+<text x="18" y="256" font-size="12" font-weight="700" fill="#64748B">COLUMNS AND KEYS</text>
+<g transform="translate(18,270)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" font-weight="700" text-anchor="middle">emp_id</text><line x1="27" y1="21" x2="65" y2="21" stroke="#1E293B" stroke-width="1.2"/></g>
+<text x="124" y="285" font-size="12.5" fill="#1E293B">Primary key (PK)</text><text x="124" y="300" font-size="10.5" fill="#64748B">underlined; several = composite PK</text>
+<g transform="translate(18,312)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" text-anchor="middle" fill="#B42318">dept_id</text></g>
+<text x="124" y="327" font-size="12.5" fill="#1E293B">Foreign key (FK)</text><text x="124" y="342" font-size="10.5" fill="#64748B">in red</text>
+<g transform="translate(18,354)"><path d="M8,26 V12 H84 V4" fill="none" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#ah)"/></g>
+<text x="124" y="369" font-size="12.5" fill="#1E293B">Reference</text><text x="124" y="384" font-size="10.5" fill="#64748B">arrow from FK to the PK it refers to</text>
+<text x="18" y="408" font-size="12" font-weight="700" fill="#64748B">MAPPING STEPS</text>
+<circle cx="30" cy="430" r="10" fill="#1F3A5F"/><text x="30" y="434" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="50" y="434" font-size="11.5" fill="#1E293B">Regular entity → table; composite → its</text>
+<text x="50" y="449" font-size="11.5" fill="#1E293B">parts; multivalued / complex → new</text>
+<text x="50" y="464" font-size="11.5" fill="#1E293B">table; derived → not stored</text>
+<circle cx="30" cy="487" r="10" fill="#1F3A5F"/><text x="30" y="491" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="50" y="491" font-size="11.5" fill="#1E293B">Weak entity → table; PK = partial key +</text>
+<text x="50" y="506" font-size="11.5" fill="#1E293B">owner PK</text>
+<circle cx="30" cy="529" r="10" fill="#1F3A5F"/><text x="30" y="533" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="50" y="533" font-size="11.5" fill="#1E293B">1:1 → FK in the mandatory side (merge if</text>
+<text x="50" y="548" font-size="11.5" fill="#1E293B">both mandatory, 3rd table if both</text>
+<text x="50" y="563" font-size="11.5" fill="#1E293B">optional)</text>
+<circle cx="30" cy="586" r="10" fill="#1F3A5F"/><text x="30" y="590" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="50" y="590" font-size="11.5" fill="#1E293B">1:N → FK in the N side if mandatory; if</text>
+<text x="50" y="605" font-size="11.5" fill="#1E293B">optional → 3rd table, PK = N-side PK</text>
+<circle cx="30" cy="628" r="10" fill="#1F3A5F"/><text x="30" y="632" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="50" y="632" font-size="11.5" fill="#1E293B">M:N → new table, PK = PKx + PKy, +</text>
+<text x="50" y="647" font-size="11.5" fill="#1E293B">relationship attributes</text>
+<circle cx="30" cy="670" r="10" fill="#1F3A5F"/><text x="30" y="674" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="50" y="674" font-size="11.5" fill="#1E293B">N-ary → new table with FKs to all</text>
+<text x="50" y="689" font-size="11.5" fill="#1E293B">parents, + attributes</text>
+<circle cx="30" cy="712" r="10" fill="#1F3A5F"/><text x="30" y="716" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<text x="50" y="716" font-size="11.5" fill="#1E293B">Unary → recursive FK; unary M:N → new</text>
+<text x="50" y="731" font-size="11.5" fill="#1E293B">table</text>
+</g>
+</svg>

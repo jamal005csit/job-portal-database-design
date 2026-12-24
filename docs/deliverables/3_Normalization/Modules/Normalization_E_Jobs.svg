@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2106" height="820" viewBox="0 0 2106 820" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A5E"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="big" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A5F"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1F3A5F">Job Portal Normalization  ·  Module E: Jobs</text>
+<text x="30" y="72" font-size="14" fill="#64748B">16 relations  ·  1NF 16/16  ·  2NF 16/16  ·  3NF 16/16</text>
+<line x1="30" y1="84" x2="2076" y2="84" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="70.0" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_CATEGORY</text>
+<rect x="190.2" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="208.2" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="230.2" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="248.2" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="270.2" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="288.2" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="124.0" width="91.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="115.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">category_id</text>
+<line x1="82.0" y1="146.5" x2="149.3" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="161.3" y="124.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="188.4" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<rect x="215.4" y="124.0" width="126.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="278.7" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">parent_category_id</text>
+<text x="64.0" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="115.7" y1="168.0" x2="278.7" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="115.7" y1="154.0" x2="115.7" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="188.4" y1="168.0" x2="188.4" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="278.7" y1="168.0" x2="278.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Job_Category-->
+<text x="418.1" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_POSTING</text>
+<rect x="524.5" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="542.5" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="564.5" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="582.5" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="604.5" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="622.5" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="418.1" y="124.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="447.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">job_id</text>
+<line x1="430.1" y1="146.5" x2="465.4" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="477.4" y="124.0" width="46.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="500.4" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">title</text>
+<rect x="523.4" y="124.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="564.4" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">description</text>
+<rect x="605.4" y="124.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="646.4" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">salary_min</text>
+<rect x="687.5" y="124.0" width="85.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="730.1" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">salary_max</text>
+<rect x="772.8" y="124.0" width="77.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="811.5" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">vacancies</text>
+<rect x="850.2" y="124.0" width="90.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="895.2" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">posted_date</text>
+<rect x="940.2" y="124.0" width="69.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="974.9" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">deadline</text>
+<rect x="1009.6" y="124.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1037.6" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="1065.6" y="124.0" width="88.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1109.9" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">company_id</text>
+<rect x="1154.3" y="124.0" width="140.1" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1224.3" y="143.5" font-size="12" text-anchor="middle" fill="#B42318">reposted_from_job_id</text>
+<text x="412.1" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="447.7" y1="168.0" x2="1224.3" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="447.7" y1="154.0" x2="447.7" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="500.4" y1="168.0" x2="500.4" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="564.4" y1="168.0" x2="564.4" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="646.4" y1="168.0" x2="646.4" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="730.1" y1="168.0" x2="730.1" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="811.5" y1="168.0" x2="811.5" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="895.2" y1="168.0" x2="895.2" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="974.9" y1="168.0" x2="974.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1037.6" y1="168.0" x2="1037.6" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1109.9" y1="168.0" x2="1109.9" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1224.3" y1="168.0" x2="1224.3" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Job_Posting-->
+<text x="1370.3" y="116.0" font-size="13" font-weight="700" fill="#1F3A5F">TAG</text>
+<rect x="1410.8" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1428.8" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1450.8" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1468.8" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1490.8" y="104.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1508.8" y="115.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="1370.3" y="124.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1400.0" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">tag_id</text>
+<line x1="1382.3" y1="146.5" x2="1417.7" y2="146.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1429.7" y="124.0" width="54.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1456.7" y="143.5" font-size="12" text-anchor="middle" fill="#1E293B">name</text>
+<text x="1364.3" y="172.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="1400.0" y1="168.0" x2="1456.7" y2="168.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="1400.0" y1="154.0" x2="1400.0" y2="168.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1456.7" y1="168.0" x2="1456.7" y2="156.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Tag-->
+<text x="70.0" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_VIEW</text>
+<rect x="151.2" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="169.2" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="191.2" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="209.2" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="231.2" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="249.2" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="242.0" width="67.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="103.7" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">view_id</text>
+<line x1="82.0" y1="264.5" x2="125.3" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="137.3" y="242.0" width="78.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="176.3" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">viewed_at</text>
+<rect x="215.4" y="242.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="243.4" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<rect x="271.4" y="242.0" width="92.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="317.4" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">candidate_id</text>
+<text x="64.0" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="103.7" y1="286.0" x2="317.4" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="103.7" y1="272.0" x2="103.7" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="176.3" y1="286.0" x2="176.3" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="243.4" y1="286.0" x2="243.4" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="317.4" y1="286.0" x2="317.4" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Job_View-->
+<text x="439.4" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_REPORT</text>
+<rect x="541.6" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="559.6" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="581.6" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="599.6" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="621.6" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="639.6" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="439.4" y="242.0" width="76.0" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="477.4" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">report_id</text>
+<line x1="451.4" y1="264.5" x2="503.4" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="515.4" y="242.0" width="60.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="545.8" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">reason</text>
+<rect x="576.1" y="242.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="604.1" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">status</text>
+<rect x="632.1" y="242.0" width="56.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="660.1" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">job_id</text>
+<rect x="688.2" y="242.0" width="82.0" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="729.2" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">reporter_id</text>
+<text x="433.4" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="477.4" y1="286.0" x2="729.2" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="477.4" y1="272.0" x2="477.4" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="545.8" y1="286.0" x2="545.8" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="604.1" y1="286.0" x2="604.1" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="660.1" y1="286.0" x2="660.1" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="729.2" y1="286.0" x2="729.2" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable entity:Job_Report-->
+<text x="846.2" y="234.0" font-size="13" font-weight="700" fill="#1F3A5F">JOB_QUESTION</text>
+<rect x="962.0" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="980.0" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1002.0" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1020.0" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1042.0" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1060.0" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="846.2" y="242.0" width="91.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="891.8" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B" font-weight="700">question_id</text>
+<line x1="858.2" y1="264.5" x2="925.5" y2="264.5" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="937.5" y="242.0" width="95.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="985.2" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">question_text</text>
+<rect x="1032.9" y="242.0" width="98.7" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1082.2" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">question_type</text>
+<rect x="1131.6" y="242.0" width="83.4" height="30" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1173.2" y="261.5" font-size="12" text-anchor="middle" fill="#1E293B">is_required</text>
+<rect x="1214.9" y="242.0" width="59.3" height="30" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="1244.6" y="261.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="1226.9" y1="264.5" x2="1262.2" y2="264.5" stroke="#B42318" stroke-width="1.2"/>
+<text x="840.2" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="891.8" y1="286.0" x2="1244.6" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="891.8" y1="272.0" x2="891.8" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1244.6" y1="272.0" x2="1244.6" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="985.2" y1="286.0" x2="985.2" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1082.2" y1="286.0" x2="1082.2" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1173.2" y1="286.0" x2="1173.2" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable weak:Job_Question-->
+<text x="1350.2" y="234.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_RECRUITER</text>
+<rect x="1539.8" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1557.8" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1579.8" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1597.8" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1619.8" y="222.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1637.8" y="233.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="1350.2" y="242.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1379.9" y="261.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="1362.2" y1="264.5" x2="1397.6" y2="264.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1409.6" y="242.0" width="84.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1451.6" y="261.5" font-size="12" text-anchor="middle" fill="#B42318">recruiter_id</text>
+<text x="1344.2" y="290.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="1379.9" y1="286.0" x2="1451.6" y2="286.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="1379.9" y1="272.0" x2="1379.9" y2="286.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1451.6" y1="286.0" x2="1451.6" y2="274.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Posting_Recruiter-->
+<text x="70.0" y="352.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_BRANCH</text>
+<rect x="240.0" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="258.0" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="280.0" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="298.0" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="320.0" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="338.0" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="360.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="99.7" y="379.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="82.0" y1="382.5" x2="117.3" y2="382.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="129.3" y="360.0" width="76.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="167.7" y="379.5" font-size="12" text-anchor="middle" fill="#B42318">branch_id</text>
+<text x="64.0" y="408.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="99.7" y1="404.0" x2="167.7" y2="404.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="99.7" y1="390.0" x2="99.7" y2="404.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="167.7" y1="404.0" x2="167.7" y2="392.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Posting_Branch-->
+<text x="456.0" y="352.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_JOB_CATEGORY</text>
+<rect x="675.9" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="693.9" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="715.9" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="733.9" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="755.9" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="773.9" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="456.0" y="360.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="485.7" y="379.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="468.0" y1="382.5" x2="503.4" y2="382.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="515.4" y="360.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="558.4" y="379.5" font-size="12" text-anchor="middle" fill="#B42318">category_id</text>
+<text x="450.0" y="408.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="485.7" y1="404.0" x2="558.4" y2="404.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="485.7" y1="390.0" x2="485.7" y2="404.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="558.4" y1="404.0" x2="558.4" y2="392.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Posting_Job_Category-->
+<text x="891.9" y="352.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_EMPLOYMENT_TYPE</text>
+<rect x="1138.5" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1156.5" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1178.5" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1196.5" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1218.5" y="340.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1236.5" y="351.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="891.9" y="360.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="921.6" y="379.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="903.9" y1="382.5" x2="939.2" y2="382.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="951.2" y="360.0" width="62.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="982.6" y="379.5" font-size="12" text-anchor="middle" fill="#B42318">type_id</text>
+<text x="885.9" y="408.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="921.6" y1="404.0" x2="982.6" y2="404.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="921.6" y1="390.0" x2="921.6" y2="404.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="982.6" y1="404.0" x2="982.6" y2="392.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Posting_Employment_Type-->
+<text x="70.0" y="470.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_EXPERIENCE_LEVEL</text>
+<rect x="316.6" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="334.6" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="356.6" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="374.6" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="396.6" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="414.6" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="478.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="99.7" y="497.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="82.0" y1="500.5" x2="117.3" y2="500.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="129.3" y="478.0" width="64.7" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="161.7" y="497.5" font-size="12" text-anchor="middle" fill="#B42318">level_id</text>
+<text x="64.0" y="526.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="99.7" y1="522.0" x2="161.7" y2="522.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="99.7" y1="508.0" x2="99.7" y2="522.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="161.7" y1="522.0" x2="161.7" y2="510.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Posting_Experience_Level-->
+<text x="532.6" y="470.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_POSTING_CURRENCY</text>
+<rect x="720.0" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="738.0" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="760.0" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="778.0" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="800.0" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="818.0" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="532.6" y="478.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="562.3" y="497.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="544.6" y1="500.5" x2="580.0" y2="500.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="592.0" y="478.0" width="86.0" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="635.0" y="497.5" font-size="12" text-anchor="middle" fill="#B42318">currency_id</text>
+<text x="526.6" y="526.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="562.3" y1="522.0" x2="635.0" y2="522.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="562.3" y1="508.0" x2="562.3" y2="522.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="635.0" y1="522.0" x2="635.0" y2="510.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Posting_Currency-->
+<text x="936.0" y="470.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_REPORT_ADMIN</text>
+<rect x="1088.0" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1106.0" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1128.0" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1146.0" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1168.0" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1186.0" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="936.0" y="478.0" width="76.0" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="974.0" y="497.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">report_id</text>
+<line x1="948.0" y1="500.5" x2="1000.0" y2="500.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1012.0" y="478.0" width="91.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1057.7" y="497.5" font-size="12" text-anchor="middle" fill="#B42318">reviewed_by</text>
+<text x="930.0" y="526.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="974.0" y1="522.0" x2="1057.7" y2="522.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="974.0" y1="508.0" x2="974.0" y2="522.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1057.7" y1="522.0" x2="1057.7" y2="510.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Report_Admin-->
+<text x="1304.0" y="470.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_SKILL</text>
+<rect x="1389.5" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1407.5" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="1429.5" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1447.5" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="1469.5" y="458.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="1487.5" y="469.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="1304.0" y="478.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1333.7" y="497.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="1316.0" y1="500.5" x2="1351.3" y2="500.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1363.3" y="478.0" width="64.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1395.7" y="497.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">skill_id</text>
+<line x1="1375.3" y1="500.5" x2="1416.0" y2="500.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="1428.0" y="478.0" width="83.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1469.7" y="497.5" font-size="12" text-anchor="middle" fill="#1E293B">is_required</text>
+<rect x="1511.4" y="478.0" width="107.4" height="30" fill="#FFFFFF" stroke="#D9771E" stroke-width="1.3"/>
+<text x="1565.0" y="497.5" font-size="12" text-anchor="middle" fill="#1E293B">min_proficiency</text>
+<text x="1298.0" y="526.0" font-size="10.5" font-weight="700" text-anchor="end" fill="#3B4A5E">FD1</text>
+<line x1="1333.7" y1="522.0" x2="1565.0" y2="522.0" stroke="#3B4A5E" stroke-width="1.4"/>
+<line x1="1333.7" y1="508.0" x2="1333.7" y2="522.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1395.7" y1="508.0" x2="1395.7" y2="522.0" stroke="#3B4A5E" stroke-width="3.2"/>
+<line x1="1469.7" y1="522.0" x2="1469.7" y2="510.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<line x1="1565.0" y1="522.0" x2="1565.0" y2="510.0" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/>
+<!--ntable relationship:Job_Skill-->
+<text x="70.0" y="588.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_BENEFIT</text>
+<rect x="173.6" y="576.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="191.6" y="587.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="213.6" y="576.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="231.6" y="587.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="253.6" y="576.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="271.6" y="587.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="70.0" y="596.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="99.7" y="615.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="82.0" y1="618.5" x2="117.3" y2="618.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="129.3" y="596.0" width="80.7" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="169.6" y="615.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">benefit_id</text>
+<line x1="141.3" y1="618.5" x2="198.0" y2="618.5" stroke="#B42318" stroke-width="1.2"/>
+<text x="70.0" y="641.0" font-size="10.5" fill="#64748B">all columns are key: no non-key attribute, no FD to break</text>
+<!--ntable relationship:Job_Benefit-->
+<text x="389.6" y="588.0" font-size="13" font-weight="700" fill="#9A4A0B">JOB_TAG</text>
+<rect x="464.0" y="576.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="482.0" y="587.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">1NF ✓</text>
+<rect x="504.0" y="576.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="522.0" y="587.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text>
+<rect x="544.0" y="576.0" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.1"/><text x="562.0" y="587.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">3NF ✓</text>
+<rect x="389.6" y="596.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="419.2" y="615.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">job_id</text>
+<line x1="401.6" y1="618.5" x2="436.9" y2="618.5" stroke="#B42318" stroke-width="1.2"/>
+<rect x="448.9" y="596.0" width="59.3" height="30" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/>
+<text x="478.6" y="615.5" font-size="12" text-anchor="middle" fill="#B42318" font-weight="700">tag_id</text>
+<line x1="460.9" y1="618.5" x2="496.2" y2="618.5" stroke="#B42318" stroke-width="1.2"/>
+<text x="389.6" y="641.0" font-size="10.5" fill="#64748B">all columns are key: no non-key attribute, no FD to break</text>
+<!--ntable relationship:Job_Tag-->
+<g transform="translate(1736,100)">
+<rect width="350" height="628" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="18" y="32" font-size="16" font-weight="700" fill="#1F3A5F">Legend</text>
+<text x="18" y="66" font-size="12" font-weight="700" fill="#64748B">TABLE COLOURS (SAME AS THE ERD AND MAPPING)</text>
+<g transform="translate(18,80)"><rect x="0" y="4" width="46" height="22" fill="#E4ECF6" stroke="#1F3A5F" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#1F3A5F" stroke-width="1.3"/></g><text x="124" y="95" font-size="12.5" fill="#1E293B">Table from an entity</text>
+<text x="124" y="110" font-size="10.5" fill="#64748B">strong or weak entity</text>
+<g transform="translate(18,122)"><rect x="0" y="4" width="46" height="22" fill="#FFF3E6" stroke="#D9771E" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#D9771E" stroke-width="1.3"/></g><text x="124" y="137" font-size="12.5" fill="#1E293B">Table from a relationship</text>
+<text x="124" y="152" font-size="10.5" fill="#64748B">1:N (optional N side), M:N, ternary, unary M:N</text>
+<g transform="translate(18,164)"><rect x="0" y="4" width="46" height="22" fill="#F1F5F9" stroke="#7D8DA3" stroke-width="1.3"/><rect x="46" y="4" width="46" height="22" fill="#fff" stroke="#7D8DA3" stroke-width="1.3"/></g><text x="124" y="179" font-size="12.5" fill="#1E293B">Table from an attribute</text>
+<text x="124" y="194" font-size="10.5" fill="#64748B">multivalued / complex attribute</text>
+<text x="18" y="214" font-size="12" font-weight="700" fill="#64748B">COLUMNS</text>
+<g transform="translate(18,228)"><rect x="0" y="4" width="92" height="22" fill="#E4ECF6" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" font-weight="700" text-anchor="middle">ssn</text><line x1="38" y1="21" x2="54" y2="21" stroke="#1E293B" stroke-width="1.2"/></g><text x="124" y="243" font-size="12.5" fill="#1E293B">Primary key</text>
+<text x="124" y="258" font-size="10.5" fill="#64748B">underlined; its columns are prime attributes</text>
+<g transform="translate(18,270)"><rect x="0" y="4" width="92" height="22" fill="#fff" stroke="#1F3A5F"/><text x="46" y="19" font-size="11" text-anchor="middle" fill="#B42318">dnumber</text></g><text x="124" y="285" font-size="12.5" fill="#1E293B">Foreign key</text>
+<text x="124" y="300" font-size="10.5" fill="#64748B">in red, as in the mapping</text>
+<text x="18" y="320" font-size="12" font-weight="700" fill="#64748B">FUNCTIONAL DEPENDENCIES</text>
+<g transform="translate(18,334)"><rect x="0" y="0" width="92" height="16" fill="#fff" stroke="#1F3A5F"/><line x1="18" y1="16" x2="18" y2="30" stroke="#3B4A5E" stroke-width="3.2"/><line x1="18" y1="30" x2="74" y2="30" stroke="#3B4A5E" stroke-width="1.4"/><line x1="74" y1="30" x2="74" y2="18" stroke="#3B4A5E" stroke-width="1.3" marker-end="url(#an)"/></g><text x="124" y="349" font-size="12.5" fill="#1E293B">Full FD   X → Y</text>
+<text x="124" y="364" font-size="10.5" fill="#64748B">line from X (thick at the key), arrow up to Y</text>
+<g transform="translate(18,380)"><rect x="0" y="0" width="92" height="16" fill="#fff" stroke="#1F3A5F"/><line x1="18" y1="16" x2="18" y2="30" stroke="#B42318" stroke-width="1.4"/><line x1="18" y1="30" x2="74" y2="30" stroke="#B42318" stroke-width="1.4" stroke-dasharray="5,3"/><line x1="74" y1="30" x2="74" y2="18" stroke="#B42318" stroke-width="1.3" marker-end="url(#ar)"/></g><text x="124" y="395" font-size="12.5" fill="#1E293B">Partial dependency</text>
+<text x="124" y="410" font-size="10.5" fill="#64748B">non-key column depends on part of the key</text>
+<g transform="translate(18,426)"><rect x="2" y="6" width="36" height="16" rx="8" fill="#fff" stroke="#1F3A5F"/><text x="20" y="17.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1F3A5F">2NF ✓</text><rect x="46" y="6" width="36" height="16" rx="8" fill="#FEE4E2" stroke="#B42318"/><text x="64" y="17.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B42318">2NF ✗</text></g><text x="124" y="441" font-size="12.5" fill="#1E293B">Normal form test</text>
+<text x="124" y="456" font-size="10.5" fill="#64748B">passed / failed</text>
+<text x="18" y="476" font-size="12" font-weight="700" fill="#64748B">NORMAL FORMS</text>
+<rect x="18" y="490" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="503" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">1NF</text>
+<text x="66" y="503" font-size="11.5" fill="#1E293B">only atomic values: no composite,</text>
+<text x="66" y="518" font-size="11.5" fill="#1E293B">multivalued or nested attributes</text>
+<rect x="18" y="534" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="547" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">2NF</text>
+<text x="66" y="547" font-size="11.5" fill="#1E293B">1NF + every non-key attribute fully</text>
+<text x="66" y="562" font-size="11.5" fill="#1E293B">depends on the whole primary key</text>
+<rect x="18" y="578" width="40" height="18" rx="9" fill="#1F3A5F"/><text x="38" y="591" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">3NF</text>
+<text x="66" y="591" font-size="11.5" fill="#1E293B">2NF + no transitive dependency X → Y → Z</text>
+<text x="66" y="606" font-size="11.5" fill="#1E293B">between non-key attributes</text>
+</g>
+</svg>
